@@ -1,5 +1,5 @@
 - id: '1607030872791'
-  alias: Bewegung Garderobe Licht Tag ein
+  alias: Bewegung Garderobe Licht ein
   description: ''
   trigger:
   - type: motion
@@ -8,9 +8,14 @@
     entity_id: binary_sensor.ikea_of_sweden_tradfri_motion_sensor_714738fe_on_off
     domain: binary_sensor
   condition:
-  - condition: sun
-    after: sunset
-    after_offset: -03:00:00
+    condition: or
+    conditions:
+    - condition: sun
+      after: sunset
+      after_offset: -03:00:00
+    - condition: sun
+      before: sunrise
+      before_offset: 03:00:00
   action:
   - type: turn_on
     device_id: f6f940dfe7470f7463615bc5002e5879
@@ -23,28 +28,20 @@
     entity_id: light.ikea_of_sweden_tradfri_bulb_e27_w_opal_1000lm_edbd37fe_level_on_off
     domain: light
   mode: restart
-- id: '1607031504036'
-  alias: Bewegung Garderobe Nacht Nacht ein
+- id: '1607073865108'
+  alias: Heizung automatisch aus
   description: ''
   trigger:
-  - type: motion
-    platform: device
-    device_id: 2b89484291667be74e7139909698dd52
-    entity_id: binary_sensor.ikea_of_sweden_tradfri_motion_sensor_714738fe_on_off
-    domain: binary_sensor
-  condition:
-  - condition: sun
-    before: sunrise
-    before_offset: 03:00:00
+  - platform: device
+    type: turned_on
+    device_id: 1713b8f5dd507d5bc2dcc8af1d5d7863
+    entity_id: switch.heizung_on_off
+    domain: switch
+  condition: []
   action:
-  - type: turn_on
-    device_id: f6f940dfe7470f7463615bc5002e5879
-    entity_id: light.ikea_of_sweden_tradfri_bulb_e27_w_opal_1000lm_edbd37fe_level_on_off
-    domain: light
-    brightness_pct: 100
-  - delay: 00:01:30
+  - delay: 00:10:00
   - type: turn_off
-    device_id: f6f940dfe7470f7463615bc5002e5879
-    entity_id: light.ikea_of_sweden_tradfri_bulb_e27_w_opal_1000lm_edbd37fe_level_on_off
-    domain: light
+    device_id: 1713b8f5dd507d5bc2dcc8af1d5d7863
+    entity_id: switch.heizung_on_off
+    domain: switch
   mode: restart
