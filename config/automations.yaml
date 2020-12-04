@@ -35,7 +35,7 @@
   condition:
   - condition: sun
     before: sunrise
-    before_offset: -03:00:00
+    before_offset: 03:00:00
   action:
   - type: turn_on
     device_id: f6f940dfe7470f7463615bc5002e5879
