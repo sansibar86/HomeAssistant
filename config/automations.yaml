@@ -1,29 +1,50 @@
-- id: "1606928382444"
-  alias: Bewegung Garderobe Licht Ein
-  description: ""
+- id: '1607030872791'
+  alias: Bewegung Garderobe Licht Tag ein
+  description: ''
   trigger:
-    - type: motion
-      platform: device
-      device_id: 2b89484291667be74e7139909698dd52
-      entity_id: binary_sensor.ikea_of_sweden_tradfri_motion_sensor_714738fe_on_off
-      domain: binary_sensor
-  condition: or
-  conditions:
-    - condition: sun
-      after: sunset
-      after_offset: -03:00:00
-    - condition: sun
-      before: sunrise
-      before_offset: 03:00:00
+  - type: motion
+    platform: device
+    device_id: 2b89484291667be74e7139909698dd52
+    entity_id: binary_sensor.ikea_of_sweden_tradfri_motion_sensor_714738fe_on_off
+    domain: binary_sensor
+  condition:
+  - condition: sun
+    after: sunset
+    after_offset: -03:00:00
   action:
-    - type: turn_on
-      device_id: f6f940dfe7470f7463615bc5002e5879
-      entity_id: light.ikea_of_sweden_tradfri_bulb_e27_w_opal_1000lm_edbd37fe_level_on_off
-      domain: light
-      brightness_pct: 100
-    - delay: 00:01:30
-    - type: turn_off
-      device_id: f6f940dfe7470f7463615bc5002e5879
-      entity_id: light.ikea_of_sweden_tradfri_bulb_e27_w_opal_1000lm_edbd37fe_level_on_off
-      domain: light
+  - type: turn_on
+    device_id: f6f940dfe7470f7463615bc5002e5879
+    entity_id: light.ikea_of_sweden_tradfri_bulb_e27_w_opal_1000lm_edbd37fe_level_on_off
+    domain: light
+    brightness_pct: 100
+  - delay: 00:01:30
+  - type: turn_off
+    device_id: f6f940dfe7470f7463615bc5002e5879
+    entity_id: light.ikea_of_sweden_tradfri_bulb_e27_w_opal_1000lm_edbd37fe_level_on_off
+    domain: light
+  mode: restart
+- id: '1607031504036'
+  alias: Bewegung Garderobe Nacht Nacht ein
+  description: ''
+  trigger:
+  - type: motion
+    platform: device
+    device_id: 2b89484291667be74e7139909698dd52
+    entity_id: binary_sensor.ikea_of_sweden_tradfri_motion_sensor_714738fe_on_off
+    domain: binary_sensor
+  condition:
+  - condition: sun
+    before: sunrise
+    before_offset: -03:00:00
+  action:
+  - type: turn_on
+    device_id: f6f940dfe7470f7463615bc5002e5879
+    entity_id: light.ikea_of_sweden_tradfri_bulb_e27_w_opal_1000lm_edbd37fe_level_on_off
+    domain: light
+    brightness_pct: 100
+  - delay: 00:01:30
+  - type: turn_off
+    device_id: f6f940dfe7470f7463615bc5002e5879
+    entity_id: light.ikea_of_sweden_tradfri_bulb_e27_w_opal_1000lm_edbd37fe_level_on_off
+    domain: light
   mode: restart
