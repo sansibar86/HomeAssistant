@@ -45,3 +45,143 @@
     entity_id: switch.heizung_on_off
     domain: switch
   mode: restart
+- id: '1607177910754'
+  alias: Keiner Zuhause
+  description: ''
+  trigger:
+  - platform: device
+    device_id: d6c38fa8516ceea60bfdba036b54acab
+    domain: device_tracker
+    entity_id: device_tracker.smartphone_claudi
+    type: leaves
+    zone: zone.home
+  - platform: device
+    device_id: 8998787dce84934fcbe905c66a8f757f
+    domain: device_tracker
+    entity_id: device_tracker.smartphone_dani
+    type: leaves
+    zone: zone.home
+  condition:
+  - condition: device
+    device_id: d6c38fa8516ceea60bfdba036b54acab
+    domain: device_tracker
+    entity_id: device_tracker.smartphone_claudi
+    type: is_not_home
+  - condition: device
+    device_id: 8998787dce84934fcbe905c66a8f757f
+    domain: device_tracker
+    entity_id: device_tracker.smartphone_dani
+    type: is_not_home
+  action:
+  - type: turn_off
+    device_id: 2a5dc9007a686061cecfa3b891150a8c
+    entity_id: light.babylampe_level_light_color_on_off
+    domain: light
+  - type: turn_off
+    device_id: 897087a572db318388c5a6947c98e6b2
+    entity_id: light.decke_wohnzimmer_level_light_color_on_off
+    domain: light
+  - type: turn_off
+    device_id: dfd3df4894cbaea130e32452378035bd
+    entity_id: light.esstisch_1_level_light_color_on_off
+    domain: light
+  - type: turn_off
+    device_id: 0f3272dbd0b5d5cecb782c4a4b95d03d
+    entity_id: light.esstisch_2_level_light_color_on_off
+    domain: light
+  - type: turn_off
+    device_id: 965c023a74efee6eaf0c1b3509f5ec1c
+    entity_id: switch.fahrrad_48f7070a_on_off
+    domain: switch
+  - type: turn_off
+    device_id: 1713b8f5dd507d5bc2dcc8af1d5d7863
+    entity_id: switch.heizung_on_off
+    domain: switch
+  - type: turn_off
+    device_id: 023a22a2967001680b95740ec190f3cc
+    entity_id: light.ikea_of_sweden_tradfri_bulb_e27_wsopal_980lm_level_light_color_on_off
+    domain: light
+  - type: turn_off
+    device_id: f6f940dfe7470f7463615bc5002e5879
+    entity_id: light.ikea_of_sweden_tradfri_bulb_e27_w_opal_1000lm_edbd37fe_level_on_off
+    domain: light
+  - type: turn_off
+    device_id: 8a6d226c2cbd0f01bcb9ec9b2e90c475
+    entity_id: light.licht_kuche_level_light_color_on_off
+    domain: light
+  - type: turn_off
+    device_id: fba3693ad428f715374ffd65c5775ddd
+    entity_id: light.licht_schlafzimmer_level_light_color_on_off
+    domain: light
+  mode: single
+- id: '1607184824314'
+  alias: Jemand kommt nach Hause
+  description: ''
+  trigger:
+  - platform: device
+    device_id: d6c38fa8516ceea60bfdba036b54acab
+    domain: device_tracker
+    entity_id: device_tracker.smartphone_claudi
+    type: enters
+    zone: zone.home
+  - platform: device
+    device_id: 8998787dce84934fcbe905c66a8f757f
+    domain: device_tracker
+    entity_id: device_tracker.smartphone_dani
+    type: enters
+    zone: zone.home
+  condition:
+  - condition: or
+    conditions:
+    - condition: sun
+      after: sunset
+      after_offset: -03:00:00
+    - condition: sun
+      before: sunrise
+      before_offset: 03:00:00
+  action:
+  - type: turn_on
+    device_id: f6f940dfe7470f7463615bc5002e5879
+    entity_id: light.ikea_of_sweden_tradfri_bulb_e27_w_opal_1000lm_edbd37fe_level_on_off
+    domain: light
+    brightness_pct: 100
+  - delay: 00:15:00
+  - type: turn_off
+    device_id: f6f940dfe7470f7463615bc5002e5879
+    entity_id: light.ikea_of_sweden_tradfri_bulb_e27_w_opal_1000lm_edbd37fe_level_on_off
+    domain: light
+  mode: restart
+- id: '1607270998415'
+  alias: Einbruch Alarm
+  description: ''
+  trigger:
+  - type: motion
+    platform: device
+    device_id: 2b89484291667be74e7139909698dd52
+    entity_id: binary_sensor.ikea_of_sweden_tradfri_motion_sensor_714738fe_on_off
+    domain: binary_sensor
+  condition:
+  - condition: device
+    device_id: d6c38fa8516ceea60bfdba036b54acab
+    domain: device_tracker
+    entity_id: device_tracker.smartphone_claudi
+    type: is_not_home
+  - condition: device
+    device_id: 8998787dce84934fcbe905c66a8f757f
+    domain: device_tracker
+    entity_id: device_tracker.smartphone_dani
+    type: is_not_home
+  action:
+  - service: notify.mobile_app_pixel_3a_xl
+    data:
+      title: Bewegung erkannt
+      message: Bewegungsmelder Garderobe ausgelöst
+      data:
+        channel: Motion
+  - service: notify.mobile_app_pixel_3a
+    data:
+      title: Bewegung erkannt
+      message: Bewegungsmelder Garderobe ausgelöst
+      data:
+        channel: Motion
+  mode: single
