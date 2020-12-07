@@ -166,6 +166,10 @@
       friendly_name: Licht Kinderzimmer
       supported_features: 43
       state: 'on'
+    switch.computer_f8f80e00_on_off:
+      friendly_name: Computer
+      icon: hass:desktop-classic
+      state: 'on'
   icon: hass:briefcase-outline
 - id: '1607349609113'
   name: Netflix
