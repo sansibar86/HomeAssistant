@@ -49,18 +49,14 @@
   alias: Keiner Zuhause
   description: ''
   trigger:
-  - platform: device
-    device_id: d6c38fa8516ceea60bfdba036b54acab
-    domain: device_tracker
+  - platform: zone
     entity_id: device_tracker.smartphone_claudi
-    type: leaves
     zone: zone.home
-  - platform: device
-    device_id: 8998787dce84934fcbe905c66a8f757f
-    domain: device_tracker
+    event: leave
+  - platform: zone
     entity_id: device_tracker.smartphone_dani
-    type: leaves
     zone: zone.home
+    event: leave
   condition:
   - condition: device
     device_id: d6c38fa8516ceea60bfdba036b54acab
@@ -79,18 +75,14 @@
   alias: Jemand kommt nach Hause
   description: ''
   trigger:
-  - platform: device
-    device_id: d6c38fa8516ceea60bfdba036b54acab
-    domain: device_tracker
+  - platform: zone
     entity_id: device_tracker.smartphone_claudi
-    type: enters
     zone: zone.home
-  - platform: device
-    device_id: 8998787dce84934fcbe905c66a8f757f
-    domain: device_tracker
+    event: enter
+  - platform: zone
     entity_id: device_tracker.smartphone_dani
-    type: enters
     zone: zone.home
+    event: enter
   condition:
   - condition: or
     conditions:
