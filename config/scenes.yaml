@@ -74,3 +74,188 @@
       friendly_name: Stehleuchte
       supported_features: 43
       state: 'off'
+  icon: hass:power
+- id: '1607349412561'
+  name: Gute_Nacht
+  entities:
+    light.babylampe_level_light_color_on_off:
+      off_brightness:
+      friendly_name: Babylampe
+      supported_features: 57
+      state: 'off'
+    light.decke_wohnzimmer_level_light_color_on_off:
+      min_mireds: 153
+      max_mireds: 500
+      effect_list:
+      - colorloop
+      off_brightness:
+      friendly_name: Licht Wohnzimmer
+      supported_features: 63
+      state: 'off'
+    light.esstisch_1_level_light_color_on_off:
+      min_mireds: 153
+      max_mireds: 500
+      effect_list:
+      - colorloop
+      off_brightness:
+      friendly_name: Licht Esstisch 1
+      supported_features: 63
+      state: 'off'
+    light.esstisch_2_level_light_color_on_off:
+      min_mireds: 153
+      max_mireds: 500
+      effect_list:
+      - colorloop
+      off_brightness:
+      friendly_name: Licht Esstisch 2
+      supported_features: 63
+      state: 'off'
+    switch.fahrrad_48f7070a_on_off:
+      friendly_name: Fahrrad
+      icon: hass:bicycle
+      state: 'off'
+    switch.heizung_on_off:
+      friendly_name: Heizung
+      icon: hass:radiator
+      state: 'off'
+    light.ikea_of_sweden_tradfri_bulb_e27_wsopal_980lm_level_light_color_on_off:
+      min_mireds: 250
+      max_mireds: 454
+      off_brightness:
+      friendly_name: Licht Kinderzimmer
+      supported_features: 43
+      state: 'off'
+    light.ikea_of_sweden_tradfri_bulb_e27_w_opal_1000lm_edbd37fe_level_on_off:
+      off_brightness:
+      friendly_name: Licht Garderobe
+      supported_features: 41
+      state: 'off'
+    light.licht_kuche_level_light_color_on_off:
+      min_mireds: 250
+      max_mireds: 454
+      off_brightness:
+      friendly_name: Licht Küche
+      supported_features: 43
+      state: 'off'
+    light.licht_schlafzimmer_level_light_color_on_off:
+      min_mireds: 250
+      max_mireds: 454
+      brightness: 3
+      color_temp: 454
+      off_brightness:
+      friendly_name: Licht Schlafzimmer
+      supported_features: 43
+      state: 'on'
+    light.stehleuchte_level_light_color_on_off:
+      min_mireds: 250
+      max_mireds: 454
+      off_brightness:
+      friendly_name: Stehleuchte
+      supported_features: 43
+      state: 'off'
+  icon: hass:weather-night
+- id: '1607349590211'
+  name: Arbeit
+  entities:
+    light.ikea_of_sweden_tradfri_bulb_e27_wsopal_980lm_level_light_color_on_off:
+      min_mireds: 250
+      max_mireds: 454
+      brightness: 254
+      color_temp: 250
+      off_brightness:
+      friendly_name: Licht Kinderzimmer
+      supported_features: 43
+      state: 'on'
+  icon: hass:briefcase-outline
+- id: '1607349609113'
+  name: Netflix
+  entities:
+    light.babylampe_level_light_color_on_off:
+      off_brightness:
+      friendly_name: Babylampe
+      supported_features: 57
+      state: 'off'
+    light.decke_wohnzimmer_level_light_color_on_off:
+      min_mireds: 153
+      max_mireds: 500
+      effect_list:
+      - colorloop
+      off_brightness:
+      friendly_name: Licht Wohnzimmer
+      supported_features: 63
+      state: 'off'
+    light.esstisch_1_level_light_color_on_off:
+      min_mireds: 153
+      max_mireds: 500
+      effect_list:
+      - colorloop
+      off_brightness:
+      friendly_name: Licht Esstisch 1
+      supported_features: 63
+      state: 'off'
+    light.esstisch_2_level_light_color_on_off:
+      min_mireds: 153
+      max_mireds: 500
+      effect_list:
+      - colorloop
+      off_brightness:
+      friendly_name: Licht Esstisch 2
+      supported_features: 63
+      state: 'off'
+    switch.fahrrad_48f7070a_on_off:
+      friendly_name: Fahrrad
+      icon: hass:bicycle
+      state: 'off'
+    switch.heizung_on_off:
+      friendly_name: Heizung
+      icon: hass:radiator
+      state: 'off'
+    light.ikea_of_sweden_tradfri_bulb_e27_wsopal_980lm_level_light_color_on_off:
+      min_mireds: 250
+      max_mireds: 454
+      off_brightness:
+      friendly_name: Licht Kinderzimmer
+      supported_features: 43
+      state: 'off'
+    light.ikea_of_sweden_tradfri_bulb_e27_w_opal_1000lm_edbd37fe_level_on_off:
+      off_brightness:
+      friendly_name: Licht Garderobe
+      supported_features: 41
+      state: 'off'
+    light.licht_kuche_level_light_color_on_off:
+      min_mireds: 250
+      max_mireds: 454
+      off_brightness:
+      friendly_name: Licht Küche
+      supported_features: 43
+      state: 'off'
+    light.licht_schlafzimmer_level_light_color_on_off:
+      min_mireds: 250
+      max_mireds: 454
+      off_brightness:
+      friendly_name: Licht Schlafzimmer
+      supported_features: 43
+      state: 'off'
+    light.stehleuchte_level_light_color_on_off:
+      min_mireds: 250
+      max_mireds: 454
+      brightness: 3
+      color_temp: 454
+      off_brightness:
+      friendly_name: Stehleuchte
+      supported_features: 43
+      state: 'on'
+  icon: hass:sofa-outline
+- id: '1607349618749'
+  name: Anziehen
+  entities:
+    light.licht_schlafzimmer_level_light_color_on_off:
+      min_mireds: 250
+      max_mireds: 454
+      brightness: 254
+      color_temp: 250
+      off_brightness:
+      friendly_name: Licht Schlafzimmer
+      supported_features: 43
+      state: 'on'
+  icon: hass:dresser-outline
