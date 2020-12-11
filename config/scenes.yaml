@@ -164,11 +164,22 @@
       color_temp: 250
       off_brightness:
       friendly_name: Licht Kinderzimmer
+      icon: hass:ceiling-light
       supported_features: 43
       state: 'on'
     switch.computer_f8f80e00_on_off:
       friendly_name: Computer
       icon: hass:desktop-classic
+      state: 'on'
+    light.licht_kuche_level_light_color_on_off:
+      min_mireds: 250
+      max_mireds: 454
+      brightness: 3
+      color_temp: 454
+      off_brightness:
+      friendly_name: Licht Küche
+      icon: hass:ceiling-light
+      supported_features: 43
       state: 'on'
   icon: hass:briefcase-outline
 - id: '1607349609113'
@@ -263,3 +274,35 @@
       supported_features: 43
       state: 'on'
   icon: hass:dresser-outline
+- id: '1607422199192'
+  name: Weihnachtsbeleuchtung aus
+  entities:
+    switch.lichterkette_on_off:
+      friendly_name: Lichterkette
+      icon: hass:string-lights
+      state: 'off'
+    switch.weihnachtsstern_on_off:
+      friendly_name: Weihnachtsstern
+      icon: hass:star
+      state: 'off'
+    switch.weihnachtsbaum_on_off:
+      friendly_name: Weihnachtsbaum
+      icon: hass:pine-tree
+      state: 'off'
+  icon: hass:gift
+- id: '1607422273449'
+  name: Weihnachtsbeleuchtung ein
+  entities:
+    switch.lichterkette_on_off:
+      friendly_name: Lichterkette
+      icon: hass:string-lights
+      state: 'on'
+    switch.weihnachtsbaum_on_off:
+      friendly_name: Weihnachtsbaum
+      icon: hass:pine-tree
+      state: 'on'
+    switch.weihnachtsstern_on_off:
+      friendly_name: Weihnachtsstern
+      icon: hass:star
+      state: 'on'
+  icon: hass:gift
