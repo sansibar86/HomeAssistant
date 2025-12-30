@@ -1,0 +1,231 @@
+rolladen_runter:
+  sequence:
+  - action: script.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - script.rolladen_eg_runter
+      - script.rolladen_dg_runter
+  alias: Rolladen runter
+  description: ''
+rolladen_dg_runter:
+  sequence:
+  - action: cover.close_cover
+    metadata: {}
+    data: {}
+    target:
+      floor_id: dg
+  alias: Rolladen DG runter
+  description: ''
+rolladen_eg_runter:
+  sequence:
+  - action: cover.close_cover
+    metadata: {}
+    data: {}
+    target:
+      area_id:
+      - buro
+      - wc
+      entity_id:
+      - cover.rollladen_1_kuche_west
+      - cover.rollladen_3_essen_sud
+  - condition: state
+    entity_id: binary_sensor.fk_4_wohnen_105
+    state: 'off'
+  - action: cover.close_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id: cover.jalousie_4_wohnen_ost
+  - action: cover.set_cover_tilt_position
+    metadata: {}
+    data:
+      tilt_position: 65
+    target:
+      area_id: wohnzimmer
+  alias: Rolladen EG runter
+  description: ''
+rolladen_hoch:
+  sequence:
+  - action: script.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - script.rolladen_dg_hoch
+      - script.rolladen_eg_hoch
+  alias: Rolladen hoch
+  description: ''
+rolladen_dg_hoch:
+  sequence:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      floor_id: dg
+  alias: Rolladen DG hoch
+  description: ''
+rolladen_eg_hoch:
+  sequence:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      area_id:
+      - buro
+      - kuche
+      - wc
+      entity_id: cover.rollladen_3_essen_sud
+  - action: cover.set_cover_tilt_position
+    metadata: {}
+    data:
+      tilt_position: 100
+    target:
+      area_id: wohnzimmer
+  alias: Rolladen EG hoch
+  description: ''
+gaming:
+  sequence:
+  - action: cover.close_cover
+    metadata: {}
+    data: {}
+    target:
+      area_id: wohnzimmer
+  alias: Gaming
+  description: ''
+wohnzimmer_auto_lammellenposition:
+  sequence:
+  - repeat:
+      sequence:
+      - action: cover.set_cover_tilt_position
+        metadata: {}
+        data:
+          tilt_position: '{{ ((states(''sensor.sunelevation'') | float) / 45 * 100)
+            | round(0) | int }}'
+        target:
+          entity_id: cover.jalousie_4_wohnen_ost
+      - delay:
+          hours: 0
+          minutes: 30
+          seconds: 0
+          milliseconds: 0
+      while:
+      - condition: template
+        value_template: '{{is_state("binary_sensor.sunnyfromeast", "on") and is_state("input_boolean.beschattung_wohnen",
+          "on") and states("sensor.sunelevation") | float < 45}}'
+  - action: cover.set_cover_tilt_position
+    metadata: {}
+    data:
+      tilt_position: 100
+    target:
+      entity_id: cover.jalousie_4_wohnen_ost
+  alias: Wohnzimmer auto Lammellenposition
+  description: ''
+benachrichtigung_claudi_sobald_zuhause:
+  sequence:
+  - wait_for_trigger:
+    - trigger: state
+      entity_id:
+      - person.claudia
+      to: home
+      for:
+        hours: 0
+        minutes: 15
+        seconds: 0
+    timeout:
+      hours: 12
+      minutes: 0
+      seconds: 0
+      milliseconds: 0
+    continue_on_timeout: false
+  - action: script.benachrichtigung_claudi
+    metadata: {}
+    data:
+      message: '{{ message }}'
+      title: '{{ title }}'
+  alias: Benachrichtigung Claudi sobald Zuhause
+  description: ''
+  fields:
+    message:
+      selector:
+        text:
+      name: message
+      required: true
+      description: Message content
+    title:
+      selector:
+        text:
+      name: title
+      description: Message title
+benachrichtigung_claudi:
+  sequence:
+  - action: notify.mobile_app_pixel_8a
+    metadata: {}
+    data:
+      message: '{{ message }}'
+      title: '{{ title }}'
+  alias: Benachrichtigung Claudi
+  description: ''
+  fields:
+    message:
+      selector:
+        text:
+      name: message
+      required: true
+      description: Message content
+    title:
+      selector:
+        text:
+      name: title
+      description: Message title
+benachrichtigung_dani:
+  sequence:
+  - action: notify.send_message
+    metadata: {}
+    data:
+      message: '{{ message }}'
+      title: '{{ title }}'
+    target:
+      entity_id: !secret telegram_notify_entity_id
+  alias: Benachrichtigung Dani
+  description: ''
+  fields:
+    message:
+      selector:
+        text:
+      name: message
+      required: true
+      description: Message content
+    title:
+      selector:
+        text:
+      name: title
+      description: Message title
+benachrichtigung_claudi_und_dani:
+  sequence:
+  - parallel:
+    - action: script.benachrichtigung_dani
+      metadata: {}
+      data:
+        message: '{{ message }}'
+        title: '{{ title }}'
+    - action: script.benachrichtigung_claudi
+      metadata: {}
+      data:
+        message: '{{ message }}'
+        title: '{{ title }}'
+  alias: Benachrichtigung Claudi und Dani
+  description: ''
+  fields:
+    message:
+      selector:
+        text:
+      name: message
+      required: true
+      description: Message content
+    title:
+      selector:
+        text:
+      name: title
+      description: Message title

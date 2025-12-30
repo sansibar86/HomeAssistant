@@ -1,5 +1,0 @@
-Esstisch:
-  name: "Esstisch"
-  entities:
-    - light.esstisch_1_level_light_color_on_off
-    - light.esstisch_2_level_light_color_on_off

@@ -1,0 +1,11 @@
+desk_devices:
+  name: "Desk Devices"
+  entities:
+    - device_tracker.cc_28_aa_ca_cd_99
+    - device_tracker.trumpf_tdc
+
+desk_devices_eg:
+  name: "Desk Devices EG"
+  entities:
+    - device_tracker.sansisurface
+    - device_tracker.it_01005

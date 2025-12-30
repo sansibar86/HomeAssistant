@@ -1,0 +1,52 @@
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+group: !include group.yaml
+knx: !include knx.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+scrape: !include scrape.yaml
+template: !include template.yaml
+
+homeassistant:
+  packages: !include_dir_named packages
+
+emulated_hue:
+  host_ip: !secrets emulated_hue_host_ip
+  listen_port: 8082
+  expose_by_default: false
+  entities:
+    switch.osram_plug_01_switch:
+      name: "Osram_switch"
+      hidden: false
+
+http:
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 192.0.2.1/8
+
+notify:
+  - platform: telegram
+    name: "daniel"
+    chat_id:  0
+
+switch:
+  - platform: wake_on_lan
+    name: "WakeSansiDesktop"
+    mac: !secret pc_mac
+
+zha:
+  zigpy_config:
+    ota:
+      ikea_provider: true                        # Auto update Trådfri devices
+      ledvance_provider: true                    # Auto update LEDVANCE/OSRAM devices
+      salus_provider: true                       # Auto update SALUS/Computime devices
+      inovelli_provider: true                    # Auto update INOVELLI devices
+      thirdreality_provider: true                # Auto update 3REALITY devices
+      #otau_directory: /path/to/your/ota/folder  # Utilize .ota files to update everything

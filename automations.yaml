@@ -1,0 +1,1591 @@
+- id: '1652600240422'
+  alias: Benachrichtigung wenn Feierabend Dani
+  description: ''
+  triggers:
+  - entity_id:
+    - binary_sensor.dani_is_in_car
+    from: 'off'
+    to: 'on'
+    trigger: state
+  conditions:
+  - condition: zone
+    entity_id: person.daniel
+    zone: zone.trumpf
+  - condition: time
+    after: '10:00:00'
+    before: '23:00:00'
+  actions:
+  - action: script.benachrichtigung_claudi
+    metadata: {}
+    data:
+      message: Dani hat Feierabend
+  mode: single
+- id: '1674742782000'
+  alias: Update arived at TRUMPF
+  description: ''
+  trigger:
+  - platform: state
+    entity_id:
+    - binary_sensor.dani_is_in_car
+    from: 'on'
+    to: 'off'
+  condition:
+  - condition: zone
+    entity_id: person.daniel
+    zone: zone.trumpf
+  action:
+  - service: input_datetime.set_datetime
+    data:
+      datetime: '{{now()}}'
+    target:
+      entity_id: input_datetime.workingtimer_last_time_arived_at_work
+  mode: single
+- id: '1697879541346'
+  alias: Vacuum cleaner charging stop
+  description: ''
+  triggers:
+  - type: opened
+    device_id: d7822f475193da26d33ed4651071024e
+    entity_id: 747d0e3917822350741358f7be0aa892
+    domain: binary_sensor
+    trigger: device
+  - trigger: state
+    entity_id:
+    - binary_sensor.vacuumcleaner_charging
+    to: 'off'
+    for:
+      hours: 0
+      minutes: 1
+      seconds: 0
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    target:
+      entity_id: switch.powermeter_staubsauger_switch_0
+    data: {}
+  mode: single
+- id: '1699646556061'
+  alias: Benachrichtigung wenn Fenster bei Abwesenheit geöffnet wurde
+  description: ''
+  triggers:
+  - entity_id:
+    - binary_sensor.doorandwindowsensors
+    from: 'off'
+    trigger: state
+  conditions:
+  - condition: state
+    entity_id: zone.home
+    state: '0'
+  actions:
+  - action: script.benachrichtigung_claudi_und_dani
+    metadata: {}
+    data:
+      title: Tür o. Fenster
+      message: wurde gerade geöffnet
+  mode: single
+- id: '1699646659309'
+  alias: Water leak notification
+  description: ''
+  trigger:
+  - platform: state
+    entity_id:
+    - binary_sensor.water_leak
+    to: 'on'
+  condition: []
+  action:
+  - service: notify.daniel
+    data:
+      message: Wasser Lekage
+  mode: single
+- id: '1699646772790'
+  alias: Benachrichtigung wenn Fenster noch offen
+  description: ''
+  triggers:
+  - entity_id:
+    - zone.home
+    to: '0'
+    trigger: state
+  conditions:
+  - condition: or
+    conditions:
+    - condition: not
+      conditions:
+      - condition: state
+        entity_id: binary_sensor.doorandwindowsensors
+        state: 'off'
+    - condition: not
+      conditions:
+      - condition: state
+        entity_id: binary_sensor.fk_garagentor_status
+        state: 'off'
+  actions:
+  - action: script.benachrichtigung_claudi_und_dani
+    metadata: {}
+    data:
+      title: Tür o. Fenster
+      message: noch offen
+  mode: single
+- id: '1699655738307'
+  alias: Alarm wenn Fenster nachts geöffnet wurde
+  description: ''
+  triggers:
+  - entity_id:
+    - binary_sensor.doorandwindow_eg_sensors
+    from: 'off'
+    trigger: state
+  conditions:
+  - condition: state
+    state: 'on'
+    entity_id: input_boolean.alarmanlage_status
+  actions:
+  - action: notify.daniel
+    data:
+      message: EG wurde gerade geöffnet
+      title: Tür o. Fenster
+  - action: notify.mobile_app_pixel_8a
+    data:
+      message: EG wurde gerade geöffnet
+      title: Tür o. Fenster
+  - action: light.turn_on
+    metadata: {}
+    data:
+      brightness_pct: 100
+    target:
+      floor_id:
+      - eg
+      - dg
+      - ug
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      floor_id:
+      - eg
+      - dg
+  mode: single
+- id: '1701377139513'
+  alias: Visu_EG_Loading_Switch_On
+  description: ''
+  triggers:
+  - entity_id:
+    - sensor.fire_tablet_eg_battery_level
+    below: input_number.visu_eg_charging_start_percent
+    trigger: numeric_state
+  conditions: []
+  actions:
+  - data: {}
+    target:
+      entity_id:
+      - switch.switch_ug_port_9_poe
+    action: switch.turn_on
+  mode: single
+- id: '1701377269954'
+  alias: Visu_EG_Loading_Switch_Off
+  description: ''
+  triggers:
+  - entity_id:
+    - sensor.fire_tablet_eg_battery_level
+    above: input_number.visu_eg_charging_stop_percent
+    trigger: numeric_state
+  conditions: []
+  actions:
+  - data: {}
+    target:
+      entity_id:
+      - switch.switch_ug_port_9_poe
+    action: switch.turn_off
+  mode: single
+- id: '1708163590114'
+  alias: Schreibtisch ausschalten
+  description: ''
+  triggers:
+  - entity_id:
+    - group.desk_devices_eg
+    from: home
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 0
+    trigger: state
+  conditions: []
+  actions:
+  - metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - switch.steckdose_buro_114_schalten
+    action: switch.turn_off
+  mode: single
+- id: '1708163666088'
+  alias: Schreibtisch einschalten
+  description: ''
+  triggers:
+  - entity_id:
+    - group.desk_devices_eg
+    to: home
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 0
+    trigger: state
+  conditions: []
+  actions:
+  - metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - switch.steckdose_buro_114_schalten
+    action: switch.turn_on
+  mode: single
+- id: '1708273280828'
+  alias: Büro einschalten wenn PC an
+  description: ''
+  triggers:
+  - entity_id:
+    - group.desk_devices
+    to: home
+    trigger: state
+  conditions: []
+  actions:
+  - metadata: {}
+    data: {}
+    action: switch.turn_on
+    target:
+      entity_id: switch.steckdose_rechts_buro_ug_schalten
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id: switch.wakesansidesktop_2
+  mode: single
+- id: '1714143773912'
+  alias: Benachrichtigung wenn Klingel betätigt
+  description: ''
+  triggers:
+  - allowed_methods:
+    - GET
+    local_only: true
+    webhook_id: gong-nnQKHM1KOOAGZcK4-gqhmW3D
+    trigger: webhook
+  conditions:
+  - condition: not
+    conditions:
+    - condition: zone
+      entity_id: person.claudia
+      zone: zone.home
+    enabled: true
+  actions:
+  - action: script.benachrichtigung_dani
+    metadata: {}
+    data:
+      message: Klingel
+  mode: single
+- id: '1714740956821'
+  alias: Benachrichtigen wenn Claudi zu Hause
+  description: ''
+  triggers:
+  - entity_id: person.claudia
+    zone: zone.home
+    event: enter
+    trigger: zone
+  - trigger: state
+    entity_id:
+    - switch.haustuere_eg_schalten
+    to: 'on'
+  conditions:
+  - condition: zone
+    entity_id: person.daniel
+    zone: zone.home
+    enabled: false
+  actions:
+  - action: media_player.turn_off
+    metadata: {}
+    data: {}
+    target:
+      floor_id: eg
+    enabled: true
+  - action: script.benachrichtigung_dani
+    metadata: {}
+    data:
+      message: Claudi zu Hause
+  - action: automation.turn_off
+    metadata: {}
+    data:
+      stop_actions: false
+    target:
+      entity_id: automation.claudi_comes_home
+    enabled: true
+  mode: single
+- id: '1714757928647'
+  alias: Vacuum cleaner charging start
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.vacuumcleaner_sensor_offnung
+    from: 'on'
+    to: 'off'
+  conditions: []
+  actions:
+  - action: switch.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id: switch.powermeter_staubsauger_switch_0
+  mode: single
+- id: '1714769862277'
+  alias: Benachrichtigung wenn Fenster lange offen
+  description: ''
+  triggers:
+  - entity_id:
+    - binary_sensor.doorandwindowsensors
+    - binary_sensor.fk_garagentor_status
+    for:
+      hours: 0
+      minutes: 15
+      seconds: 0
+    from: 'off'
+    trigger: state
+  conditions:
+  - condition: numeric_state
+    entity_id: weather.home
+    attribute: temperature
+    below: 5
+  actions:
+  - action: script.benachrichtigung_claudi_und_dani
+    metadata: {}
+    data:
+      title: Tür o. Fenster
+      message: noch offen
+  mode: parallel
+  max: 10
+- id: '1715683641247'
+  alias: Benachrichtigung wenn Regentonne voll
+  description: ''
+  triggers:
+  - entity_id:
+    - binary_sensor.garden_watertank_level_feuchtigkeit
+    to: 'on'
+    trigger: state
+  conditions: []
+  actions:
+  - action: script.benachrichtigung_claudi_und_dani
+    metadata: {}
+    data:
+      message: Regentonne voll. Klappe schließen
+  mode: single
+- id: '1716154932372'
+  alias: Benachrichtigung wenn Waschmaschine fertig
+  description: ''
+  triggers:
+  - entity_id:
+    - binary_sensor.washing_machine_running
+    to: 'off'
+    for:
+      hours: 0
+      minutes: 1
+      seconds: 0
+    from: 'on'
+    trigger: state
+  conditions: []
+  actions:
+  - parallel:
+    - action: script.benachrichtigung_claudi
+      metadata: {}
+      data:
+        message: Waschmaschine fertig
+    - if:
+      - condition: not
+        conditions:
+        - condition: zone
+          entity_id: person.claudia
+          zone: zone.home
+      then:
+      - action: script.benachrichtigung_claudi_sobald_zuhause
+        metadata: {}
+        data:
+          message: Waschmaschine fertig
+    - if:
+      - condition: zone
+        entity_id: person.daniel
+        zone: zone.home
+      then:
+      - action: script.benachrichtigung_dani
+        metadata: {}
+        data:
+          message: Waschmaschine fertig
+      enabled: false
+  mode: single
+- id: '1716155299454'
+  alias: Benachrichtigung wenn Trockner fertig
+  description: ''
+  triggers:
+  - entity_id:
+    - binary_sensor.tumble_dryer_runnung
+    to: 'off'
+    for:
+      hours: 0
+      minutes: 5
+      seconds: 0
+    from: 'on'
+    trigger: state
+  conditions: []
+  actions:
+  - parallel:
+    - action: script.benachrichtigung_claudi
+      metadata: {}
+      data:
+        message: Wäschetrockner fertig
+    - if:
+      - condition: not
+        conditions:
+        - condition: zone
+          entity_id: person.claudia
+          zone: zone.home
+      then:
+      - action: script.benachrichtigung_claudi_sobald_zuhause
+        metadata: {}
+        data:
+          message: Wäschetrockner fertig
+    - if:
+      - condition: zone
+        entity_id: person.daniel
+        zone: zone.home
+      then:
+      - action: script.benachrichtigung_dani
+        metadata: {}
+        data:
+          message: Wäschetrockner fertig
+      enabled: false
+  mode: single
+- id: '1721679037093'
+  alias: Haustüre wurde geöffnet reset
+  description: ''
+  trigger:
+  - platform: state
+    entity_id:
+    - switch.haustuere_eg_schalten
+    to: 'on'
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 2
+  condition: []
+  action:
+  - metadata: {}
+    data: {}
+    target:
+      entity_id: switch.haustuere_eg_schalten
+    action: switch.turn_off
+  mode: single
+- id: '1721679413445'
+  alias: Haustüre öffnen Doorbird App
+  description: ''
+  triggers:
+  - allowed_methods:
+    - GET
+    local_only: false
+    webhook_id: -VlqFfwmveofD4UIxm9tRteLW
+    trigger: webhook
+  conditions: []
+  actions:
+  - metadata: {}
+    data: {}
+    target:
+      entity_id: switch.haustuere_eg_schalten
+    action: switch.turn_on
+  mode: single
+- id: '1722454287068'
+  alias: 'Geräte aus wenn keiner Zuhause '
+  description: ''
+  triggers:
+  - entity_id:
+    - zone.home
+    to: '0'
+    trigger: state
+  conditions: []
+  actions:
+  - metadata: {}
+    data: {}
+    target:
+      floor_id:
+      - ug
+      - eg
+      - dg
+      - spitzboden
+    action: light.turn_off
+  - action: media_player.turn_off
+    metadata: {}
+    data: {}
+    target:
+      floor_id: eg
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      area_id: bad
+  mode: single
+- id: '1722484928952'
+  alias: Heizung Bad aus nach eingeschalter Zeit
+  description: ''
+  trigger:
+  - platform: state
+    entity_id:
+    - switch.i1_hwk_bad_202_schalten
+    to: 'on'
+    for:
+      hours: 2
+      minutes: 0
+      seconds: 0
+  condition: []
+  action:
+  - metadata: {}
+    data: {}
+    target:
+      entity_id: switch.i1_hwk_bad_202_schalten
+    action: switch.turn_off
+  mode: single
+- id: '1723494903818'
+  alias: Haustüre öffnen Brenner
+  description: ''
+  triggers:
+  - allowed_methods:
+    - GET
+    local_only: true
+    webhook_id: -TU67BySFlpoN-40bAQ4cPfHR
+    trigger: webhook
+  conditions: []
+  actions:
+  - parallel:
+    - metadata: {}
+      data: {}
+      target:
+        entity_id: switch.haustuere_eg_schalten
+      action: switch.turn_on
+    - action: script.benachrichtigung_claudi_und_dani
+      metadata: {}
+      data:
+        title: Hautüre
+        message: Christiane
+  mode: single
+- id: '1725475559576'
+  alias: Benachrichtigung wenn Backofen noch an
+  description: ''
+  triggers:
+  - entity_id:
+    - zone.home
+    to: '0'
+    trigger: state
+  conditions:
+  - condition: state
+    state: 'on'
+    entity_id: switch.backofen_power
+  actions:
+  - action: script.benachrichtigung_claudi_und_dani
+    metadata: {}
+    data:
+      message: Backofen an
+  mode: single
+- id: '1725475623028'
+  alias: Benachrichtigung wenn Kochfeld noch an
+  description: ''
+  triggers:
+  - entity_id:
+    - zone.home
+    to: '0'
+    trigger: state
+  conditions:
+  - condition: state
+    state: 'on'
+    entity_id: switch.kochfeld_power
+  actions:
+  - action: script.benachrichtigung_claudi_und_dani
+    metadata: {}
+    data:
+      message: Kochfeld noch an
+  mode: single
+- id: '1726084309609'
+  alias: Licht aus wenn Alarmanlage ein
+  description: Licht aus, Rolladen EG unten
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_boolean.alarmanlage_status
+    to: 'on'
+  conditions: []
+  actions:
+  - metadata: {}
+    data: {}
+    target:
+      floor_id:
+      - ug
+      - eg
+      - dg
+      - spitzboden
+    action: light.turn_off
+  - action: media_player.turn_off
+    metadata: {}
+    data: {}
+    target:
+      floor_id: eg
+  - action: cover.close_cover
+    metadata: {}
+    data: {}
+    target:
+      floor_id:
+      - eg
+  mode: single
+- id: '1728241499214'
+  alias: Licht Diele einschalten wenn Haustür öffnet
+  description: ''
+  triggers:
+  - entity_id:
+    - switch.haustuere_eg_schalten
+    to: 'on'
+    trigger: state
+  conditions:
+  - condition: sun
+    before: sunrise
+    after: sunset
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    data: {}
+    target:
+      area_id: diele
+  - delay:
+      hours: 0
+      minutes: 3
+      seconds: 0
+      milliseconds: 0
+  - action: light.turn_off
+    metadata: {}
+    data: {}
+    target:
+      area_id: diele
+  mode: restart
+- id: '1728740708323'
+  alias: Haustüre öffnen RFID Claudi
+  description: ''
+  triggers:
+  - allowed_methods:
+    - GET
+    local_only: true
+    webhook_id: hausture-offnen-durch-doorbird-rfid-familie-m-CW1wa-e-qLxCxUheHxx8vm
+    trigger: webhook
+  conditions: []
+  actions:
+  - metadata: {}
+    data: {}
+    target:
+      entity_id: switch.haustuere_eg_schalten
+    action: switch.turn_on
+  mode: single
+- id: '1729881775895'
+  alias: Licht Garten an wenn Terrassentür öffnet
+  description: ''
+  triggers:
+  - entity_id:
+    - binary_sensor.fk_4_wohnen_105
+    to: 'on'
+    trigger: state
+  conditions:
+  - condition: sun
+    before: sunrise
+    after: sunset
+    after_offset: 00:30:00
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    data: {}
+    target:
+      area_id: garten
+  mode: single
+- id: '1729882140602'
+  alias: Licht Garten aus wenn Terrassentür schließt
+  description: ''
+  triggers:
+  - entity_id:
+    - binary_sensor.fk_4_wohnen_105
+    to: 'off'
+    trigger: state
+  conditions: []
+  actions:
+  - action: light.turn_off
+    target:
+      area_id:
+      - garten
+    data: {}
+  mode: single
+- id: '1732977051404'
+  alias: Weihnachten an wenn Sonne unten
+  description: ''
+  triggers:
+  - trigger: sun
+    event: sunset
+    offset: 0
+  - trigger: time
+    at: 06:00:00
+  conditions: []
+  actions:
+  - action: switch.turn_on
+    metadata: {}
+    data: {}
+    target:
+      label_id: weihnachten
+  mode: single
+- id: '1732977250680'
+  alias: Weihnachten aus wenn Alarmanlage ein
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_boolean.alarmanlage_status
+    to: 'on'
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      label_id: weihnachten
+  mode: single
+- id: '1733120356814'
+  alias: Weihnachten aus wenn Sonne aufgeht
+  description: ''
+  triggers:
+  - trigger: sun
+    event: sunrise
+    offset: 0
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      label_id: weihnachten
+  mode: single
+- id: '1734104515557'
+  alias: Licht Garten an wenn Sonne unten
+  description: ''
+  triggers:
+  - trigger: sun
+    event: sunset
+    offset: 00:30:00
+  conditions:
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: binary_sensor.fk_4_wohnen_105
+      state: 'on'
+    - condition: state
+      entity_id: binary_sensor.kitchen_door_open
+      state: 'on'
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    data: {}
+    target:
+      area_id: garten
+  mode: single
+- id: '1734381253218'
+  alias: Garagentor schalten reset
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.fk_garagentor_status
+  conditions: []
+  actions:
+  - metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - switch.garagentor_schalten
+    action: switch.turn_off
+  mode: single
+- id: '1734983513172'
+  alias: Alarmanlage ein wenn Personen im Bett
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.everyone_at_home_is_sleeping
+    to: 'on'
+  conditions: []
+  actions:
+  - action: input_boolean.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id: input_boolean.alarmanlage_status
+  mode: single
+- id: '1734983761873'
+  alias: Alarmanlage aus wenn Person aufwacht
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.any_smartphone_at_home_is_charging
+    to: 'off'
+  conditions: []
+  actions:
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.alarmanlage_status
+    data: {}
+  mode: single
+- id: '1735500597520'
+  alias: Büro ausschalten wenn PC aus
+  description: ''
+  triggers:
+  - entity_id:
+    - group.desk_devices
+    trigger: state
+    from: home
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    target:
+      area_id: keller
+    data: {}
+  - action: light.turn_off
+    metadata: {}
+    data: {}
+    target:
+      area_id: keller
+  mode: single
+- id: '1735853872560'
+  alias: Rolladen hoch wenn Alarmanlage aus
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_boolean.alarmanlage_status
+    to: 'off'
+  conditions:
+  - condition: time
+    after: 05:00:00
+    before: 09:00:00
+  actions:
+  - action: cover.set_cover_tilt_position
+    metadata: {}
+    data:
+      tilt_position: 100
+    target:
+      area_id: wohnzimmer
+  - if:
+    - condition: sun
+      before: sunrise
+      after: sunset
+    then:
+    - action: light.turn_on
+      metadata: {}
+      data:
+        brightness_step_pct: 100
+      target:
+        label_id: morgenlicht
+    - wait_for_trigger:
+      - trigger: state
+        entity_id:
+        - sun.sun
+        to: above_horizon
+        for:
+          hours: 0
+          minutes: 30
+          seconds: 0
+    - action: light.turn_off
+      metadata: {}
+      data: {}
+      target:
+        label_id: morgenlicht
+  mode: restart
+- id: '1736457006106'
+  alias: Ulanzi Außentemperatur update wenn Wetter update
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - weather.home
+    attribute: temperature
+  - trigger: state
+    entity_id:
+    - weather.home
+  - trigger: state
+    entity_id:
+    - sensor.awtrix_b45bd8_current_app
+    to: aussentemp
+  conditions:
+  - condition: state
+    entity_id: sensor.awtrix_b45bd8_current_app
+    state: aussentemp
+  actions:
+  - if:
+    - condition: state
+      entity_id: binary_sensor.is_rainy
+      state: 'on'
+    then:
+    - action: mqtt.publish
+      data:
+        evaluate_payload: false
+        qos: 0
+        topic: awtrix_b45bd8/custom/aussentemp
+        retain: false
+        payload: "{ \"text\": \"{{ state_attr(\"weather.home\", \"temperature\") |
+          round(1) }}°\",\n  \"icon\": \"12157\", \n  \"color\": \"FFFFFF\" }"
+    else:
+    - action: mqtt.publish
+      data:
+        evaluate_payload: false
+        qos: 0
+        topic: awtrix_b45bd8/custom/aussentemp
+        retain: false
+        payload: "{ \"text\": \"{{ state_attr(\"weather.home\", \"temperature\") |
+          round(1) }}°\",\n  \"icon\": \"2355\", \n  \"color\": \"FFFFFF\" }"
+  mode: single
+- id: '1736457839886'
+  alias: Ulanzi Leistungsaufnahme update wenn Wert ändert
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - sensor.powermeter_haushalt_total_active_power
+  - trigger: state
+    entity_id:
+    - sensor.awtrix_b45bd8_current_app
+    to: leistungsaufnahme
+  conditions:
+  - condition: state
+    entity_id: sensor.awtrix_b45bd8_current_app
+    state: leistungsaufnahme
+  actions:
+  - action: mqtt.publish
+    data:
+      evaluate_payload: false
+      qos: 0
+      topic: awtrix_b45bd8/custom/leistungsaufnahme
+      retain: false
+      payload: "{ \"text\": \"{{ states(\"sensor.powermeter_haushalt_total_active_power\")
+        | round(0) }} W\",\n  \"icon\": \"42453\", \n  \"color\": \"FFFFFF\" }"
+  mode: single
+- id: '1745217966110'
+  alias: Rolladen runter wenn sonne unten keiner Zuhause
+  description: ''
+  triggers:
+  - trigger: sun
+    event: sunset
+  conditions:
+  - condition: numeric_state
+    entity_id: zone.home
+    below: 1
+  actions:
+  - action: cover.close_cover
+    metadata: {}
+    data: {}
+    target:
+      floor_id:
+      - eg
+      - dg
+  mode: single
+- id: '1745218238219'
+  alias: Rolladen hoch wenn sonne oben
+  description: ''
+  triggers:
+  - trigger: sun
+    event: sunrise
+    offset: 0
+  conditions:
+  - condition: numeric_state
+    entity_id: zone.home
+    below: 1
+  actions:
+  - action: cover.set_cover_tilt_position
+    metadata: {}
+    data:
+      tilt_position: 100
+    target:
+      area_id: wohnzimmer
+  mode: single
+- id: '1745607621658'
+  alias: Rolladen runter wenn Sonne unten jemand Zuhause
+  description: ''
+  triggers:
+  - trigger: sun
+    event: sunset
+    offset: 0:30:00
+  conditions:
+  - condition: numeric_state
+    entity_id: zone.home
+    above: 0
+  actions:
+  - action: script.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - script.rolladen_eg_runter
+  - action: light.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id: light.k_licht_wohnen_wand_105_schalten
+  - action: cover.close_cover
+    metadata: {}
+    data: {}
+    target:
+      area_id: bad
+  mode: single
+- id: '1745698699234'
+  alias: Rolladen hoch wenn sonne oben und jemand zu Hause
+  description: ''
+  triggers:
+  - trigger: sun
+    event: sunrise
+    offset: -00:15:00
+  conditions:
+  - condition: numeric_state
+    entity_id: zone.home
+    above: 0
+  actions:
+  - action: script.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - script.rolladen_eg_hoch
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      area_id: bad
+  mode: single
+- id: '1745868688617'
+  alias: Beschattung WC ein
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunnyfromnorth", "on") and is_state("input_boolean.beschattung_wc",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.set_cover_position
+    metadata: {}
+    data:
+      position: 0
+    target:
+      entity_id:
+      - cover.rollladen_7_du_wc_nord
+  mode: single
+- id: '1752834700602'
+  alias: Beschattung Wohnen ein
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunnyfromeast", "on") and is_state("input_boolean.beschattung_wohnen",
+      "on")}}'
+  conditions: []
+  actions:
+  - condition: state
+    entity_id: binary_sensor.fk_4_wohnen_105
+    state: 'off'
+  - action: cover.set_cover_position
+    metadata: {}
+    data:
+      position: 0
+    target:
+      entity_id: cover.jalousie_4_wohnen_ost
+  - delay:
+      hours: 0
+      minutes: 2
+      seconds: 0
+      milliseconds: 0
+  - action: script.wohnzimmer_auto_lammellenposition
+    metadata: {}
+    data: {}
+  mode: single
+- id: '1752835118571'
+  alias: Beschattung Küche Süden ein
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunnyfromsouth", "on") and is_state("input_boolean.beschattung_kuche_suden",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.set_cover_position
+    metadata: {}
+    data:
+      position: 0
+    target:
+      entity_id:
+      - cover.rollladen_2_kuche_sud
+  mode: single
+- id: '1752835221853'
+  alias: Beschattung Küche Westen ein
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunnyfromwest", "on") and is_state("input_boolean.beschattung_kuche_westen",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.set_cover_position
+    metadata: {}
+    data:
+      position: 0
+    target:
+      entity_id: cover.rollladen_1_kuche_west
+  mode: single
+- id: '1752836505906'
+  alias: Beschattung Kind 2 ein
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunnyfromeast", "on") and is_state("input_boolean.beschattung_kind_2",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.set_cover_position
+    metadata: {}
+    data:
+      position: 0
+    target:
+      entity_id:
+      - cover.rollladen_11_kind_2_ost
+  mode: single
+- id: '1752836608451'
+  alias: Beschattung Kind 1 ein
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunnyfromwest", "on") and is_state("input_boolean.beschattung_kind_1",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.set_cover_position
+    metadata: {}
+    data:
+      position: 0
+    target:
+      entity_id:
+      - cover.rollladen_9_kind_1_west
+  mode: single
+- id: '1752836774849'
+  alias: Beschattung WC aus
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunabovenorth", "off") and is_state("input_boolean.beschattung_wc",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.rollladen_7_du_wc_nord
+  mode: single
+- id: '1752836944554'
+  alias: Beschattung Wohnen aus
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunaboveeast", "off") and is_state("input_boolean.beschattung_wohnen",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.set_cover_tilt_position
+    metadata: {}
+    data:
+      tilt_position: 100
+    target:
+      entity_id: cover.jalousie_4_wohnen_ost
+  mode: single
+- id: '1752837062492'
+  alias: Beschattung Küche Süden aus
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunabovesouth", "off") and is_state("input_boolean.beschattung_kuche_suden",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.rollladen_2_kuche_sud
+  mode: single
+- id: '1752837160027'
+  alias: Beschattung Küche Westen aus
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunabovewest", "off") and is_state("input_boolean.beschattung_kuche_westen",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id: cover.rollladen_1_kuche_west
+  mode: single
+- id: '1752837270709'
+  alias: Beschattung Kind 2 aus
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunaboveeast", "off") and is_state("input_boolean.beschattung_kind_2",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.rollladen_11_kind_2_ost
+  mode: single
+- id: '1752837345532'
+  alias: Beschattung Kind 1 aus
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunabovewest", "off") and is_state("input_boolean.beschattung_kind_1",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.rollladen_9_kind_1_west
+  mode: single
+- id: '1758138449141'
+  alias: Beschattung Gästezimmer Norden aus
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunabovenorth", "off") and is_state("input_boolean.beschattung_gastezimmer_norden",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.rollladen_6_buro_nord
+  mode: single
+- id: '1758139669396'
+  alias: Beschattung Gästezimmer Norden ein
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '  {{is_state("binary_sensor.sunnyfromnorth", "on") and is_state("input_boolean.beschattung_gastezimmer_norden",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.set_cover_position
+    metadata: {}
+    data:
+      position: 0
+    target:
+      entity_id:
+      - cover.rollladen_6_buro_nord
+  mode: single
+- id: '1758208163465'
+  alias: Beschattung Gästezimmer Osten ein
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunnyfromeast", "on") and is_state("input_boolean.beschattung_gastezimmer_osten",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.set_cover_position
+    metadata: {}
+    data:
+      position: 0
+    target:
+      entity_id:
+      - cover.rollladen_5_buro_ost
+  mode: single
+- id: '1758208532620'
+  alias: Beschattung Gästezimmer Osten aus
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunaboveeast", "off") and is_state("input_boolean.beschattung_gastezimmer_osten",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id: cover.rollladen_5_buro_ost
+  mode: single
+- id: '1758210071573'
+  alias: Beschattung Essen ein
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunnyfromsouth", "on") and is_state("input_boolean.beschattung_essen",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.set_cover_position
+    metadata: {}
+    data:
+      position: 0
+    target:
+      entity_id:
+      - cover.rollladen_3_essen_sud
+  mode: single
+- id: '1758210218521'
+  alias: Beschattung Essen aus
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunabovesouth", "off") and is_state("input_boolean.beschattung_essen",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.rollladen_3_essen_sud
+  mode: single
+- id: '1758210455996'
+  alias: Beschattung Schlafen ein
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunnyfromeast", "on") and is_state("input_boolean.beschattung_schlafen",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.set_cover_position
+    metadata: {}
+    data:
+      position: 0
+    target:
+      entity_id:
+      - cover.rollladen_10_schlafen_ost
+  mode: single
+- id: '1758210670962'
+  alias: Beschattung Schlafen aus
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunaboveeast", "off") and is_state("input_boolean.beschattung_schlafen",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.rollladen_10_schlafen_ost
+  mode: single
+- id: '1758210817788'
+  alias: Beschattung Bad ein
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunnyfromwest", "on") and is_state("input_boolean.beschattung_bad",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.set_cover_position
+    metadata: {}
+    data:
+      position: 0
+    target:
+      entity_id:
+      - cover.rollladen_8_bad_west
+  mode: single
+- id: '1758210948283'
+  alias: Beschattung Bad aus
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("binary_sensor.sunabovewest", "off") and is_state("input_boolean.beschattung_bad",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.rollladen_8_bad_west
+  mode: single
+- id: '1758655011048'
+  alias: Haustüre öffnen Fingerabdruck Claudi
+  description: ''
+  triggers:
+  - trigger: webhook
+    allowed_methods:
+    - GET
+    local_only: true
+    webhook_id: -TOQVMLAcZBXWQXUDQza3d9eZ
+  conditions: []
+  actions:
+  - metadata: {}
+    data: {}
+    target:
+      entity_id: switch.haustuere_eg_schalten
+    enabled: true
+    action: switch.turn_on
+  mode: single
+- id: '1758655093016'
+  alias: Haustüre öffnen Fingerabdruck Dani
+  description: ''
+  triggers:
+  - trigger: webhook
+    allowed_methods:
+    - GET
+    local_only: true
+    webhook_id: -gg1H0eElBvMqaVUax17kRJT5
+  conditions: []
+  actions:
+  - metadata: {}
+    data: {}
+    target:
+      entity_id: switch.haustuere_eg_schalten
+    enabled: true
+    action: switch.turn_on
+  mode: single
+- id: '1758655152044'
+  alias: Haustüre öffnen Fingerabdruck Leni
+  description: ''
+  triggers:
+  - trigger: webhook
+    allowed_methods:
+    - GET
+    local_only: true
+    webhook_id: -sF-WvdI8V7w2BHXabylO311j
+  conditions: []
+  actions:
+  - parallel:
+    - metadata: {}
+      data: {}
+      target:
+        entity_id: switch.haustuere_eg_schalten
+      action: switch.turn_on
+    - action: script.benachrichtigung_claudi_und_dani
+      metadata: {}
+      data:
+        title: Hautüre
+        message: Leni
+  mode: single
+- id: '1758655193736'
+  alias: Haustüre öffnen Fingerabdruck Maya
+  description: ''
+  triggers:
+  - trigger: webhook
+    allowed_methods:
+    - GET
+    local_only: true
+    webhook_id: -JoFyXVL5uV6TPFe7oggm8IAU
+  conditions: []
+  actions:
+  - parallel:
+    - metadata: {}
+      data: {}
+      target:
+        entity_id: switch.haustuere_eg_schalten
+      action: switch.turn_on
+    - action: script.benachrichtigung_claudi_und_dani
+      metadata: {}
+      data:
+        title: Hautüre
+        message: Maya
+  mode: single
+- id: '1758655369810'
+  alias: Haustüre öffnen RFID Garagenschlüssel
+  description: ''
+  triggers:
+  - trigger: webhook
+    allowed_methods:
+    - GET
+    local_only: true
+    webhook_id: -8wD8qLemnTtbJ64zQ0zHMD9M
+  conditions: []
+  actions:
+  - metadata: {}
+    data: {}
+    target:
+      entity_id: switch.haustuere_eg_schalten
+    action: switch.turn_on
+  mode: single
+- id: '1763203169728'
+  alias: Haustüre öffnen RFID Lielle
+  description: ''
+  triggers:
+  - trigger: webhook
+    allowed_methods:
+    - GET
+    local_only: true
+    webhook_id: hausture-offnen-rfid-lielle-lUfx4xeGcdAabWy4Sa0mXztD
+  conditions: []
+  actions:
+  - parallel:
+    - metadata: {}
+      data: {}
+      target:
+        entity_id: switch.haustuere_eg_schalten
+      action: switch.turn_on
+    - action: script.benachrichtigung_claudi_und_dani
+      metadata: {}
+      data:
+        title: Hautüre
+        message: Lielle
+  mode: single
+- id: '1764099744352'
+  alias: Licht Garten ein wenn Tür Küche öffnet
+  description: ''
+  triggers:
+  - entity_id:
+    - binary_sensor.kitchen_door_open
+    to:
+    - 'on'
+    trigger: state
+  conditions:
+  - condition: sun
+    before: sunrise
+    after: sunset
+    after_offset: 00:30:00
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id: light.m_licht_garten_sud_schalten
+  mode: single
+- id: '1764099829871'
+  alias: Licht Garten aus wenn Tür Küche schließt
+  description: ''
+  triggers:
+  - entity_id:
+    - binary_sensor.kitchen_door_open
+    to:
+    - 'off'
+    trigger: state
+  conditions: []
+  actions:
+  - action: light.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id: light.m_licht_garten_sud_schalten
+  mode: single

@@ -1,0 +1,4 @@
+- resource: https://www.home-assistant.io/integrations/
+  sensor:
+    - name: IFTTT status
+      select: ".component-status"

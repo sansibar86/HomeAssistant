@@ -1,0 +1,229 @@
+binary_sensor:
+  - name: "Dani_is_in_car"
+    state: "{{'MAC-REDACTED (Audi MMI 0552)' in state_attr('sensor.pixel_6a_bluetooth_connection', 'connected_paired_devices') }}"
+  - name: "sleeping_dani"
+    state: >
+      {{is_state("binary_sensor.smartphone_bett_dani", "on") and is_state("sensor.pixel_6a_charger_type", "ac")}}
+  - name: "sleeping_or_away_dani"
+    state: >
+      {{not is_state("person.daniel", "home") or is_state("binary_sensor.sleeping_dani", "on")}}
+  - name: "sleeping_claudi"
+    state: >
+      {{is_state("binary_sensor.smartphone_bett_claudi", "on") and is_state("sensor.pixel_8a_charger_type", "ac")}}
+  - name: "sleeping_or_away_claudi"
+    state: >
+      {{not is_state("person.claudia", "home") or is_state("binary_sensor.sleeping_claudi", "on")}}
+  - name: "everyone_is_sleeping_or_away"
+    state: >
+      {{is_state("binary_sensor.sleeping_or_away_claudi", "on") and is_state("binary_sensor.sleeping_or_away_dani", "on")}}
+  - name: "any_smartphone_at_home_is_charging"
+    state: >
+      {{(is_state("sensor.pixel_6a_charger_type", "ac") or not is_state("person.daniel", "home")) and
+      (is_state("sensor.pixel_8a_charger_type", "ac") or not is_state("person.claudia", "home")) and 
+      states("zone.home") > "0"}}
+  - name: "everyone_at_home_is_sleeping"
+    state: >
+      {{is_state("binary_sensor.everyone_is_sleeping_or_away", "on") and 
+      is_state("binary_sensor.any_smartphone_at_home_is_charging", "on")}}
+
+  # VentCube fresh
+  - name: "VentCube Meldung Druckwächter Aktiv"
+    unique_id: ventcube_meldung_druckwachter_aktiv
+    device_class: problem
+    state: >
+      {% set mapper = {
+        '0': 'off',
+        '1': 'on'} %}
+      {% set state =  states.sensor.ventcube_druckwachter_aktiv.state %}
+      {{ mapper[state] if state in mapper else 'Unknown' }}
+  - name: "VentCube Meldung EVU Sperre aktiv"
+    unique_id: ventcube_meldung_evu_sperre_aktiv
+    device_class: problem
+    state: >
+      {% set mapper = {
+        '0': 'off',
+        '1': 'on'} %}
+      {% set state =  states.sensor.ventcube_evu_sperre_aktiv.state %}
+      {{ mapper[state] if state in mapper else 'Unknown' }}
+  - name: "VentCube Meldung Wartungstür offen"
+    unique_id: ventcube_meldung_wartungstur_offen
+    device_class: problem
+    state: >
+      {% set mapper = {
+        '0': 'off',
+        '1': 'on'} %}
+      {% set state =  states.sensor.ventcube_wartungstur_offen.state %}
+      {{ mapper[state] if state in mapper else 'Unknown' }}  
+  - name: "VentCube Meldung Gerätefilter verschmutzt"
+    unique_id: ventcube_meldung_geratefilter_verschmutzt
+    device_class: problem
+    state: >
+      {% set mapper = {
+        '0': 'off',
+        '1': 'on'} %}
+      {% set state =  states.sensor.ventcube_geratefilter_verschmutzt.state %}
+      {{ mapper[state] if state in mapper else 'Unknown' }}     
+  - name: "VentCube Meldung Vorgelagerter Filter verschmutzt"
+    unique_id: ventcube_meldung_vorgelagerter_filter_verschmutzt
+    device_class: problem
+    state: >
+      {% set mapper = {
+        '0': 'on',
+        '1': 'off'} %}
+      {% set state =  states.sensor.ventcube_vorgelagerter_filter_verschmutzt.state %}
+      {{ mapper[state] if state in mapper else 'Unknown' }}     
+  - name: "VentCube Meldung Zuluft Zu Kalt"
+    unique_id: ventcube_meldung_zuluft_zu_kalt
+    device_class: problem
+    state: >
+      {% set mapper = {
+        '0': 'off',
+        '1': 'on'} %}
+      {% set state =  states.sensor.ventcube_zuluft_zu_kalt.state %}
+      {{ mapper[state] if state in mapper else 'Unknown' }}  
+
+sensor:
+  # Max work time calculator
+  - name: "Workingtimer_start"
+    state : >
+      {{as_datetime(states("input_datetime.workingtimer_last_time_arived_at_work")) + as_timedelta(states("input_datetime.workingtimer_time_from_car_to_tracking_terminal"))}}
+  - name: "Workingtimer_start_display"
+    state : >
+      {{as_datetime(states("sensor.workingtimer_start")).strftime('%H:%M:%S %d.%m.%Y')}}
+  - name: "Workingtimer_regular_limit"
+    state : >
+      {{as_datetime(states("sensor.workingtimer_start")) + timedelta( hours = (states('input_number.workingtimer_regular_working_time')) | float) + as_timedelta(states("input_datetime.workingtimer_break_duration"))}}
+  - name: "Workingtimer_regular_limit_display"
+    state : >
+      {{as_datetime(states("sensor.workingtimer_regular_limit")).strftime('%H:%M:%S %d.%m.%Y')}}
+  - name: "Workingtimer_max_limit_no_break"
+    state : >
+      {{(as_datetime(states("sensor.workingtimer_start")) + timedelta( hours = 6)).strftime('%H:%M:%S %d.%m.%Y')}}
+  - name: "Workingtimer_max_limit"
+    state : >
+      {{(as_datetime(states("sensor.workingtimer_start")) + timedelta( hours = 10) + as_timedelta(states("input_datetime.workingtimer_break_duration"))).strftime('%H:%M:%S %d.%m.%Y')}}
+  - name: "Workingtimer_countdown_regular_limit"
+    state : >
+      {% if(as_timestamp(states("sensor.workingtimer_regular_limit")) > as_timestamp(now())) %} 
+          {{timedelta( hours = ((as_timestamp(states("sensor.workingtimer_regular_limit")) - as_timestamp(now().replace(microsecond=0))) / 3600))}}
+      {% else %}
+          {{as_timedelta('0')}}
+      {% endif %}
+  
+  # VentCube fresh sensors
+  - unique_id: ventcube_betriebsart_text
+    default_entity_id: sensor.ventcube_betriebsart_text
+    name: VentCube Betriebsart
+    state: >
+      {% set mapper = {
+        '0': 'Aus',
+        '1': 'Handbetrieb',
+        '2': 'Winterbetrieb',
+        '3': 'Sommerbetrieb',
+        '4': 'Sommer Abluft'} 
+      %}
+      {% set state =  states.sensor.ventcube_betriebsart.state %} {{ mapper[state] 
+      if state in mapper else 'Unknown' }}
+  - unique_id: ventcube_bypass_zustand_text
+    default_entity_id: sensor.ventcube_bypass_zustand_text
+    name: VentCube Zustand Bypass
+    state: >
+      {% set mapper = {
+        '0': 'Geschlossen',
+        '1': 'Offen (Kühlen)',
+        '2': 'Offen (Heizen)'} 
+      %}
+      {% set state =  states.sensor.ventcube_bypass_zustand.state %} {{ mapper[state] 
+      if state in mapper else 'Unknown' }}
+  - unique_id: ventcube_zustand_aussenklappe_text
+    default_entity_id: sensor.ventcube_zustand_aussenklappe_text
+    name: VentCube Zustand Außenklappe
+    state: >
+      {% set mapper = {
+        '0': 'Geschlossen',
+        '1': 'Offen'}
+      %}
+      {% set state =  states.sensor.ventcube_zustand_aussenklappe.state %} {{ mapper[state] if
+        state in mapper else 'Unknown' }}
+  - unique_id: ventcube_status_waermepumpe_text
+    default_entity_id: sensor.ventcube_status_waermepumpe_text
+    name: VentCube Status Wärmepumpe
+    state: >
+      {% set mapper = {
+        '0': 'Aus',
+        '5': 'WP Heizen',
+        '49': 'WP Kühlen'}
+      %}
+      {% set state =  states.sensor.ventcube_status_waermepumpe.state %} {{ mapper[state]
+      if state in mapper else 'Unknown' }}
+  - unique_id: ventcube_heiz_kuehlfunktion_text
+    default_entity_id: sensor.ventcube_heiz_kuehlfunktion_text
+    name: VentCube Status Heiz- Kühlfunktion
+    state: >
+      {% set mapper = {
+        '0': 'Aus',
+        '1': 'Heizen',
+        '2': 'Kühlen',
+        '3': 'Auto T-Außen',
+        '4': 'Auto Digitaler Eingang'}
+      %}
+      {% set state =  states.sensor.ventcube_heiz_kuehlfunktion.state %} {{ mapper[state]
+      if state in mapper else 'Unknown' }}
+  - unique_id: ventcube_status_nachheizregister_text
+    default_entity_id: sensor.ventcube_status_nachheizregister_text
+    name: VentCube Status Nachheizregister
+    state: >
+      {% set mapper = {
+        '0': 'Inaktiv',
+        '1': 'Aktiv'}
+      %}
+      {% set state =  states.sensor.ventcube_status_nachheizregister.state %} {{ mapper[state]
+      if state in mapper else 'Unknown' }}
+  - unique_id: ventcube_status_vorheizregister_text
+    default_entity_id: sensor.ventcube_status_vorheizregister_text
+    name: VentCube Status Vorheizregister
+    state: >
+      {% set mapper = {
+        '0': 'Aus',
+        '1': 'VHR1 Aktiv',
+        '2': 'VHR2 Aktiv',
+        '3': 'VHR1+2 Aktiv'}
+      %}
+      {% set state =  states.sensor.ventcube_status_vorheizregister.state %} {{ mapper[state]
+      if state in mapper else 'Unknown' }}
+  - unique_id: ventcube_status_stosslueftung_text
+    default_entity_id: sensor.ventcube_status_stosslueftung_text
+    name: VentCube Status Stoßlüftung
+    state: >
+      {% set mapper = {
+        '0': 'Aus',
+        '1': 'Aktiv'}
+      %}
+      {% set state =  states.sensor.ventcube_status_stosslueftung.state %} {{ mapper[state] if
+      state in mapper else 'Unknown' }}
+  - unique_id: ventcube_status_geblaese_zuluft_text
+    default_entity_id: sensor.ventcube_status_geblaese_zuluft_text
+    name: VentCube Status Gebläse Zuluft
+    state: >
+      {% set mapper = {
+        '0': 'Deaktiviert',
+        '1': 'Anlaufphase',
+        '2': 'Aktiv',
+        '5': 'Standby',
+        '6': 'Fehler'}
+      %}
+      {% set state =  states.sensor.ventcube_status_geblaese_zuluft.state %} {{ mapper[state] if
+      state in mapper else 'Unknown' }}
+  - unique_id: ventcube_status_geblaese_abluft_text
+    default_entity_id: sensor.ventcube_status_geblaese_abluft_text
+    name: VentCube Status Gebläse Abluft
+    state: >
+      {% set mapper = {
+        '0': 'Deaktiviert',
+        '1': 'Anlaufphase',
+        '2': 'Aktiv',
+        '5': 'Standby',
+        '6': 'Fehler'} 
+      %}
+      {% set state =  states.sensor.ventcube_status_geblaese_abluft.state %}
+      {{ mapper[state] if state in mapper else 'Unknown' }}
