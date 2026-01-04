@@ -18,7 +18,7 @@ homeassistant:
   packages: !include_dir_named packages
 
 emulated_hue:
-  host_ip: !secrets emulated_hue_host_ip
+  host_ip: !secret emulated_hue_host_ip
   listen_port: 8082
   expose_by_default: false
   entities:
@@ -29,6 +29,7 @@ emulated_hue:
 http:
   use_x_forwarded_for: true
   trusted_proxies:
+    - 192.0.2.1
     - 192.0.2.1/8
 
 notify:
