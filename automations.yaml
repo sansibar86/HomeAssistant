@@ -352,11 +352,11 @@
     attribute: temperature
     below: 5
   actions:
-  - action: script.benachrichtigung_claudi_und_dani
+  - action: script.1768237704664
     metadata: {}
     data:
-      title: Tür o. Fenster
       message: noch offen
+      title: Tür o. Fenster
   mode: parallel
   max: 10
 - id: '1715683641247'

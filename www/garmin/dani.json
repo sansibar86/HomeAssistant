@@ -31,7 +31,7 @@
     }
     },
     {
-      "name": "RoomLielle",
+      "name": "Lielle",
       "title": "Lielle",
       "type": "group",
       "items": [
@@ -52,7 +52,7 @@
           "tap_action": {
             "action": "light.turn_on",
             "data": {
-              "brightness_pct": 13
+              "brightness_pct": 5
             }
           }
         },
@@ -63,7 +63,7 @@
           "tap_action": {
             "action": "light.turn_on",
             "data": {
-              "brightness_pct": 255
+              "brightness_pct": 100
             }
           }
         },
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "name": "RoomAvelie",
+      "name": "Avelie",
       "title": "Avelie",
       "type": "group",
       "items": [
@@ -101,7 +101,7 @@
           "tap_action": {
             "action": "light.turn_on",
             "data": {
-              "brightness_pct": 13
+              "brightness_pct": 5
             }
           }
         },
@@ -112,7 +112,7 @@
           "tap_action": {
             "action": "light.turn_on",
             "data": {
-              "brightness_pct": 255
+              "brightness_pct": 100
             }
           }
         },
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "name": "RoomSchlafen",
+      "name": "Schlafen",
       "title": "Schlafen",
       "type": "group",
       "items": [
@@ -150,7 +150,7 @@
           "tap_action": {
             "action": "light.turn_on",
             "data": {
-              "brightness_pct": 13
+              "brightness_pct": 5
             }
           }
         },
@@ -161,7 +161,7 @@
           "tap_action": {
             "action": "light.turn_on",
             "data": {
-              "brightness_pct": 255
+              "brightness_pct": 100
             }
           }
         },

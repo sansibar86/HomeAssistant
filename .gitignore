@@ -1,0 +1,64 @@
+# Home Assistant .gitignore
+# This file contains patterns for files and directories that should be ignored by Git
+# when working with a Home Assistant configuration.
+
+# Logs
+*.log
+home-assistant.log*
+
+# Backups
+backups/
+
+# Dependencies
+deps/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Editor directories and files
+.vscode/
+.idea/
+
+# Home Assistant database files
+home-assistant_v2.db*
+*.db-shm
+*.db-wal
+*.db
+
+# Temporary files
+*.tmp
+*.swp
+*~
+.storage/
+
+# Custom components (uncomment if you want to ignore specific custom components)
+custom_components/
+
+# Secrets (uncomment if you want to ignore secrets.yaml)
+secrets.yaml
+
+# Custom components cache (if using HACS or similar)
+# custom_components/*/translations/*.json (if generated)
+
+# Node modules (if any frontend customizations)
+node_modules/
+
+# Other potential ignores
+# tts/
+www/community/lovelace-*
+blueprints/
+
+*.lock
+.HA_VERSION
+.shopping_list.json
+
+# Certificates
+*.pem

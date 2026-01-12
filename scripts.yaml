@@ -229,3 +229,84 @@ benachrichtigung_claudi_und_dani:
         text:
       name: title
       description: Message title
+'1768237704664':
+  sequence:
+  - parallel:
+    - action: script.benachrichtigung_dani_wenn_zuhause
+      metadata: {}
+      data:
+        message: '{{ message }}'
+        title: '{{ title }}'
+    - action: script.benachrichtigung_claudi_wenn_zuhause
+      metadata: {}
+      data:
+        message: '{{ message }}'
+        title: '{{ title }}'
+  alias: Benachrichtigung Claudi und Dani wenn Zuhause
+  description: ''
+  fields:
+    message:
+      selector:
+        text:
+      name: message
+      required: true
+      description: Message content
+    title:
+      selector:
+        text:
+      name: title
+      description: Message title
+benachrichtigung_dani_wenn_zuhause:
+  sequence:
+  - if:
+    - condition: state
+      entity_id: person.daniel
+      state:
+      - home
+    then:
+    - action: script.benachrichtigung_dani
+      metadata: {}
+      data:
+        message: '{{ message }}'
+        title: '{{ title }}'
+  alias: Benachrichtigung Dani wenn Zuhause
+  description: ''
+  fields:
+    message:
+      selector:
+        text:
+      name: message
+      required: true
+      description: Message content
+    title:
+      selector:
+        text:
+      name: title
+      description: Message title
+benachrichtigung_claudi_wenn_zuhause:
+  sequence:
+  - if:
+    - condition: state
+      entity_id: person.claudia
+      state:
+      - home
+    then:
+    - action: script.benachrichtigung_claudi
+      metadata: {}
+      data:
+        message: '{{ message }}'
+        title: '{{ title }}'
+  alias: Benachrichtigung Claudi wenn Zuhause
+  description: ''
+  fields:
+    message:
+      selector:
+        text:
+      name: message
+      required: true
+      description: Message content
+    title:
+      selector:
+        text:
+      name: title
+      description: Message title
