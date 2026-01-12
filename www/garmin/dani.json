@@ -1,0 +1,181 @@
+{
+  "$schema": "https://raw.githubusercontent.com/house-of-abbey/GarminHomeAssistant/main/config.schema.json",
+  "title": "Home",
+  "items": [
+    {
+      "entity": "switch.haustuere_eg_schalten",
+      "name": "Haustüre schalten",
+      "type": "toggle"
+    },
+    {
+      "entity": "switch.garagentor_schalten",
+      "name": "Garagentor schalten",
+      "type": "toggle"
+    },
+    {
+    "entity": "scene.kinder_schlafen",
+    "name": "Kinder Schlafen",
+    "type": "tap",
+    "tap_action": {
+        "action": "scene.turn_on",
+        "confirm": true
+    }
+    },
+    {
+    "entity": "script.rolladen_dg_hoch",
+    "name": "Rolladen DG hoch",
+    "type": "tap",
+    "tap_action": {
+        "action": "script.turn_on",
+        "confirm": true
+    }
+    },
+    {
+      "name": "RoomLielle",
+      "title": "Lielle",
+      "type": "group",
+      "items": [
+        {
+          "entity": "light.f1_licht_kind_1_210_schalten_dim",
+          "name": "Licht aus",
+          "type": "tap",
+          "tap_action": {
+            "action": "light.turn_off",
+            "data": {
+            }
+          }
+        },
+        {
+          "entity": "light.f1_licht_kind_1_210_schalten_dim",
+          "name": "Licht 5%",
+          "type": "tap",
+          "tap_action": {
+            "action": "light.turn_on",
+            "data": {
+              "brightness_pct": 13
+            }
+          }
+        },
+        {
+          "entity": "light.f1_licht_kind_1_210_schalten_dim",
+          "name": "Licht 100%",
+          "type": "tap",
+          "tap_action": {
+            "action": "light.turn_on",
+            "data": {
+              "brightness_pct": 255
+            }
+          }
+        },
+        {
+          "entity": "cover.rollladen_9_kind_1_west",
+          "name": "Rolladen runter",
+          "type": "tap",
+          "tap_action": {
+            "action": "cover.close_cover",
+            "data": {
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "RoomAvelie",
+      "title": "Avelie",
+      "type": "group",
+      "items": [
+        {
+          "entity": "light.h1_licht_kind_2_211_schalten_dim",
+          "name": "Licht aus",
+          "type": "tap",
+          "tap_action": {
+            "action": "light.turn_off",
+            "data": {
+            }
+          }
+        },
+        {
+          "entity": "light.h1_licht_kind_2_211_schalten_dim",
+          "name": "Licht 5%",
+          "type": "tap",
+          "tap_action": {
+            "action": "light.turn_on",
+            "data": {
+              "brightness_pct": 13
+            }
+          }
+        },
+        {
+          "entity": "light.h1_licht_kind_2_211_schalten_dim",
+          "name": "Licht 100%",
+          "type": "tap",
+          "tap_action": {
+            "action": "light.turn_on",
+            "data": {
+              "brightness_pct": 255
+            }
+          }
+        },
+        {
+          "entity": "cover.rollladen_11_kind_2_ost",
+          "name": "Rolladen runter",
+          "type": "tap",
+          "tap_action": {
+            "action": "cover.close_cover",
+            "data": {
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "RoomSchlafen",
+      "title": "Schlafen",
+      "type": "group",
+      "items": [
+        {
+          "entity": "light.g1_licht_schlafen_208_schalten_dim",
+          "name": "Licht aus",
+          "type": "tap",
+          "tap_action": {
+            "action": "light.turn_off",
+            "data": {
+            }
+          }
+        },
+        {
+          "entity": "light.g1_licht_schlafen_208_schalten_dim",
+          "name": "Licht 5%",
+          "type": "tap",
+          "tap_action": {
+            "action": "light.turn_on",
+            "data": {
+              "brightness_pct": 13
+            }
+          }
+        },
+        {
+          "entity": "light.g1_licht_schlafen_208_schalten_dim",
+          "name": "Licht 100%",
+          "type": "tap",
+          "tap_action": {
+            "action": "light.turn_on",
+            "data": {
+              "brightness_pct": 255
+            }
+          }
+        },
+        {
+          "entity": "cover.rollladen_10_schlafen_ost",
+          "name": "Rolladen runter",
+          "type": "tap",
+          "tap_action": {
+            "action": "cover.close_cover",
+            "data": {
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
