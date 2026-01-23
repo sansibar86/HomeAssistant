@@ -1589,3 +1589,82 @@
     target:
       entity_id: light.m_licht_garten_sud_schalten
   mode: single
+- id: '1768502630999'
+  alias: Benachrichtigung Dani wenn Claudi im Auto
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.claudi_is_in_car
+    to:
+    - 'on'
+  conditions:
+  - condition: not
+    conditions:
+    - condition: state
+      entity_id: person.claudia
+      state:
+      - home
+  actions:
+  - action: script.benachrichtigung_dani_wenn_zuhause
+    metadata: {}
+    data:
+      message: Claudi im Auto
+  mode: single
+- id: '1768847836879'
+  alias: Benachrichtigung Claudi Dani Temperatur Verteilerschrank
+  description: ''
+  triggers:
+  - trigger: numeric_state
+    entity_id:
+    - sensor.powermeter_haushalt_temperature
+    above: 60
+  conditions: []
+  actions:
+  - action: script.benachrichtigung_claudi_und_dani
+    metadata: {}
+    data:
+      message: Temperatur Verteilerschrank kritisch
+  mode: single
+- id: '1769080371033'
+  alias: Benachrichtigung Daniel wenn Uptime-Kuma inaktiv
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - sensor.home_status
+    from:
+    - up
+    for:
+      hours: 0
+      minutes: 5
+      seconds: 0
+  conditions: []
+  actions:
+  - action: script.benachrichtigung_dani
+    metadata: {}
+    data:
+      title: Uptime Kuma
+      message: Home nicht mehr aktiv
+  mode: single
+- id: '1769082973728'
+  alias: Benachrichtigung Dani wenn Uptime Kuma aktiv
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - sensor.home_status
+    to:
+    - up
+    for:
+      hours: 0
+      minutes: 5
+      seconds: 0
+  conditions: []
+  actions:
+  - action: script.benachrichtigung_dani
+    metadata: {}
+    data:
+      title: Uptime Kuma
+      message: Home wieder aktiv
+  mode: single
