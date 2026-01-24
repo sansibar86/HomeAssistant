@@ -13,6 +13,16 @@
       "type": "toggle"
     },
     {
+      "name": "Außen",
+      "type": "info",
+      "content": "{% if is_state('weather.home', 'rainy') %}🌧️{% else %}🌡️{% endif %} {{ states('sensor.outdoor_temperature') }}°C"
+    },
+    {
+      "name": "Claudi",
+      "type": "info",
+      "content": "{{ states('person.claudia') }}"
+    },
+    {
     "entity": "scene.kinder_schlafen",
     "name": "Kinder Schlafen",
     "type": "tap",
@@ -76,6 +86,16 @@
             "data": {
             }
           }
+        },
+        {
+          "entity": "cover.rollladen_9_kind_1_west",
+          "name": "Rolladen hoch",
+          "type": "tap",
+          "tap_action": {
+            "action": "cover.open_cover",
+            "data": {
+            }
+          }
         }
       ]
     },
@@ -125,6 +145,16 @@
             "data": {
             }
           }
+        },
+        {
+          "entity": "cover.rollladen_11_kind_2_ost",
+          "name": "Rolladen hoch",
+          "type": "tap",
+          "tap_action": {
+            "action": "cover.open_cover",
+            "data": {
+            }
+          }
         }
       ]
     },
@@ -171,6 +201,16 @@
           "type": "tap",
           "tap_action": {
             "action": "cover.close_cover",
+            "data": {
+            }
+          }
+        },
+        {
+          "entity": "cover.rollladen_10_schlafen_ost",
+          "name": "Rolladen hoch",
+          "type": "tap",
+          "tap_action": {
+            "action": "cover.open_cover",
             "data": {
             }
           }

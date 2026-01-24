@@ -1639,7 +1639,12 @@
       hours: 0
       minutes: 5
       seconds: 0
-  conditions: []
+  conditions:
+  - condition: not
+    conditions:
+    - condition: time
+      after: 04:45:00
+      before: 05:30:00
   actions:
   - action: script.benachrichtigung_dani
     metadata: {}
@@ -1660,7 +1665,12 @@
       hours: 0
       minutes: 5
       seconds: 0
-  conditions: []
+  conditions:
+  - condition: not
+    conditions:
+    - condition: time
+      after: 04:45:00
+      before: 05:30:00
   actions:
   - action: script.benachrichtigung_dani
     metadata: {}
