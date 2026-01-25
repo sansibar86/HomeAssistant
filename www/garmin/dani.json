@@ -4,16 +4,16 @@
   "items": [
     {
       "entity": "switch.haustuere_eg_schalten",
-      "name": "Haustüre schalten",
+      "name": "🚪",
       "type": "toggle"
     },
     {
       "entity": "switch.garagentor_schalten",
-      "name": "Garagentor schalten",
+      "name": "🚗",
       "type": "toggle"
     },
     {
-      "name": "Außen",
+      "name": "🏡",
       "type": "info",
       "content": "{% if is_state('weather.home', 'rainy') %}🌧️{% else %}🌡️{% endif %} {{ states('sensor.outdoor_temperature') }}°C"
     },
@@ -33,7 +33,7 @@
     },
     {
     "entity": "script.rolladen_dg_hoch",
-    "name": "Rolladen DG hoch",
+    "name": "🪟 ⬆️ DG",
     "type": "tap",
     "tap_action": {
         "action": "script.turn_on",
@@ -47,7 +47,7 @@
       "items": [
         {
           "entity": "light.f1_licht_kind_1_210_schalten_dim",
-          "name": "Licht aus",
+          "name": "💡 aus",
           "type": "tap",
           "tap_action": {
             "action": "light.turn_off",
@@ -57,7 +57,7 @@
         },
         {
           "entity": "light.f1_licht_kind_1_210_schalten_dim",
-          "name": "Licht 5%",
+          "name": "💡 5%",
           "type": "tap",
           "tap_action": {
             "action": "light.turn_on",
@@ -68,7 +68,7 @@
         },
         {
           "entity": "light.f1_licht_kind_1_210_schalten_dim",
-          "name": "Licht 100%",
+          "name": "💡 100%",
           "type": "tap",
           "tap_action": {
             "action": "light.turn_on",
@@ -79,7 +79,7 @@
         },
         {
           "entity": "cover.rollladen_9_kind_1_west",
-          "name": "Rolladen runter",
+          "name": "🪟 ⬇️",
           "type": "tap",
           "tap_action": {
             "action": "cover.close_cover",
@@ -89,7 +89,7 @@
         },
         {
           "entity": "cover.rollladen_9_kind_1_west",
-          "name": "Rolladen hoch",
+          "name": "🪟 ⬆️",
           "type": "tap",
           "tap_action": {
             "action": "cover.open_cover",
@@ -106,7 +106,7 @@
       "items": [
         {
           "entity": "light.h1_licht_kind_2_211_schalten_dim",
-          "name": "Licht aus",
+          "name": "💡 aus",
           "type": "tap",
           "tap_action": {
             "action": "light.turn_off",
@@ -116,7 +116,7 @@
         },
         {
           "entity": "light.h1_licht_kind_2_211_schalten_dim",
-          "name": "Licht 5%",
+          "name": "💡 5%",
           "type": "tap",
           "tap_action": {
             "action": "light.turn_on",
@@ -127,7 +127,7 @@
         },
         {
           "entity": "light.h1_licht_kind_2_211_schalten_dim",
-          "name": "Licht 100%",
+          "name": "💡 100%",
           "type": "tap",
           "tap_action": {
             "action": "light.turn_on",
@@ -138,7 +138,7 @@
         },
         {
           "entity": "cover.rollladen_11_kind_2_ost",
-          "name": "Rolladen runter",
+          "name": "🪟 ⬇️",
           "type": "tap",
           "tap_action": {
             "action": "cover.close_cover",
@@ -148,7 +148,7 @@
         },
         {
           "entity": "cover.rollladen_11_kind_2_ost",
-          "name": "Rolladen hoch",
+          "name": "🪟 ⬆️",
           "type": "tap",
           "tap_action": {
             "action": "cover.open_cover",
@@ -165,7 +165,7 @@
       "items": [
         {
           "entity": "light.g1_licht_schlafen_208_schalten_dim",
-          "name": "Licht aus",
+          "name": "💡 aus",
           "type": "tap",
           "tap_action": {
             "action": "light.turn_off",
@@ -175,7 +175,7 @@
         },
         {
           "entity": "light.g1_licht_schlafen_208_schalten_dim",
-          "name": "Licht 5%",
+          "name": "💡 5%",
           "type": "tap",
           "tap_action": {
             "action": "light.turn_on",
@@ -186,7 +186,7 @@
         },
         {
           "entity": "light.g1_licht_schlafen_208_schalten_dim",
-          "name": "Licht 100%",
+          "name": "💡 100%",
           "type": "tap",
           "tap_action": {
             "action": "light.turn_on",
@@ -197,7 +197,7 @@
         },
         {
           "entity": "cover.rollladen_10_schlafen_ost",
-          "name": "Rolladen runter",
+          "name": "🪟 ⬇️",
           "type": "tap",
           "tap_action": {
             "action": "cover.close_cover",
@@ -207,7 +207,7 @@
         },
         {
           "entity": "cover.rollladen_10_schlafen_ost",
-          "name": "Rolladen hoch",
+          "name": "🪟 ⬆️",
           "type": "tap",
           "tap_action": {
             "action": "cover.open_cover",

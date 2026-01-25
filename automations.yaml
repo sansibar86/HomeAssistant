@@ -1635,10 +1635,6 @@
     - sensor.home_status
     from:
     - up
-    for:
-      hours: 0
-      minutes: 5
-      seconds: 0
   conditions:
   - condition: not
     conditions:
@@ -1661,10 +1657,6 @@
     - sensor.home_status
     to:
     - up
-    for:
-      hours: 0
-      minutes: 5
-      seconds: 0
   conditions:
   - condition: not
     conditions:
