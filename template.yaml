@@ -1,9 +1,9 @@
 binary_sensor:
   - name: "Dani_is_in_car"
-    state: "{{'MAC-REDACTED (Audi MMI 0552)' in state_attr('sensor.pixel_6a_bluetooth_connection', 'connected_paired_devices') }}"
+    state: "{{'MAC-REDACTED (Audi MMI 0552)' in state_attr('sensor.pixel_9a_bluetooth_connection', 'connected_paired_devices') }}"
   - name: "sleeping_dani"
     state: >
-      {{is_state("binary_sensor.smartphone_bett_dani", "on") and is_state("sensor.pixel_6a_charger_type", "ac")}}
+      {{is_state("binary_sensor.smartphone_bett_dani", "on") and is_state("sensor.pixel_9a_charger_type", "ac")}}
   - name: "sleeping_or_away_dani"
     state: >
       {{not is_state("person.daniel", "home") or is_state("binary_sensor.sleeping_dani", "on")}}
@@ -18,7 +18,7 @@ binary_sensor:
       {{is_state("binary_sensor.sleeping_or_away_claudi", "on") and is_state("binary_sensor.sleeping_or_away_dani", "on")}}
   - name: "any_smartphone_at_home_is_charging"
     state: >
-      {{(is_state("sensor.pixel_6a_charger_type", "ac") or not is_state("person.daniel", "home")) and
+      {{(is_state("sensor.pixel_9a_charger_type", "ac") or not is_state("person.daniel", "home")) and
       (is_state("sensor.pixel_8a_charger_type", "ac") or not is_state("person.claudia", "home")) and 
       states("zone.home") > "0"}}
   - name: "everyone_at_home_is_sleeping"

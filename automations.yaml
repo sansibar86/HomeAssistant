@@ -92,10 +92,11 @@
     - binary_sensor.water_leak
     to: 'on'
   condition: []
-  action:
-  - service: notify.daniel
+  actions:
+  - action: script.benachrichtigung_claudi_und_dani
+    metadata: {}
     data:
-      message: Wasser Lekage
+      message: Wasserleckage
   mode: single
 - id: '1699646772790'
   alias: Benachrichtigung wenn Fenster noch offen
@@ -138,14 +139,11 @@
     state: 'on'
     entity_id: input_boolean.alarmanlage_status
   actions:
-  - action: notify.daniel
+  - action: script.benachrichtigung_claudi_und_dani
+    metadata: {}
     data:
-      message: EG wurde gerade geöffnet
       title: Tür o. Fenster
-  - action: notify.mobile_app_pixel_8a
-    data:
       message: EG wurde gerade geöffnet
-      title: Tür o. Fenster
   - action: light.turn_on
     metadata: {}
     data:
@@ -245,6 +243,12 @@
     - group.desk_devices
     to: home
     trigger: state
+    enabled: false
+  - trigger: state
+    entity_id:
+    - device_tracker.cc_28_aa_ca_cd_99
+    to:
+    - home
   conditions: []
   actions:
   - metadata: {}
@@ -843,6 +847,12 @@
     - group.desk_devices
     trigger: state
     from: home
+    enabled: false
+  - trigger: state
+    entity_id:
+    - device_tracker.cc_28_aa_ca_cd_99
+    to:
+    - not_home
   conditions: []
   actions:
   - action: switch.turn_off
@@ -1669,4 +1679,25 @@
     data:
       title: Uptime Kuma
       message: Home wieder aktiv
+  mode: single
+- id: '1770568668822'
+  alias: Licht Küche ein wenn Kochfeld an
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - sensor.kochfeld_operation_state
+    to:
+    - ready
+    - run
+  conditions: []
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    target:
+      entity_id:
+      - light.h_licht_kuche_104_schalten_dim
+      - light.hue_light_strip_licht
+    data:
+      brightness_step_pct: 100
   mode: single
