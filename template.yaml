@@ -1,6 +1,4 @@
 binary_sensor:
-  - name: "Dani_is_in_car"
-    state: "{{'MAC-REDACTED (Audi MMI 0552)' in state_attr('sensor.pixel_9a_bluetooth_connection', 'connected_paired_devices') }}"
   - name: "sleeping_dani"
     state: >
       {{is_state("binary_sensor.smartphone_bett_dani", "on") and is_state("sensor.pixel_9a_charger_type", "ac")}}
