@@ -866,7 +866,7 @@
       area_id: keller
   mode: single
 - id: '1735853872560'
-  alias: Rolladen hoch wenn Alarmanlage aus
+  alias: Licht an wenn Alarmanlage aus
   description: ''
   triggers:
   - trigger: state
@@ -982,8 +982,10 @@
   alias: Rolladen runter wenn sonne unten keiner Zuhause
   description: ''
   triggers:
-  - trigger: sun
-    event: sunset
+  - trigger: numeric_state
+    entity_id:
+    - sensor.sun_elevation
+    below: -2
   conditions:
   - condition: numeric_state
     entity_id: zone.home
@@ -1001,9 +1003,10 @@
   alias: Rolladen hoch wenn sonne oben
   description: ''
   triggers:
-  - trigger: sun
-    event: sunrise
-    offset: 0
+  - trigger: numeric_state
+    entity_id:
+    - sensor.sun_elevation
+    above: -2
   conditions:
   - condition: numeric_state
     entity_id: zone.home
@@ -1020,9 +1023,10 @@
   alias: Rolladen runter wenn Sonne unten jemand Zuhause
   description: ''
   triggers:
-  - trigger: sun
-    event: sunset
-    offset: 0:30:00
+  - trigger: numeric_state
+    entity_id:
+    - sensor.sun_elevation
+    below: -2
   conditions:
   - condition: numeric_state
     entity_id: zone.home
@@ -1049,9 +1053,10 @@
   alias: Rolladen hoch wenn sonne oben und jemand zu Hause
   description: ''
   triggers:
-  - trigger: sun
-    event: sunrise
-    offset: -00:15:00
+  - trigger: numeric_state
+    entity_id:
+    - sensor.sun_elevation
+    above: -2
   conditions:
   - condition: numeric_state
     entity_id: zone.home
@@ -1555,6 +1560,7 @@
       target:
         entity_id: switch.haustuere_eg_schalten
       action: switch.turn_on
+      enabled: true
     - action: script.benachrichtigung_claudi_und_dani
       metadata: {}
       data:
@@ -1700,4 +1706,24 @@
       - light.hue_light_strip_licht
     data:
       brightness_step_pct: 100
+  mode: single
+- id: '1771141938866'
+  alias: Benachrichtigung wenn Garagentor offen
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.fk_garagentor_status
+    to:
+    - 'on'
+    for:
+      hours: 0
+      minutes: 15
+      seconds: 0
+  conditions: []
+  actions:
+  - action: script.benachrichtigung_claudi_und_dani
+    metadata: {}
+    data:
+      message: Garagentor noch offen
   mode: single
