@@ -985,7 +985,7 @@
   - trigger: numeric_state
     entity_id:
     - sensor.sun_elevation
-    below: -2
+    below: -3
   conditions:
   - condition: numeric_state
     entity_id: zone.home
@@ -1006,7 +1006,7 @@
   - trigger: numeric_state
     entity_id:
     - sensor.sun_elevation
-    above: -2
+    above: -3
   conditions:
   - condition: numeric_state
     entity_id: zone.home
@@ -1026,7 +1026,7 @@
   - trigger: numeric_state
     entity_id:
     - sensor.sun_elevation
-    below: -2
+    below: -3
   conditions:
   - condition: numeric_state
     entity_id: zone.home
@@ -1056,7 +1056,7 @@
   - trigger: numeric_state
     entity_id:
     - sensor.sun_elevation
-    above: -2
+    above: -3
   conditions:
   - condition: numeric_state
     entity_id: zone.home
