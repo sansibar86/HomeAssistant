@@ -1079,7 +1079,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunnyfromnorth", "on") and is_state("input_boolean.beschattung_wc",
+    value_template: '{{is_state("binary_sensor.sunny_from_north", "on") and is_state("input_boolean.beschattung_wc",
       "on")}}'
   conditions: []
   actions:
@@ -1096,7 +1096,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunnyfromeast", "on") and is_state("input_boolean.beschattung_wohnen",
+    value_template: '{{is_state("binary_sensor.sunny_from_east", "on") and is_state("input_boolean.beschattung_wohnen",
       "on")}}'
   conditions: []
   actions:
@@ -1123,7 +1123,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunnyfromsouth", "on") and is_state("input_boolean.beschattung_kuche_suden",
+    value_template: '{{is_state("binary_sensor.sunny_from_south", "on") and is_state("input_boolean.beschattung_kuche_suden",
       "on")}}'
   conditions: []
   actions:
@@ -1140,7 +1140,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunnyfromwest", "on") and is_state("input_boolean.beschattung_kuche_westen",
+    value_template: '{{is_state("binary_sensor.sunny_from_west", "on") and is_state("input_boolean.beschattung_kuche_westen",
       "on")}}'
   conditions: []
   actions:
@@ -1156,7 +1156,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunnyfromeast", "on") and is_state("input_boolean.beschattung_kind_2",
+    value_template: '{{is_state("binary_sensor.sunny_from_east", "on") and is_state("input_boolean.beschattung_kind_2",
       "on")}}'
   conditions: []
   actions:
@@ -1173,7 +1173,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunnyfromwest", "on") and is_state("input_boolean.beschattung_kind_1",
+    value_template: '{{is_state("binary_sensor.sunny_from_west", "on") and is_state("input_boolean.beschattung_kind_1",
       "on")}}'
   conditions: []
   actions:
@@ -1190,7 +1190,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunabovenorth", "off") and is_state("input_boolean.beschattung_wc",
+    value_template: '{{is_state("binary_sensor.sun_above_north", "off") and is_state("input_boolean.beschattung_wc",
       "on")}}'
   conditions: []
   actions:
@@ -1206,7 +1206,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunaboveeast", "off") and is_state("input_boolean.beschattung_wohnen",
+    value_template: '{{is_state("binary_sensor.sun_above_east", "off") and is_state("input_boolean.beschattung_wohnen",
       "on")}}'
   conditions: []
   actions:
@@ -1222,7 +1222,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunabovesouth", "off") and is_state("input_boolean.beschattung_kuche_suden",
+    value_template: '{{is_state("binary_sensor.sun_above_south", "off") and is_state("input_boolean.beschattung_kuche_suden",
       "on")}}'
   conditions: []
   actions:
@@ -1238,7 +1238,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunabovewest", "off") and is_state("input_boolean.beschattung_kuche_westen",
+    value_template: '{{is_state("binary_sensor.sun_above_west", "off") and is_state("input_boolean.beschattung_kuche_westen",
       "on")}}'
   conditions: []
   actions:
@@ -1253,7 +1253,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunaboveeast", "off") and is_state("input_boolean.beschattung_kind_2",
+    value_template: '{{is_state("binary_sensor.sun_above_east", "off") and is_state("input_boolean.beschattung_kind_2",
       "on")}}'
   conditions: []
   actions:
@@ -1269,7 +1269,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunabovewest", "off") and is_state("input_boolean.beschattung_kind_1",
+    value_template: '{{is_state("binary_sensor.sun_above_west", "off") and is_state("input_boolean.beschattung_kind_1",
       "on")}}'
   conditions: []
   actions:
@@ -1285,7 +1285,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunabovenorth", "off") and is_state("input_boolean.beschattung_gastezimmer_norden",
+    value_template: '{{is_state("binary_sensor.sun_above_north", "off") and is_state("input_boolean.beschattung_gastezimmer_norden",
       "on")}}'
   conditions: []
   actions:
@@ -1301,7 +1301,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '  {{is_state("binary_sensor.sunnyfromnorth", "on") and is_state("input_boolean.beschattung_gastezimmer_norden",
+    value_template: '  {{is_state("binary_sensor.sunny_from_north", "on") and is_state("input_boolean.beschattung_gastezimmer_norden",
       "on")}}'
   conditions: []
   actions:
@@ -1318,7 +1318,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunnyfromeast", "on") and is_state("input_boolean.beschattung_gastezimmer_osten",
+    value_template: '{{is_state("binary_sensor.sunny_from_east", "on") and is_state("input_boolean.beschattung_gastezimmer_osten",
       "on")}}'
   conditions: []
   actions:
@@ -1335,7 +1335,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunaboveeast", "off") and is_state("input_boolean.beschattung_gastezimmer_osten",
+    value_template: '{{is_state("binary_sensor.sun_above_east", "off") and is_state("input_boolean.beschattung_gastezimmer_osten",
       "on")}}'
   conditions: []
   actions:
@@ -1350,7 +1350,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunnyfromsouth", "on") and is_state("input_boolean.beschattung_essen",
+    value_template: '{{is_state("binary_sensor.sunny_from_south", "on") and is_state("input_boolean.beschattung_essen",
       "on")}}'
   conditions: []
   actions:
@@ -1367,7 +1367,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunabovesouth", "off") and is_state("input_boolean.beschattung_essen",
+    value_template: '{{is_state("binary_sensor.sun_above_south", "off") and is_state("input_boolean.beschattung_essen",
       "on")}}'
   conditions: []
   actions:
@@ -1383,7 +1383,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunnyfromeast", "on") and is_state("input_boolean.beschattung_schlafen",
+    value_template: '{{is_state("binary_sensor.sunny_from_east", "on") and is_state("input_boolean.beschattung_schlafen",
       "on")}}'
   conditions: []
   actions:
@@ -1400,7 +1400,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunaboveeast", "off") and is_state("input_boolean.beschattung_schlafen",
+    value_template: '{{is_state("binary_sensor.sun_above_east", "off") and is_state("input_boolean.beschattung_schlafen",
       "on")}}'
   conditions: []
   actions:
@@ -1416,7 +1416,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunnyfromwest", "on") and is_state("input_boolean.beschattung_bad",
+    value_template: '{{is_state("binary_sensor.sunny_from_west", "on") and is_state("input_boolean.beschattung_bad",
       "on")}}'
   conditions: []
   actions:
@@ -1433,7 +1433,7 @@
   description: ''
   triggers:
   - trigger: template
-    value_template: '{{is_state("binary_sensor.sunabovewest", "off") and is_state("input_boolean.beschattung_bad",
+    value_template: '{{is_state("binary_sensor.sun_above_west", "off") and is_state("input_boolean.beschattung_bad",
       "on")}}'
   conditions: []
   actions:
