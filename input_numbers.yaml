@@ -1,0 +1,31 @@
+max_temperature_today:
+  name: "Tageshöchsttemperatur heute"
+  unit_of_measurement: °C
+  min: -50
+  max: 50
+  step: 0.1
+  icon: mdi:thermometer-high
+
+min_temperature_today:
+  name: "Tagestiefsttemperatur heute"
+  unit_of_measurement: °C
+  min: -50
+  max: 50
+  step: 0.1
+  icon: mdi:thermometer-low
+
+min_temperature_auto_cover:
+  name: "Beschattung Schwelle Tageshöchsttemperatur"
+  unit_of_measurement: °C
+  min: 15
+  max: 25
+  step: 0.5
+  icon: mdi:thermometer-high
+
+sun_elevation_switch_cover:
+  name: "Rollanden Sonnenstand Schwelle"
+  unit_of_measurement: °
+  min: -5
+  max: 5
+  step: 0.5
+  icon: mdi:sun-angle

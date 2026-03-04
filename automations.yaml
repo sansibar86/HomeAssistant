@@ -23,22 +23,24 @@
 - id: '1674742782000'
   alias: Update arived at TRUMPF
   description: ''
-  trigger:
-  - platform: state
-    entity_id:
+  triggers:
+  - entity_id:
     - binary_sensor.dani_is_in_car
-    from: 'on'
-    to: 'off'
-  condition:
+    from:
+    - 'on'
+    to:
+    - 'off'
+    trigger: state
+  conditions:
   - condition: zone
     entity_id: person.daniel
     zone: zone.trumpf
-  action:
-  - service: input_datetime.set_datetime
-    data:
+  actions:
+  - data:
       datetime: '{{now()}}'
     target:
       entity_id: input_datetime.workingtimer_last_time_arived_at_work
+    action: input_datetime.set_datetime
   mode: single
 - id: '1697879541346'
   alias: Vacuum cleaner charging stop
@@ -86,12 +88,13 @@
 - id: '1699646659309'
   alias: Water leak notification
   description: ''
-  trigger:
-  - platform: state
-    entity_id:
+  triggers:
+  - entity_id:
     - binary_sensor.water_leak
-    to: 'on'
-  condition: []
+    to:
+    - 'on'
+    trigger: state
+  conditions: []
   actions:
   - action: script.benachrichtigung_claudi_und_dani
     metadata: {}
@@ -465,17 +468,18 @@
 - id: '1721679037093'
   alias: Haustüre wurde geöffnet reset
   description: ''
-  trigger:
-  - platform: state
-    entity_id:
+  triggers:
+  - entity_id:
     - switch.haustuere_eg_schalten
-    to: 'on'
+    to:
+    - 'on'
     for:
       hours: 0
       minutes: 0
       seconds: 2
-  condition: []
-  action:
+    trigger: state
+  conditions: []
+  actions:
   - metadata: {}
     data: {}
     target:
@@ -532,17 +536,18 @@
 - id: '1722484928952'
   alias: Heizung Bad aus nach eingeschalter Zeit
   description: ''
-  trigger:
-  - platform: state
-    entity_id:
+  triggers:
+  - entity_id:
     - switch.i1_hwk_bad_202_schalten
-    to: 'on'
+    to:
+    - 'on'
     for:
       hours: 2
       minutes: 0
       seconds: 0
-  condition: []
-  action:
+    trigger: state
+  conditions: []
+  actions:
   - metadata: {}
     data: {}
     target:
@@ -985,7 +990,7 @@
   - trigger: numeric_state
     entity_id:
     - sensor.sun_elevation
-    below: -3
+    below: input_number.sun_elevation_switch_cover
   conditions:
   - condition: numeric_state
     entity_id: zone.home
@@ -1006,7 +1011,7 @@
   - trigger: numeric_state
     entity_id:
     - sensor.sun_elevation
-    above: -3
+    above: input_number.sun_elevation_switch_cover
   conditions:
   - condition: numeric_state
     entity_id: zone.home
@@ -1026,7 +1031,7 @@
   - trigger: numeric_state
     entity_id:
     - sensor.sun_elevation
-    below: -3
+    below: input_number.sun_elevation_switch_cover
   conditions:
   - condition: numeric_state
     entity_id: zone.home
@@ -1056,7 +1061,7 @@
   - trigger: numeric_state
     entity_id:
     - sensor.sun_elevation
-    above: -3
+    above: input_number.sun_elevation_switch_cover
   conditions:
   - condition: numeric_state
     entity_id: zone.home
@@ -1189,10 +1194,14 @@
   alias: Beschattung WC aus
   description: ''
   triggers:
-  - trigger: template
-    value_template: '{{is_state("binary_sensor.sun_above_north", "off") and is_state("input_boolean.beschattung_wc",
-      "on")}}'
-  conditions: []
+  - trigger: state
+    entity_id:
+    - binary_sensor.sun_above_north
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.beschattung_wc
+    state: 'on'
   actions:
   - action: cover.open_cover
     metadata: {}
@@ -1205,10 +1214,14 @@
   alias: Beschattung Wohnen aus
   description: ''
   triggers:
-  - trigger: template
-    value_template: '{{is_state("binary_sensor.sun_above_east", "off") and is_state("input_boolean.beschattung_wohnen",
-      "on")}}'
-  conditions: []
+  - trigger: state
+    entity_id:
+    - binary_sensor.sun_above_east
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.beschattung_wohnen
+    state: 'on'
   actions:
   - action: cover.set_cover_tilt_position
     metadata: {}
@@ -1221,10 +1234,14 @@
   alias: Beschattung Küche Süden aus
   description: ''
   triggers:
-  - trigger: template
-    value_template: '{{is_state("binary_sensor.sun_above_south", "off") and is_state("input_boolean.beschattung_kuche_suden",
-      "on")}}'
-  conditions: []
+  - trigger: state
+    entity_id:
+    - binary_sensor.sun_above_south
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.beschattung_kuche_suden
+    state: 'on'
   actions:
   - action: cover.open_cover
     metadata: {}
@@ -1237,10 +1254,14 @@
   alias: Beschattung Küche Westen aus
   description: ''
   triggers:
-  - trigger: template
-    value_template: '{{is_state("binary_sensor.sun_above_west", "off") and is_state("input_boolean.beschattung_kuche_westen",
-      "on")}}'
-  conditions: []
+  - trigger: state
+    entity_id:
+    - binary_sensor.sun_above_west
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.beschattung_kuche_westen
+    state: 'on'
   actions:
   - action: cover.open_cover
     metadata: {}
@@ -1252,10 +1273,14 @@
   alias: Beschattung Kind 2 aus
   description: ''
   triggers:
-  - trigger: template
-    value_template: '{{is_state("binary_sensor.sun_above_east", "off") and is_state("input_boolean.beschattung_kind_2",
-      "on")}}'
-  conditions: []
+  - trigger: state
+    entity_id:
+    - binary_sensor.sun_above_east
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.beschattung_kind_2
+    state: 'on'
   actions:
   - action: cover.open_cover
     metadata: {}
@@ -1268,10 +1293,14 @@
   alias: Beschattung Kind 1 aus
   description: ''
   triggers:
-  - trigger: template
-    value_template: '{{is_state("binary_sensor.sun_above_west", "off") and is_state("input_boolean.beschattung_kind_1",
-      "on")}}'
-  conditions: []
+  - trigger: state
+    entity_id:
+    - binary_sensor.sun_above_west
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.beschattung_kind_1
+    state: 'on'
   actions:
   - action: cover.open_cover
     metadata: {}
@@ -1284,10 +1313,14 @@
   alias: Beschattung Gästezimmer Norden aus
   description: ''
   triggers:
-  - trigger: template
-    value_template: '{{is_state("binary_sensor.sun_above_north", "off") and is_state("input_boolean.beschattung_gastezimmer_norden",
-      "on")}}'
-  conditions: []
+  - trigger: state
+    entity_id:
+    - binary_sensor.sun_above_north
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.beschattung_gastezimmer_norden
+    state: 'on'
   actions:
   - action: cover.open_cover
     metadata: {}
@@ -1334,10 +1367,14 @@
   alias: Beschattung Gästezimmer Osten aus
   description: ''
   triggers:
-  - trigger: template
-    value_template: '{{is_state("binary_sensor.sun_above_east", "off") and is_state("input_boolean.beschattung_gastezimmer_osten",
-      "on")}}'
-  conditions: []
+  - trigger: state
+    entity_id:
+    - binary_sensor.sun_above_east
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.beschattung_gastezimmer_osten
+    state: 'on'
   actions:
   - action: cover.open_cover
     metadata: {}
@@ -1366,10 +1403,14 @@
   alias: Beschattung Essen aus
   description: ''
   triggers:
-  - trigger: template
-    value_template: '{{is_state("binary_sensor.sun_above_south", "off") and is_state("input_boolean.beschattung_essen",
-      "on")}}'
-  conditions: []
+  - trigger: state
+    entity_id:
+    - binary_sensor.sun_above_south
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.beschattung_essen
+    state: 'on'
   actions:
   - action: cover.open_cover
     metadata: {}
@@ -1399,10 +1440,14 @@
   alias: Beschattung Schlafen aus
   description: ''
   triggers:
-  - trigger: template
-    value_template: '{{is_state("binary_sensor.sun_above_east", "off") and is_state("input_boolean.beschattung_schlafen",
-      "on")}}'
-  conditions: []
+  - trigger: state
+    entity_id:
+    - binary_sensor.sun_above_east
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.beschattung_schlafen
+    state: 'on'
   actions:
   - action: cover.open_cover
     metadata: {}
@@ -1432,10 +1477,14 @@
   alias: Beschattung Bad aus
   description: ''
   triggers:
-  - trigger: template
-    value_template: '{{is_state("binary_sensor.sun_above_west", "off") and is_state("input_boolean.beschattung_bad",
-      "on")}}'
-  conditions: []
+  - trigger: state
+    entity_id:
+    - binary_sensor.sun_above_west
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.beschattung_bad
+    state: 'on'
   actions:
   - action: cover.open_cover
     metadata: {}
@@ -1726,4 +1775,53 @@
     metadata: {}
     data:
       message: Garagentor noch offen
+  mode: single
+- id: '1740997800000'
+  alias: Update Tagestemperatur Forecast
+  description: Aktualisiert die Tageshöchst- und Tagestiefsttemperatur
+  triggers:
+  - trigger: time_pattern
+    hours: /1
+  actions:
+  - action: weather.get_forecasts
+    data:
+      type: daily
+    target:
+      entity_id: weather.boeblingen
+    response_variable: daily
+  - action: input_number.set_value
+    target:
+      entity_id: input_number.max_temperature_today
+    data:
+      value: '{{ daily[''weather.boeblingen''].forecast[0].temperature }}'
+  - action: input_number.set_value
+    target:
+      entity_id: input_number.min_temperature_today
+    data:
+      value: '{{ daily[''weather.boeblingen''].forecast[0].templow }}'
+  mode: single
+- id: '1772645531856'
+  alias: Automatische Beschattung Schalten
+  description: ''
+  triggers:
+  - trigger: time
+    at: 03:00:00
+  conditions: []
+  actions:
+  - if:
+    - condition: numeric_state
+      entity_id: sensor.temperature_today_max
+      above: input_number.min_temperature_auto_cover
+    then:
+    - action: input_boolean.turn_on
+      metadata: {}
+      target:
+        label_id: automatische_beschattung
+      data: {}
+    else:
+    - action: input_boolean.turn_off
+      metadata: {}
+      target:
+        label_id: automatische_beschattung
+      data: {}
   mode: single
