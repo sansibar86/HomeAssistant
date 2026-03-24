@@ -82,8 +82,7 @@
   - action: script.benachrichtigung_claudi_und_dani
     metadata: {}
     data:
-      title: Tür o. Fenster
-      message: wurde gerade geöffnet
+      message: "\U0001F6AA/ \U0001FA9F wurde gerade geöffnet"
   mode: single
 - id: '1699646659309'
   alias: Water leak notification
@@ -126,8 +125,7 @@
   - action: script.benachrichtigung_claudi_und_dani
     metadata: {}
     data:
-      title: Tür o. Fenster
-      message: noch offen
+      message: "\U0001F6AA/ \U0001FA9F noch offen"
   mode: single
 - id: '1699655738307'
   alias: Alarm wenn Fenster nachts geöffnet wurde
@@ -282,10 +280,44 @@
       zone: zone.home
     enabled: true
   actions:
+  - action: camera.snapshot
+    metadata: {}
+    target:
+      entity_id: camera.home_letztes_klingeln
+    data:
+      filename: '{{ snapshot_file }}'
+    enabled: false
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 0
+      milliseconds: 800
+    enabled: false
+  - action: script.benachrichtigung_mit_foto_dani
+    metadata: {}
+    data:
+      message: "\U0001F514 Haustür"
+      photo_file: '{{ snapshot_file }}'
+      photo_caption: Haustür – {{ now().strftime('%d.%m.%Y %H:%M:%S') }}
+    enabled: false
   - action: script.benachrichtigung_dani
     metadata: {}
     data:
-      message: Klingel
+      message: "\U0001F514 Haustür"
+    enabled: true
+  - action: notify.send_message
+    metadata: {}
+    data:
+      message: "\U0001F514 Haustür"
+      data:
+        photo:
+        - file: '{{ snapshot_file }}'
+          caption: Haustür – {{ now().strftime('%d.%m.%Y %H:%M:%S') }}
+    target:
+      entity_id: !secret telegram_notify_entity_id
+    enabled: false
+  variables:
+    snapshot_file: /config/www/doorbird/doorbird_last_ring.jpg
   mode: single
 - id: '1714740956821'
   alias: Benachrichtigen wenn Claudi zu Hause
@@ -362,8 +394,7 @@
   - action: script.1768237704664
     metadata: {}
     data:
-      message: noch offen
-      title: Tür o. Fenster
+      message: "\U0001F6AA/ \U0001FA9F noch offen"
   mode: parallel
   max: 10
 - id: '1715683641247'
@@ -400,7 +431,7 @@
     - action: script.benachrichtigung_claudi
       metadata: {}
       data:
-        message: Waschmaschine fertig
+        message: Waschmaschine ✅
     - if:
       - condition: not
         conditions:
@@ -411,7 +442,7 @@
       - action: script.benachrichtigung_claudi_sobald_zuhause
         metadata: {}
         data:
-          message: Waschmaschine fertig
+          message: Waschmaschine ✅
     - if:
       - condition: zone
         entity_id: person.daniel
@@ -442,7 +473,7 @@
     - action: script.benachrichtigung_claudi
       metadata: {}
       data:
-        message: Wäschetrockner fertig
+        message: Wäschetrockner ✅
     - if:
       - condition: not
         conditions:
@@ -453,7 +484,7 @@
       - action: script.benachrichtigung_claudi_sobald_zuhause
         metadata: {}
         data:
-          message: Wäschetrockner fertig
+          message: Wäschetrockner ✅
     - if:
       - condition: zone
         entity_id: person.daniel
@@ -620,7 +651,8 @@
   - trigger: state
     entity_id:
     - input_boolean.alarmanlage_status
-    to: 'on'
+    to:
+    - 'on'
   conditions: []
   actions:
   - metadata: {}
@@ -637,12 +669,6 @@
     data: {}
     target:
       floor_id: eg
-  - action: cover.close_cover
-    metadata: {}
-    data: {}
-    target:
-      floor_id:
-      - eg
   mode: single
 - id: '1728241499214'
   alias: Licht Diele einschalten wenn Haustür öffnet
@@ -879,41 +905,39 @@
     - input_boolean.alarmanlage_status
     to: 'off'
   conditions:
-  - condition: time
-    after: 05:00:00
-    before: 09:00:00
+  - condition: and
+    conditions:
+    - condition: time
+      after: 05:00:00
+      before: 09:00:00
+    - condition: state
+      entity_id: binary_sensor.sun_above_horizon
+      state:
+      - 'off'
   actions:
+  - action: light.turn_on
+    metadata: {}
+    data:
+      brightness_step_pct: 100
+    target:
+      label_id: morgenlicht
   - action: cover.set_cover_tilt_position
     metadata: {}
     data:
       tilt_position: 100
     target:
       area_id: wohnzimmer
-  - if:
-    - condition: sun
-      before: sunrise
-      after: sunset
-    then:
-    - action: light.turn_on
-      metadata: {}
-      data:
-        brightness_step_pct: 100
-      target:
-        label_id: morgenlicht
-    - wait_for_trigger:
-      - trigger: state
-        entity_id:
-        - sun.sun
-        to: above_horizon
-        for:
-          hours: 0
-          minutes: 30
-          seconds: 0
-    - action: light.turn_off
-      metadata: {}
-      data: {}
-      target:
-        label_id: morgenlicht
+  - wait_for_trigger:
+    - trigger: state
+      entity_id:
+      - binary_sensor.sun_above_horizon
+      to:
+      - 'on'
+  - action: light.turn_off
+    metadata: {}
+    data: {}
+    target:
+      label_id: morgenlicht
   mode: restart
 - id: '1736457006106'
   alias: Ulanzi Außentemperatur update wenn Wetter update
@@ -984,13 +1008,16 @@
         | round(0) }} W\",\n  \"icon\": \"42453\", \n  \"color\": \"FFFFFF\" }"
   mode: single
 - id: '1745217966110'
-  alias: Rolladen runter wenn sonne unten keiner Zuhause
+  alias: Rollladen runter wenn sonne unten keiner Zuhause
   description: ''
   triggers:
-  - trigger: numeric_state
+  - trigger: state
     entity_id:
-    - sensor.sun_elevation
-    below: input_number.sun_elevation_switch_cover
+    - binary_sensor.rollladen_sonnenstand_nacht
+    from:
+    - 'off'
+    to:
+    - 'on'
   conditions:
   - condition: numeric_state
     entity_id: zone.home
@@ -1005,13 +1032,16 @@
       - dg
   mode: single
 - id: '1745218238219'
-  alias: Rolladen hoch wenn sonne oben
+  alias: Rollladen hoch wenn sonne oben
   description: ''
   triggers:
-  - trigger: numeric_state
+  - trigger: state
     entity_id:
-    - sensor.sun_elevation
-    above: input_number.sun_elevation_switch_cover
+    - binary_sensor.rollladen_sonnenstand_nacht
+    from:
+    - 'on'
+    to:
+    - 'off'
   conditions:
   - condition: numeric_state
     entity_id: zone.home
@@ -1025,59 +1055,67 @@
       area_id: wohnzimmer
   mode: single
 - id: '1745607621658'
-  alias: Rolladen runter wenn Sonne unten jemand Zuhause
+  alias: Rollladen runter wenn Sonne unten jemand Zuhause
   description: ''
   triggers:
-  - trigger: numeric_state
+  - trigger: state
     entity_id:
-    - sensor.sun_elevation
-    below: input_number.sun_elevation_switch_cover
+    - binary_sensor.rollladen_sonnenstand_nacht
+    from:
+    - 'off'
+    to:
+    - 'on'
   conditions:
   - condition: numeric_state
     entity_id: zone.home
     above: 0
   actions:
-  - action: script.turn_on
-    metadata: {}
-    data: {}
-    target:
-      entity_id:
-      - script.rolladen_eg_runter
-  - action: light.turn_on
-    metadata: {}
-    data: {}
-    target:
-      entity_id: light.k_licht_wohnen_wand_105_schalten
-  - action: cover.close_cover
-    metadata: {}
-    data: {}
-    target:
-      area_id: bad
+  - parallel:
+    - action: light.turn_on
+      metadata: {}
+      data: {}
+      target:
+        entity_id: light.k_licht_wohnen_wand_105_schalten
+    - action: script.turn_on
+      metadata: {}
+      data: {}
+      target:
+        entity_id:
+        - script.rolladen_eg_runter
+    - action: cover.close_cover
+      metadata: {}
+      data: {}
+      target:
+        area_id: bad
   mode: single
 - id: '1745698699234'
-  alias: Rolladen hoch wenn sonne oben und jemand zu Hause
+  alias: Rollladen hoch wenn sonne oben und jemand zu Hause
   description: ''
   triggers:
-  - trigger: numeric_state
+  - trigger: state
     entity_id:
-    - sensor.sun_elevation
-    above: input_number.sun_elevation_switch_cover
+    - binary_sensor.rollladen_sonnenstand_nacht
+    from:
+    - 'on'
+    to:
+    - 'off'
   conditions:
   - condition: numeric_state
     entity_id: zone.home
     above: 0
   actions:
-  - action: script.turn_on
-    metadata: {}
-    data: {}
-    target:
-      entity_id:
-      - script.rolladen_eg_hoch
-  - action: cover.open_cover
-    metadata: {}
-    data: {}
-    target:
-      area_id: bad
+  - parallel:
+    - action: cover.open_cover
+      metadata: {}
+      data: {}
+      target:
+        area_id: bad
+    - action: script.turn_on
+      metadata: {}
+      data: {}
+      target:
+        entity_id:
+        - script.rolladen_eg_hoch
   mode: single
 - id: '1745868688617'
   alias: Beschattung WC ein
@@ -1674,7 +1712,7 @@
   - action: script.benachrichtigung_dani_wenn_zuhause
     metadata: {}
     data:
-      message: Claudi im Auto
+      message: "Claudi im \U0001F697"
   mode: single
 - id: '1768847836879'
   alias: Benachrichtigung Claudi Dani Temperatur Verteilerschrank
@@ -1689,7 +1727,7 @@
   - action: script.benachrichtigung_claudi_und_dani
     metadata: {}
     data:
-      message: Temperatur Verteilerschrank kritisch
+      message: "\U0001F525 Verteilerschrank"
   mode: single
 - id: '1769080371033'
   alias: Benachrichtigung Daniel wenn Uptime-Kuma inaktiv
@@ -1698,8 +1736,8 @@
   - trigger: state
     entity_id:
     - sensor.home_status
-    from:
-    - up
+    to:
+    - down
   conditions:
   - condition: not
     conditions:
@@ -1720,6 +1758,8 @@
   - trigger: state
     entity_id:
     - sensor.home_status
+    from:
+    - down
     to:
     - up
   conditions:
@@ -1742,6 +1782,7 @@
   - trigger: state
     entity_id:
     - sensor.kochfeld_operation_state
+    - sensor.backofen_operation_state
     to:
     - ready
     - run
@@ -1809,9 +1850,14 @@
   conditions: []
   actions:
   - if:
-    - condition: numeric_state
-      entity_id: sensor.temperature_today_max
-      above: input_number.min_temperature_auto_cover
+    - condition: and
+      conditions:
+      - condition: numeric_state
+        entity_id: sensor.temperature_today_max
+        above: input_number.min_temperature_auto_cover
+      - condition: numeric_state
+        entity_id: zone.home
+        above: 0
     then:
     - action: input_boolean.turn_on
       metadata: {}
@@ -1824,4 +1870,19 @@
       target:
         label_id: automatische_beschattung
       data: {}
+  mode: single
+- id: '1774303125223'
+  alias: Rollladen runter wenn Alarmanlage ein
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{is_state("input_boolean.alarmanlage_status", "on") and is_state("binary_sensor.rollladen_sonnenstand_nacht",
+      "on")}}'
+  conditions: []
+  actions:
+  - action: cover.close_cover
+    metadata: {}
+    target:
+      floor_id: eg
+    data: {}
   mode: single

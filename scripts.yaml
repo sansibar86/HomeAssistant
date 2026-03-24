@@ -160,7 +160,7 @@ benachrichtigung_claudi_sobald_zuhause:
       description: Message title
 benachrichtigung_claudi:
   sequence:
-  - action: notify.mobile_app_pixel_8a
+  - action: notify.mobile_app_pixel_10
     metadata: {}
     data:
       message: '{{ message }}'
@@ -310,3 +310,42 @@ benachrichtigung_claudi_wenn_zuhause:
         text:
       name: title
       description: Message title
+benachrichtigung_mit_foto_dani:
+  sequence:
+  - action: notify.send_message
+    metadata: {}
+    data:
+      message: '{{ message }}'
+      title: '{{ title }}'
+      data:
+        photo:
+        - file: '{{ photo_file }}'
+          caption: '{{ photo_caption }}'
+    target:
+      entity_id: !secret telegram_notify_entity_id
+  alias: Benachrichtigung Foto Dani
+  description: ''
+  fields:
+    message:
+      selector:
+        text:
+      name: message
+      required: true
+      description: Message content
+    title:
+      selector:
+        text:
+      name: title
+      description: Message title
+    photo_file:
+      required: true
+      name: photo_file
+      selector:
+        text:
+      description: Path of photo
+    photo_caption:
+      selector:
+        text:
+      name: photo_caption
+      required: true
+      description: Caption of photo

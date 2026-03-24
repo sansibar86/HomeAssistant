@@ -7,7 +7,7 @@ binary_sensor:
       {{not is_state("person.daniel", "home") or is_state("binary_sensor.sleeping_dani", "on")}}
   - name: "sleeping_claudi"
     state: >
-      {{is_state("binary_sensor.smartphone_bett_claudi", "on") and is_state("sensor.pixel_8a_charger_type", "ac")}}
+      {{is_state("binary_sensor.smartphone_bett_claudi", "on") and is_state("sensor.pixel_10_charger_type", "ac")}}
   - name: "sleeping_or_away_claudi"
     state: >
       {{not is_state("person.claudia", "home") or is_state("binary_sensor.sleeping_claudi", "on")}}
@@ -17,7 +17,7 @@ binary_sensor:
   - name: "any_smartphone_at_home_is_charging"
     state: >
       {{(is_state("sensor.pixel_9a_charger_type", "ac") or not is_state("person.daniel", "home")) and
-      (is_state("sensor.pixel_8a_charger_type", "ac") or not is_state("person.claudia", "home")) and 
+      (is_state("sensor.pixel_10_charger_type", "ac") or not is_state("person.claudia", "home")) and 
       states("zone.home") > "0"}}
   - name: "everyone_at_home_is_sleeping"
     state: >

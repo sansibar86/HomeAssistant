@@ -38,6 +38,8 @@ home-assistant_v2.db*
 *.swp
 *~
 .storage/
+.cache/
+www/doorbird/
 
 # Custom components (uncomment if you want to ignore specific custom components)
 custom_components/
