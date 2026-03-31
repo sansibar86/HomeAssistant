@@ -303,7 +303,7 @@
   - action: script.benachrichtigung_dani
     metadata: {}
     data:
-      message: "\U0001F514 Haustür"
+      message: "\U0001F514\U0001F6AA"
     enabled: true
   - action: notify.send_message
     metadata: {}
@@ -410,7 +410,7 @@
   - action: script.benachrichtigung_claudi_und_dani
     metadata: {}
     data:
-      message: Regentonne voll. Klappe schließen
+      message: "\U0001F6E2️\U0001F327️ Klappe schließen"
   mode: single
 - id: '1716154932372'
   alias: Benachrichtigung wenn Waschmaschine fertig
@@ -928,11 +928,10 @@
     target:
       area_id: wohnzimmer
   - wait_for_trigger:
-    - trigger: state
+    - trigger: numeric_state
       entity_id:
-      - binary_sensor.sun_above_horizon
-      to:
-      - 'on'
+      - sensor.sun_elevation
+      above: 10
   - action: light.turn_off
     metadata: {}
     data: {}
@@ -1118,7 +1117,7 @@
         - script.rolladen_eg_hoch
   mode: single
 - id: '1745868688617'
-  alias: Beschattung WC ein
+  alias: Beschattung WC schließen
   description: ''
   triggers:
   - trigger: template
@@ -1135,7 +1134,7 @@
       - cover.rollladen_7_du_wc_nord
   mode: single
 - id: '1752834700602'
-  alias: Beschattung Wohnen ein
+  alias: Beschattung Wohnen schließen
   description: ''
   triggers:
   - trigger: template
@@ -1162,7 +1161,7 @@
     data: {}
   mode: single
 - id: '1752835118571'
-  alias: Beschattung Küche Süden ein
+  alias: Beschattung Küche Süden schließen
   description: ''
   triggers:
   - trigger: template
@@ -1179,7 +1178,7 @@
       - cover.rollladen_2_kuche_sud
   mode: single
 - id: '1752835221853'
-  alias: Beschattung Küche Westen ein
+  alias: Beschattung Küche Westen schließen
   description: ''
   triggers:
   - trigger: template
@@ -1195,7 +1194,7 @@
       entity_id: cover.rollladen_1_kuche_west
   mode: single
 - id: '1752836505906'
-  alias: Beschattung Kind 2 ein
+  alias: Beschattung Kind 2 schließen
   description: ''
   triggers:
   - trigger: template
@@ -1212,7 +1211,7 @@
       - cover.rollladen_11_kind_2_ost
   mode: single
 - id: '1752836608451'
-  alias: Beschattung Kind 1 ein
+  alias: Beschattung Kind 1 schließen
   description: ''
   triggers:
   - trigger: template
@@ -1229,7 +1228,7 @@
       - cover.rollladen_9_kind_1_west
   mode: single
 - id: '1752836774849'
-  alias: Beschattung WC aus
+  alias: Beschattung WC öffnen wenn Sonne weg
   description: ''
   triggers:
   - trigger: state
@@ -1249,7 +1248,7 @@
       - cover.rollladen_7_du_wc_nord
   mode: single
 - id: '1752836944554'
-  alias: Beschattung Wohnen aus
+  alias: Beschattung Wohnen öffnen wenn Sonne weg
   description: ''
   triggers:
   - trigger: state
@@ -1269,7 +1268,7 @@
       entity_id: cover.jalousie_4_wohnen_ost
   mode: single
 - id: '1752837062492'
-  alias: Beschattung Küche Süden aus
+  alias: Beschattung Küche Süden öffnen wenn Sonne weg
   description: ''
   triggers:
   - trigger: state
@@ -1289,7 +1288,7 @@
       - cover.rollladen_2_kuche_sud
   mode: single
 - id: '1752837160027'
-  alias: Beschattung Küche Westen aus
+  alias: Beschattung Küche Westen öffnen wenn Sonne weg
   description: ''
   triggers:
   - trigger: state
@@ -1308,7 +1307,7 @@
       entity_id: cover.rollladen_1_kuche_west
   mode: single
 - id: '1752837270709'
-  alias: Beschattung Kind 2 aus
+  alias: Beschattung Kind 2 öffnen wenn Sonne weg
   description: ''
   triggers:
   - trigger: state
@@ -1328,7 +1327,7 @@
       - cover.rollladen_11_kind_2_ost
   mode: single
 - id: '1752837345532'
-  alias: Beschattung Kind 1 aus
+  alias: Beschattung Kind 1 öffnen wenn Sonne weg
   description: ''
   triggers:
   - trigger: state
@@ -1348,7 +1347,7 @@
       - cover.rollladen_9_kind_1_west
   mode: single
 - id: '1758138449141'
-  alias: Beschattung Gästezimmer Norden aus
+  alias: Beschattung Gästezimmer Norden öffnen wenn Sonne weg
   description: ''
   triggers:
   - trigger: state
@@ -1368,7 +1367,7 @@
       - cover.rollladen_6_buro_nord
   mode: single
 - id: '1758139669396'
-  alias: Beschattung Gästezimmer Norden ein
+  alias: Beschattung Gästezimmer Norden schließen
   description: ''
   triggers:
   - trigger: template
@@ -1385,7 +1384,7 @@
       - cover.rollladen_6_buro_nord
   mode: single
 - id: '1758208163465'
-  alias: Beschattung Gästezimmer Osten ein
+  alias: Beschattung Gästezimmer Osten schließen
   description: ''
   triggers:
   - trigger: template
@@ -1402,7 +1401,7 @@
       - cover.rollladen_5_buro_ost
   mode: single
 - id: '1758208532620'
-  alias: Beschattung Gästezimmer Osten aus
+  alias: Beschattung Gästezimmer Osten öffnen wenn Sonne weg
   description: ''
   triggers:
   - trigger: state
@@ -1421,7 +1420,7 @@
       entity_id: cover.rollladen_5_buro_ost
   mode: single
 - id: '1758210071573'
-  alias: Beschattung Essen ein
+  alias: Beschattung Essen schließen
   description: ''
   triggers:
   - trigger: template
@@ -1438,7 +1437,7 @@
       - cover.rollladen_3_essen_sud
   mode: single
 - id: '1758210218521'
-  alias: Beschattung Essen aus
+  alias: Beschattung Essen öffnen wenn Sonne weg
   description: ''
   triggers:
   - trigger: state
@@ -1458,7 +1457,7 @@
       - cover.rollladen_3_essen_sud
   mode: single
 - id: '1758210455996'
-  alias: Beschattung Schlafen ein
+  alias: Beschattung Schlafen schließen
   description: ''
   triggers:
   - trigger: template
@@ -1475,7 +1474,7 @@
       - cover.rollladen_10_schlafen_ost
   mode: single
 - id: '1758210670962'
-  alias: Beschattung Schlafen aus
+  alias: Beschattung Schlafen öffnen wenn Sonne weg
   description: ''
   triggers:
   - trigger: state
@@ -1495,7 +1494,7 @@
       - cover.rollladen_10_schlafen_ost
   mode: single
 - id: '1758210817788'
-  alias: Beschattung Bad ein
+  alias: Beschattung Bad schließen
   description: ''
   triggers:
   - trigger: template
@@ -1512,7 +1511,7 @@
       - cover.rollladen_8_bad_west
   mode: single
 - id: '1758210948283'
-  alias: Beschattung Bad aus
+  alias: Beschattung Bad öffnen wenn Sonne weg
   description: ''
   triggers:
   - trigger: state
@@ -1885,4 +1884,278 @@
     target:
       floor_id: eg
     data: {}
+  mode: single
+- id: '1774765590398'
+  alias: Beschattung Wohnen ein / aus wenn TV ein
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - media_player.tv_wohnzimmer
+    to:
+    - 'on'
+    for:
+      hours: 0
+      minutes: 1
+      seconds: 0
+  conditions:
+  - condition: state
+    entity_id: input_boolean.beschattung_wohnen
+    state:
+    - 'off'
+  - condition: state
+    entity_id: input_boolean.beschattung_essen
+    state:
+    - 'off'
+  actions:
+  - action: input_boolean.turn_on
+    metadata: {}
+    target:
+      entity_id:
+      - input_boolean.beschattung_wohnen
+      - input_boolean.beschattung_essen
+    data: {}
+  - wait_for_trigger:
+    - trigger: state
+      entity_id:
+      - media_player.tv_wohnzimmer
+      for:
+        hours: 0
+        minutes: 1
+        seconds: 0
+      from:
+      - 'on'
+    continue_on_timeout: true
+    enabled: true
+  - action: input_boolean.turn_off
+    metadata: {}
+    target:
+      entity_id: input_boolean.beschattung_wohnen
+    data: {}
+  - action: input_boolean.turn_off
+    metadata: {}
+    target:
+      entity_id:
+      - input_boolean.beschattung_essen
+    data: {}
+  mode: single
+- id: '1774980979858'
+  alias: Beschattung Gästezimmer Norden öffnen wenn deaktiviert
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_boolean.beschattung_gastezimmer_norden
+    to:
+    - 'off'
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.sun_above_north
+    state:
+    - 'on'
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.rollladen_6_buro_nord
+  mode: single
+- id: '1774987302633'
+  alias: Beschattung Bad öffnen wenn deaktiviert
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_boolean.beschattung_bad
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.sun_above_west
+    state: 'on'
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.rollladen_8_bad_west
+  mode: single
+- id: '1774987358554'
+  alias: Beschattung Essen öffnen wenn deaktiviert
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_boolean.beschattung_essen
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.sun_above_south
+    state: 'on'
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.rollladen_3_essen_sud
+  mode: single
+- id: '1774988073055'
+  alias: Beschattung Gästezimmer Osten öffnen wenn deaktiviert
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_boolean.beschattung_gastezimmer_osten
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.sun_above_east
+    state: 'on'
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id: cover.rollladen_5_buro_ost
+  mode: single
+- id: '1774988168893'
+  alias: Beschattung Kind 1 öffnen wenn deaktiviert
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_boolean.beschattung_kind_1
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.sun_above_west
+    state: 'on'
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.rollladen_9_kind_1_west
+  mode: single
+- id: '1774988264522'
+  alias: Beschattung Kind 2 öffnen wenn deaktiviert
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_boolean.beschattung_kind_2
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.sun_above_east
+    state: 'on'
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.rollladen_11_kind_2_ost
+  mode: single
+- id: '1774988319038'
+  alias: Beschattung Küche Süden öffnen wenn deaktiviert
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_boolean.beschattung_kuche_suden
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.sun_above_south
+    state: 'on'
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.rollladen_2_kuche_sud
+  mode: single
+- id: '1774988379601'
+  alias: Beschattung Küche Westen öffnen wenn deaktiviert
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_boolean.beschattung_kuche_westen
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.sun_above_west
+    state: 'on'
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id: cover.rollladen_1_kuche_west
+  mode: single
+- id: '1774988439219'
+  alias: Beschattung Schlafen öffnen wenn deaktiviert
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_boolean.beschattung_schlafen
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.sun_above_east
+    state: 'on'
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.rollladen_10_schlafen_ost
+  mode: single
+- id: '1774988491297'
+  alias: Beschattung WC öffnen wenn deaktiviert
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_boolean.beschattung_wc
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.sun_above_north
+    state: 'on'
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.rollladen_7_du_wc_nord
+  mode: single
+- id: '1774988553935'
+  alias: Beschattung Wohnen öffnen wenn deaktiviert
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_boolean.beschattung_wohnen
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.sun_above_east
+    state: 'on'
+  actions:
+  - action: cover.set_cover_tilt_position
+    metadata: {}
+    data:
+      tilt_position: 100
+    target:
+      entity_id: cover.jalousie_4_wohnen_ost
   mode: single
