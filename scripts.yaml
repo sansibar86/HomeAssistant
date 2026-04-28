@@ -349,3 +349,16 @@ benachrichtigung_mit_foto_dani:
       name: photo_caption
       required: true
       description: Caption of photo
+licht_kindern_schlafen:
+  sequence:
+  - action: light.turn_on
+    metadata: {}
+    target:
+      entity_id:
+      - light.h1_licht_kind_2_211_schalten_dim
+      - light.f1_licht_kind_1_210_schalten_dim
+    data:
+      brightness_pct: 5
+  alias: Licht Kinder schlafen
+  description: ''
+  icon: mdi:bed

@@ -1886,7 +1886,7 @@
     data: {}
   mode: single
 - id: '1774765590398'
-  alias: Beschattung Wohnen ein / aus wenn TV ein
+  alias: Beschattung Wohnen ein - aus wenn TV ein
   description: ''
   triggers:
   - trigger: state
@@ -1907,35 +1907,14 @@
     entity_id: input_boolean.beschattung_essen
     state:
     - 'off'
+  - condition: time
+    before: '19:00:00'
   actions:
   - action: input_boolean.turn_on
     metadata: {}
     target:
       entity_id:
       - input_boolean.beschattung_wohnen
-      - input_boolean.beschattung_essen
-    data: {}
-  - wait_for_trigger:
-    - trigger: state
-      entity_id:
-      - media_player.tv_wohnzimmer
-      for:
-        hours: 0
-        minutes: 1
-        seconds: 0
-      from:
-      - 'on'
-    continue_on_timeout: true
-    enabled: true
-  - action: input_boolean.turn_off
-    metadata: {}
-    target:
-      entity_id: input_boolean.beschattung_wohnen
-    data: {}
-  - action: input_boolean.turn_off
-    metadata: {}
-    target:
-      entity_id:
       - input_boolean.beschattung_essen
     data: {}
   mode: single
@@ -2158,4 +2137,26 @@
       tilt_position: 100
     target:
       entity_id: cover.jalousie_4_wohnen_ost
+  mode: single
+- id: '1776189958813'
+  alias: Rolladen Kindern schließen zum Zeitpunkt
+  description: ''
+  triggers:
+  - trigger: time
+    at: '19:00:00'
+  conditions:
+  - condition: numeric_state
+    entity_id: zone.home
+    above: 0
+  actions:
+  - action: script.licht_kindern_schlafen
+    metadata: {}
+    data: {}
+  - action: cover.close_cover
+    metadata: {}
+    target:
+      area_id:
+      - kind_1
+      - kind_2
+    data: {}
   mode: single
