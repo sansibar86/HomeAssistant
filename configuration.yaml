@@ -33,11 +33,6 @@ http:
     - 192.0.2.1
     - 192.0.2.1/8
 
-notify:
-  - platform: telegram
-    name: "daniel"
-    chat_id:  0
-
 switch:
   - platform: wake_on_lan
     name: "WakeSansiDesktop"
