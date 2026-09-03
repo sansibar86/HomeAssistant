@@ -41,7 +41,7 @@ rolladen_eg_runter:
   - action: cover.set_cover_tilt_position
     metadata: {}
     data:
-      tilt_position: 65
+      tilt_position: 50
     target:
       area_id: wohnzimmer
   alias: Rolladen EG runter
@@ -77,12 +77,9 @@ rolladen_eg_hoch:
       - kuche
       - wc
       entity_id: cover.rollladen_3_essen_sud
-  - action: cover.set_cover_tilt_position
+  - action: script.wohnzimmer_lamellen_offnen
     metadata: {}
-    data:
-      tilt_position: 100
-    target:
-      area_id: wohnzimmer
+    data: {}
   alias: Rolladen EG hoch
   description: ''
 gaming:
@@ -101,7 +98,7 @@ wohnzimmer_auto_lammellenposition:
       - action: cover.set_cover_tilt_position
         metadata: {}
         data:
-          tilt_position: '{{ ((states(''sensor.sun_elevation'') | float) / 45 * 100)
+          tilt_position: '{{ ((states(''sensor.sun_elevation'') | float) / 90 * 100)
             | round(0) | int }}'
         target:
           entity_id: cover.jalousie_4_wohnen_ost
@@ -113,13 +110,10 @@ wohnzimmer_auto_lammellenposition:
       while:
       - condition: template
         value_template: '{{is_state("binary_sensor.sunny_from_east", "on") and is_state("input_boolean.beschattung_wohnen",
-          "on") and states("sensor.sun_elevation") | float < 45}}'
-  - action: cover.set_cover_tilt_position
+          "on") and states("sensor.sun_elevation") | float < 50}}'
+  - action: script.wohnzimmer_lamellen_offnen
     metadata: {}
-    data:
-      tilt_position: 100
-    target:
-      entity_id: cover.jalousie_4_wohnen_ost
+    data: {}
   alias: Wohnzimmer auto Lammellenposition
   description: ''
 benachrichtigung_claudi_sobald_zuhause:
@@ -362,3 +356,36 @@ licht_kindern_schlafen:
   alias: Licht Kinder schlafen
   description: ''
   icon: mdi:bed
+wohnzimmer_lamellen_offnen:
+  sequence:
+  - if:
+    - condition: numeric_state
+      entity_id: sensor.temperature_today_max
+      above: 15
+    then:
+    - action: cover.set_cover_tilt_position
+      metadata: {}
+      data:
+        tilt_position: 60
+      target:
+        entity_id: cover.jalousie_4_wohnen_ost
+    else:
+    - action: cover.set_cover_tilt_position
+      metadata: {}
+      data:
+        tilt_position: 100
+      target:
+        entity_id: cover.jalousie_4_wohnen_ost
+  alias: Wohnzimmer Lamellen Position Tag
+  description: ''
+rolladen_schlafzimmer_20:
+  sequence:
+  - action: cover.set_cover_position
+    metadata: {}
+    target:
+      area_id: schlafzimmer
+    data:
+      position: 20
+  alias: Rolladen Schlafzimmer 20 %
+  description: ''
+  icon: mdi:sleep

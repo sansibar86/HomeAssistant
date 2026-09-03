@@ -5,12 +5,18 @@
     {
       "entity": "switch.haustuere_eg_schalten",
       "name": "🚪",
-      "type": "toggle"
+      "type": "toggle",
+      "tap_action": {
+        "pin": true
+      }
     },
     {
       "entity": "switch.garagentor_schalten",
       "name": "🚗",
-      "type": "toggle"
+      "type": "toggle",
+      "tap_action": {
+        "pin": true
+      }
     },
     {
       "name": "🏡",
@@ -23,22 +29,22 @@
       "content": "{{ states('person.claudia') }}"
     },
     {
-    "entity": "scene.kinder_schlafen",
-    "name": "Kinder Schlafen",
-    "type": "tap",
-    "tap_action": {
+      "entity": "scene.kinder_schlafen",
+      "name": "Kinder Schlafen",
+      "type": "tap",
+      "tap_action": {
         "action": "scene.turn_on",
-        "confirm": true
-    }
+        "pin": true
+      }
     },
     {
-    "entity": "script.rolladen_dg_hoch",
-    "name": "🪟 ⬆️ DG",
-    "type": "tap",
-    "tap_action": {
+      "entity": "script.rolladen_dg_hoch",
+      "name": "🪟 ⬆️ DG",
+      "type": "tap",
+      "tap_action": {
         "action": "script.turn_on",
-        "confirm": true
-    }
+        "pin": true
+      }
     },
     {
       "name": "Lielle",
@@ -50,9 +56,9 @@
           "name": "💡 aus",
           "type": "tap",
           "tap_action": {
+            "pin": true,
             "action": "light.turn_off",
-            "data": {
-            }
+            "data": {}
           }
         },
         {
@@ -60,6 +66,7 @@
           "name": "💡 5%",
           "type": "tap",
           "tap_action": {
+            "pin": true,
             "action": "light.turn_on",
             "data": {
               "brightness_pct": 5
@@ -71,6 +78,7 @@
           "name": "💡 100%",
           "type": "tap",
           "tap_action": {
+            "pin": true,
             "action": "light.turn_on",
             "data": {
               "brightness_pct": 100
@@ -82,9 +90,9 @@
           "name": "🪟 ⬇️",
           "type": "tap",
           "tap_action": {
+            "pin": true,
             "action": "cover.close_cover",
-            "data": {
-            }
+            "data": {}
           }
         },
         {
@@ -92,9 +100,9 @@
           "name": "🪟 ⬆️",
           "type": "tap",
           "tap_action": {
+            "pin": true,
             "action": "cover.open_cover",
-            "data": {
-            }
+            "data": {}
           }
         }
       ]
@@ -109,9 +117,9 @@
           "name": "💡 aus",
           "type": "tap",
           "tap_action": {
+            "pin": true,
             "action": "light.turn_off",
-            "data": {
-            }
+            "data": {}
           }
         },
         {
@@ -119,6 +127,7 @@
           "name": "💡 5%",
           "type": "tap",
           "tap_action": {
+            "pin": true,
             "action": "light.turn_on",
             "data": {
               "brightness_pct": 5
@@ -130,6 +139,7 @@
           "name": "💡 100%",
           "type": "tap",
           "tap_action": {
+            "pin": true,
             "action": "light.turn_on",
             "data": {
               "brightness_pct": 100
@@ -141,9 +151,9 @@
           "name": "🪟 ⬇️",
           "type": "tap",
           "tap_action": {
+            "pin": true,
             "action": "cover.close_cover",
-            "data": {
-            }
+            "data": {}
           }
         },
         {
@@ -151,9 +161,9 @@
           "name": "🪟 ⬆️",
           "type": "tap",
           "tap_action": {
+            "pin": true,
             "action": "cover.open_cover",
-            "data": {
-            }
+            "data": {}
           }
         }
       ]
@@ -168,9 +178,9 @@
           "name": "💡 aus",
           "type": "tap",
           "tap_action": {
+            "pin": true,
             "action": "light.turn_off",
-            "data": {
-            }
+            "data": {}
           }
         },
         {
@@ -178,6 +188,7 @@
           "name": "💡 5%",
           "type": "tap",
           "tap_action": {
+            "pin": true,
             "action": "light.turn_on",
             "data": {
               "brightness_pct": 5
@@ -189,6 +200,7 @@
           "name": "💡 100%",
           "type": "tap",
           "tap_action": {
+            "pin": true,
             "action": "light.turn_on",
             "data": {
               "brightness_pct": 100
@@ -200,9 +212,9 @@
           "name": "🪟 ⬇️",
           "type": "tap",
           "tap_action": {
+            "pin": true,
             "action": "cover.close_cover",
-            "data": {
-            }
+            "data": {}
           }
         },
         {
@@ -210,9 +222,9 @@
           "name": "🪟 ⬆️",
           "type": "tap",
           "tap_action": {
+            "pin": true,
             "action": "cover.open_cover",
-            "data": {
-            }
+            "data": {}
           }
         }
       ]

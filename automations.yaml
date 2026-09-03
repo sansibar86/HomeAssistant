@@ -76,8 +76,9 @@
     trigger: state
   conditions:
   - condition: state
-    entity_id: zone.home
-    state: '0'
+    entity_id: switch.jemand_zu_hause
+    state:
+    - 'off'
   actions:
   - action: script.benachrichtigung_claudi_und_dani
     metadata: {}
@@ -104,10 +105,11 @@
   alias: Benachrichtigung wenn Fenster noch offen
   description: ''
   triggers:
-  - entity_id:
-    - zone.home
-    to: '0'
-    trigger: state
+  - trigger: state
+    entity_id:
+    - switch.jemand_zu_hause
+    to:
+    - 'off'
   conditions:
   - condition: or
     conditions:
@@ -279,6 +281,10 @@
       entity_id: person.claudia
       zone: zone.home
     enabled: true
+  - condition: state
+    entity_id: switch.switch_ug_port_11_poe
+    state:
+    - 'on'
   actions:
   - action: camera.snapshot
     metadata: {}
@@ -452,7 +458,7 @@
         metadata: {}
         data:
           message: Waschmaschine fertig
-      enabled: false
+      enabled: true
   mode: single
 - id: '1716155299454'
   alias: Benachrichtigung wenn Trockner fertig
@@ -538,10 +544,11 @@
   alias: 'Geräte aus wenn keiner Zuhause '
   description: ''
   triggers:
-  - entity_id:
-    - zone.home
-    to: '0'
-    trigger: state
+  - trigger: state
+    entity_id:
+    - switch.jemand_zu_hause
+    to:
+    - 'off'
   conditions: []
   actions:
   - metadata: {}
@@ -612,10 +619,11 @@
   alias: Benachrichtigung wenn Backofen noch an
   description: ''
   triggers:
-  - entity_id:
-    - zone.home
-    to: '0'
-    trigger: state
+  - trigger: state
+    entity_id:
+    - switch.jemand_zu_hause
+    to:
+    - 'off'
   conditions:
   - condition: state
     state: 'on'
@@ -630,10 +638,11 @@
   alias: Benachrichtigung wenn Kochfeld noch an
   description: ''
   triggers:
-  - entity_id:
-    - zone.home
-    to: '0'
-    trigger: state
+  - trigger: state
+    entity_id:
+    - switch.jemand_zu_hause
+    to:
+    - 'off'
   conditions:
   - condition: state
     state: 'on'
@@ -921,17 +930,19 @@
       brightness_step_pct: 100
     target:
       label_id: morgenlicht
-  - action: cover.set_cover_tilt_position
+  - action: script.wohnzimmer_lamellen_offnen
     metadata: {}
-    data:
-      tilt_position: 100
-    target:
-      area_id: wohnzimmer
+    data: {}
   - wait_for_trigger:
     - trigger: numeric_state
       entity_id:
       - sensor.sun_elevation
       above: 10
+    - trigger: state
+      entity_id:
+      - input_boolean.alarmanlage_status
+      to:
+      - 'on'
   - action: light.turn_off
     metadata: {}
     data: {}
@@ -1018,9 +1029,10 @@
     to:
     - 'on'
   conditions:
-  - condition: numeric_state
-    entity_id: zone.home
-    below: 1
+  - condition: state
+    entity_id: switch.jemand_zu_hause
+    state:
+    - 'off'
   actions:
   - action: cover.close_cover
     metadata: {}
@@ -1042,14 +1054,15 @@
     to:
     - 'off'
   conditions:
-  - condition: numeric_state
-    entity_id: zone.home
-    below: 1
+  - condition: state
+    entity_id: switch.jemand_zu_hause
+    state:
+    - 'off'
   actions:
   - action: cover.set_cover_tilt_position
     metadata: {}
     data:
-      tilt_position: 100
+      tilt_position: 50
     target:
       area_id: wohnzimmer
   mode: single
@@ -1065,16 +1078,12 @@
     to:
     - 'on'
   conditions:
-  - condition: numeric_state
-    entity_id: zone.home
-    above: 0
+  - condition: state
+    entity_id: switch.jemand_zu_hause
+    state:
+    - 'on'
   actions:
   - parallel:
-    - action: light.turn_on
-      metadata: {}
-      data: {}
-      target:
-        entity_id: light.k_licht_wohnen_wand_105_schalten
     - action: script.turn_on
       metadata: {}
       data: {}
@@ -1086,6 +1095,11 @@
       data: {}
       target:
         area_id: bad
+  - action: light.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id: light.k_licht_wohnen_wand_105_schalten
   mode: single
 - id: '1745698699234'
   alias: Rollladen hoch wenn sonne oben und jemand zu Hause
@@ -1099,22 +1113,35 @@
     to:
     - 'off'
   conditions:
-  - condition: numeric_state
-    entity_id: zone.home
-    above: 0
+  - condition: state
+    entity_id: switch.jemand_zu_hause
+    state:
+    - 'on'
   actions:
   - parallel:
     - action: cover.open_cover
       metadata: {}
       data: {}
       target:
-        area_id: bad
-    - action: script.turn_on
+        area_id:
+        - bad
+        - kuche
+        entity_id: cover.rollladen_3_essen_sud
+    - action: script.wohnzimmer_lamellen_offnen
       metadata: {}
       data: {}
+  - if:
+    - condition: numeric_state
+      entity_id: sensor.temperature_today_max
+      below: input_number.min_temperature_auto_cover
+    then:
+    - action: cover.open_cover
+      metadata: {}
       target:
-        entity_id:
-        - script.rolladen_eg_hoch
+        area_id:
+        - buro
+        - wc
+      data: {}
   mode: single
 - id: '1745868688617'
   alias: Beschattung WC schließen
@@ -1145,15 +1172,15 @@
   - condition: state
     entity_id: binary_sensor.fk_4_wohnen_105
     state: 'off'
-  - action: cover.set_cover_position
+    enabled: false
+  - action: cover.close_cover
     metadata: {}
-    data:
-      position: 0
     target:
       entity_id: cover.jalousie_4_wohnen_ost
+    data: {}
   - delay:
       hours: 0
-      minutes: 2
+      minutes: 1
       seconds: 0
       milliseconds: 0
   - action: script.wohnzimmer_auto_lammellenposition
@@ -1260,12 +1287,9 @@
     entity_id: input_boolean.beschattung_wohnen
     state: 'on'
   actions:
-  - action: cover.set_cover_tilt_position
+  - action: script.wohnzimmer_lamellen_offnen
     metadata: {}
-    data:
-      tilt_position: 100
-    target:
-      entity_id: cover.jalousie_4_wohnen_ost
+    data: {}
   mode: single
 - id: '1752837062492'
   alias: Beschattung Küche Süden öffnen wenn Sonne weg
@@ -1780,12 +1804,29 @@
   triggers:
   - trigger: state
     entity_id:
-    - sensor.kochfeld_operation_state
     - sensor.backofen_operation_state
+    - sensor.kochfeld_betriebszustand
     to:
     - ready
     - run
-  conditions: []
+  - trigger: state
+    entity_id:
+    - switch.geschirrspuler_einschalter
+    to:
+    - 'on'
+  conditions:
+  - condition: or
+    conditions:
+    - condition: cover.shutter_is_closed
+      target:
+        entity_id:
+        - cover.rollladen_1_kuche_west
+      options:
+        for: 00:00:00
+        behavior: any
+    - condition: numeric_state
+      entity_id: sensor.sun_elevation
+      below: 10
   actions:
   - action: light.turn_on
     metadata: {}
@@ -1854,9 +1895,10 @@
       - condition: numeric_state
         entity_id: sensor.temperature_today_max
         above: input_number.min_temperature_auto_cover
-      - condition: numeric_state
-        entity_id: zone.home
-        above: 0
+      - condition: state
+        entity_id: switch.jemand_zu_hause
+        state:
+        - 'on'
     then:
     - action: input_boolean.turn_on
       metadata: {}
@@ -2131,23 +2173,21 @@
     entity_id: binary_sensor.sun_above_east
     state: 'on'
   actions:
-  - action: cover.set_cover_tilt_position
+  - action: script.wohnzimmer_lamellen_offnen
     metadata: {}
-    data:
-      tilt_position: 100
-    target:
-      entity_id: cover.jalousie_4_wohnen_ost
+    data: {}
   mode: single
 - id: '1776189958813'
-  alias: Rolladen Kindern schließen zum Zeitpunkt
+  alias: Rollladen Kindern schließen zum Zeitpunkt
   description: ''
   triggers:
   - trigger: time
     at: '19:00:00'
   conditions:
-  - condition: numeric_state
-    entity_id: zone.home
-    above: 0
+  - condition: state
+    entity_id: switch.jemand_zu_hause
+    state:
+    - 'on'
   actions:
   - action: script.licht_kindern_schlafen
     metadata: {}
@@ -2158,5 +2198,237 @@
       area_id:
       - kind_1
       - kind_2
+    data: {}
+  mode: single
+- id: '1777987188067'
+  alias: Tablet EG Bildschirm ein
+  description: ''
+  triggers: []
+  conditions: []
+  actions:
+  - action: notify.mobile_app_fire_tablet_eg
+    metadata: {}
+    data:
+      message: command_screen_on
+  - action: notify.mobile_app_fire_tablet_eg
+    metadata: {}
+    data:
+      message: Tescht
+  - delay:
+      hours: 0
+      minutes: 1
+      seconds: 0
+      milliseconds: 0
+  - action: notify.mobile_app_fire_tablet_eg
+    metadata: {}
+    data:
+      message: command_screen_off
+  - action: notify.send_message
+    metadata: {}
+    target:
+      entity_id: notify.fire_tablet_eg
+    data:
+      message: Tescht
+      title: Tescht
+  - action: notify.mobile_app_fire_tablet_eg
+    metadata: {}
+    data:
+      message: Blah
+      title: Blih
+  mode: restart
+- id: '1778183462339'
+  alias: Gong aus wenn nacht
+  description: ''
+  triggers:
+  - trigger: time
+    at: '20:00:00'
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    metadata: {}
+    target:
+      entity_id: switch.switch_ug_port_11_poe
+    data: {}
+  mode: single
+- id: '1778183545148'
+  alias: Gong ein wenn morgen
+  description: ''
+  triggers:
+  - trigger: time
+    at: 08:00:00
+  conditions: []
+  actions:
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      entity_id: switch.switch_ug_port_11_poe
+    data: {}
+  mode: single
+- id: '1778183843715'
+  alias: Benachrichtigung Dani wenn es klingelt
+  description: ''
+  triggers:
+  - allowed_methods:
+    - GET
+    local_only: true
+    webhook_id: gong-nnQKHM1KOOAGZcK4-gqhmW3D
+    trigger: webhook
+  conditions:
+  - condition: state
+    entity_id: switch.switch_ug_port_11_poe
+    state:
+    - 'off'
+  actions:
+  - action: script.benachrichtigung_dani
+    metadata: {}
+    data:
+      message: "\U0001F514\U0001F6AA"
+  mode: single
+  variables:
+    snapshot_file: /config/www/doorbird/doorbird_last_ring.jpg
+- id: '1781897973002'
+  alias: Benachrichtigung wenn Regen und Fenster offen
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.is_rainy
+    to:
+    - 'on'
+    for:
+      hours: 0
+      minutes: 2
+      seconds: 0
+  conditions:
+  - condition: or
+    conditions:
+    - condition: not
+      conditions:
+      - condition: state
+        entity_id: binary_sensor.doorandwindowsensors
+        state: 'off'
+    - condition: not
+      conditions:
+      - condition: state
+        entity_id: binary_sensor.fk_garagentor_status
+        state: 'off'
+  actions:
+  - action: script.benachrichtigung_claudi_und_dani
+    metadata: {}
+    data:
+      message: "\U0001F327️ und \U0001F6AA/ \U0001FA9F offen evtl. Rolladen schließen"
+  mode: single
+- id: '1786458813675'
+  alias: Benachrichtigung wenn Haustür lange offen
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.diele_haustur_status
+    to:
+    - 'on'
+    for:
+      hours: 0
+      minutes: 15
+      seconds: 0
+  conditions: []
+  actions:
+  - action: script.benachrichtigung_claudi_und_dani
+    metadata: {}
+    data:
+      message: "\U0001F3E0\U0001F6AA noch offen"
+  mode: single
+- id: '1786472553453'
+  alias: Rollladen Schlafräume hoch wenn jemand zu Hause
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '    {{is_state("binary_sensor.rollladen_sonnenstand_nacht" ,
+      "off") and now() >= today_at(states("input_datetime.uhrzeit_schlafraume_rollladen_hoch"))}}'
+  conditions:
+  - condition: state
+    entity_id: switch.jemand_zu_hause
+    state:
+    - 'on'
+  actions:
+  - action: cover.open_cover
+    metadata: {}
+    data: {}
+    target:
+      area_id:
+      - kind_1
+  - if:
+    - condition: numeric_state
+      entity_id: sensor.temperature_today_max
+      below: input_number.min_temperature_auto_cover
+    then:
+    - action: cover.open_cover
+      metadata: {}
+      data: {}
+      target:
+        area_id:
+        - kind_2
+        - schlafzimmer
+  mode: single
+- id: '1786622081714'
+  alias: Benachrichtigung wenn Gastmodus aktiviert
+  description: ''
+  triggers:
+  - entity_id:
+    - input_boolean.gastmodus
+    trigger: state
+    to:
+    - 'on'
+  conditions: []
+  actions:
+  - action: script.1768237704664
+    metadata: {}
+    data:
+      message: "\U0001F6CE️ Gastmodus aktiviert"
+  mode: parallel
+  max: 10
+- id: '1786623162357'
+  alias: Haustüre öffnen und Gastmodus RFID Gast
+  description: ''
+  triggers:
+  - trigger: webhook
+    allowed_methods:
+    - GET
+    local_only: true
+    webhook_id: hausture-offnen-und-gastmodus-rfid-gast-lANyHhl5Dx1z0nsOj3KiWbsI
+  conditions:
+  - condition: state
+    entity_id: calendar.home_gaste
+    state:
+    - 'on'
+  actions:
+  - sequence:
+    - action: input_boolean.turn_on
+      metadata: {}
+      target:
+        entity_id: input_boolean.gastmodus
+      data: {}
+    - metadata: {}
+      data: {}
+      target:
+        entity_id: switch.haustuere_eg_schalten
+      action: switch.turn_on
+      enabled: true
+  mode: single
+- id: '1786624963085'
+  alias: Gastmodus aus wenn Termin endet
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - calendar.home_gaste
+    to:
+    - 'off'
+  conditions: []
+  actions:
+  - action: input_boolean.turn_off
+    metadata: {}
+    target:
+      entity_id: input_boolean.gastmodus
     data: {}
   mode: single
