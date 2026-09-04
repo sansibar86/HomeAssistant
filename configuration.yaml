@@ -27,12 +27,6 @@ emulated_hue:
       name: "Osram_switch"
       hidden: false
 
-http:
-  use_x_forwarded_for: true
-  trusted_proxies:
-    - 192.0.2.1
-    - 192.0.2.1/8
-
 switch:
   - platform: wake_on_lan
     name: "WakeSansiDesktop"
