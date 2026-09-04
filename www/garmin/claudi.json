@@ -1,0 +1,233 @@
+{
+  "$schema": "https://raw.githubusercontent.com/house-of-abbey/GarminHomeAssistant/main/config.schema.json",
+  "title": "Home",
+  "items": [
+    {
+      "entity": "switch.haustuere_eg_schalten",
+      "name": "🚪",
+      "type": "toggle",
+      "tap_action": {
+        "pin": true
+      }
+    },
+    {
+      "entity": "switch.garagentor_schalten",
+      "name": "🚗",
+      "type": "toggle",
+      "tap_action": {
+        "pin": true
+      }
+    },
+    {
+      "name": "🏡",
+      "type": "info",
+      "content": "{% if is_state('weather.home', 'rainy') %}🌧️{% else %}🌡️{% endif %} {{ states('sensor.outdoor_temperature') }}°C"
+    },
+    {
+      "name": "Dani",
+      "type": "info",
+      "content": "{{ states('person.daniel') }}"
+    },
+    {
+      "entity": "scene.kinder_schlafen",
+      "name": "Kinder Schlafen",
+      "type": "tap",
+      "tap_action": {
+        "action": "scene.turn_on",
+        "pin": true
+      }
+    },
+    {
+      "entity": "script.rolladen_dg_hoch",
+      "name": "🪟 ⬆️ DG",
+      "type": "tap",
+      "tap_action": {
+        "action": "script.turn_on",
+        "pin": true
+      }
+    },
+    {
+      "name": "Lielle",
+      "title": "Lielle",
+      "type": "group",
+      "items": [
+        {
+          "entity": "light.f1_licht_kind_1_210_schalten_dim",
+          "name": "💡 aus",
+          "type": "tap",
+          "tap_action": {
+            "pin": true,
+            "action": "light.turn_off",
+            "data": {}
+          }
+        },
+        {
+          "entity": "light.f1_licht_kind_1_210_schalten_dim",
+          "name": "💡 5%",
+          "type": "tap",
+          "tap_action": {
+            "pin": true,
+            "action": "light.turn_on",
+            "data": {
+              "brightness_pct": 5
+            }
+          }
+        },
+        {
+          "entity": "light.f1_licht_kind_1_210_schalten_dim",
+          "name": "💡 100%",
+          "type": "tap",
+          "tap_action": {
+            "pin": true,
+            "action": "light.turn_on",
+            "data": {
+              "brightness_pct": 100
+            }
+          }
+        },
+        {
+          "entity": "cover.rollladen_9_kind_1_west",
+          "name": "🪟 ⬇️",
+          "type": "tap",
+          "tap_action": {
+            "pin": true,
+            "action": "cover.close_cover",
+            "data": {}
+          }
+        },
+        {
+          "entity": "cover.rollladen_9_kind_1_west",
+          "name": "🪟 ⬆️",
+          "type": "tap",
+          "tap_action": {
+            "pin": true,
+            "action": "cover.open_cover",
+            "data": {}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Avelie",
+      "title": "Avelie",
+      "type": "group",
+      "items": [
+        {
+          "entity": "light.h1_licht_kind_2_211_schalten_dim",
+          "name": "💡 aus",
+          "type": "tap",
+          "tap_action": {
+            "pin": true,
+            "action": "light.turn_off",
+            "data": {}
+          }
+        },
+        {
+          "entity": "light.h1_licht_kind_2_211_schalten_dim",
+          "name": "💡 5%",
+          "type": "tap",
+          "tap_action": {
+            "pin": true,
+            "action": "light.turn_on",
+            "data": {
+              "brightness_pct": 5
+            }
+          }
+        },
+        {
+          "entity": "light.h1_licht_kind_2_211_schalten_dim",
+          "name": "💡 100%",
+          "type": "tap",
+          "tap_action": {
+            "pin": true,
+            "action": "light.turn_on",
+            "data": {
+              "brightness_pct": 100
+            }
+          }
+        },
+        {
+          "entity": "cover.rollladen_11_kind_2_ost",
+          "name": "🪟 ⬇️",
+          "type": "tap",
+          "tap_action": {
+            "pin": true,
+            "action": "cover.close_cover",
+            "data": {}
+          }
+        },
+        {
+          "entity": "cover.rollladen_11_kind_2_ost",
+          "name": "🪟 ⬆️",
+          "type": "tap",
+          "tap_action": {
+            "pin": true,
+            "action": "cover.open_cover",
+            "data": {}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schlafen",
+      "title": "Schlafen",
+      "type": "group",
+      "items": [
+        {
+          "entity": "light.g1_licht_schlafen_208_schalten_dim",
+          "name": "💡 aus",
+          "type": "tap",
+          "tap_action": {
+            "pin": true,
+            "action": "light.turn_off",
+            "data": {}
+          }
+        },
+        {
+          "entity": "light.g1_licht_schlafen_208_schalten_dim",
+          "name": "💡 5%",
+          "type": "tap",
+          "tap_action": {
+            "pin": true,
+            "action": "light.turn_on",
+            "data": {
+              "brightness_pct": 5
+            }
+          }
+        },
+        {
+          "entity": "light.g1_licht_schlafen_208_schalten_dim",
+          "name": "💡 100%",
+          "type": "tap",
+          "tap_action": {
+            "pin": true,
+            "action": "light.turn_on",
+            "data": {
+              "brightness_pct": 100
+            }
+          }
+        },
+        {
+          "entity": "cover.rollladen_10_schlafen_ost",
+          "name": "🪟 ⬇️",
+          "type": "tap",
+          "tap_action": {
+            "pin": true,
+            "action": "cover.close_cover",
+            "data": {}
+          }
+        },
+        {
+          "entity": "cover.rollladen_10_schlafen_ost",
+          "name": "🪟 ⬆️",
+          "type": "tap",
+          "tap_action": {
+            "pin": true,
+            "action": "cover.open_cover",
+            "data": {}
+          }
+        }
+      ]
+    }
+  ]
+}
