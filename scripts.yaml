@@ -380,6 +380,11 @@ wohnzimmer_lamellen_offnen:
   description: ''
 rolladen_schlafzimmer_20:
   sequence:
+  - action: light.turn_off
+    metadata: {}
+    target:
+      area_id: schlafzimmer
+    data: {}
   - action: cover.set_cover_position
     metadata: {}
     target:

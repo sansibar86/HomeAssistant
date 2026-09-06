@@ -26,7 +26,7 @@
     {
       "name": "Dani",
       "type": "info",
-      "content": "{{ states('person.daniel') }}"
+      "content": "{% set person_state = states('person.daniel').replace('zone.', '') %}{% if is_state('binary_sensor.dani_is_in_car', 'on') %}{% if person_state not in ['home', 'not_home', 'unknown', 'unavailable', ''] %}🚗 {{ person_state }}{% else %}🚗{% endif %}{% else %}{{ person_state }}{% endif %}"
     },
     {
       "entity": "scene.kinder_schlafen",
@@ -214,6 +214,16 @@
           "tap_action": {
             "pin": true,
             "action": "cover.close_cover",
+            "data": {}
+          }
+        },
+        {
+          "entity": "script.rolladen_schlafzimmer_20",
+          "name": "🪟 20%",
+          "type": "tap",
+          "tap_action": {
+            "pin": true,
+            "action": "script.turn_on",
             "data": {}
           }
         },
