@@ -309,7 +309,8 @@
   - action: script.benachrichtigung_dani
     metadata: {}
     data:
-      message: "\U0001F514\U0001F6AA"
+      message: "\U0001F514"
+      title: "\U0001F6AA"
     enabled: true
   - action: notify.send_message
     metadata: {}
@@ -593,7 +594,7 @@
     action: switch.turn_off
   mode: single
 - id: '1723494903818'
-  alias: Haustüre öffnen Brenner
+  alias: Haustüre öffnen RFID Brenner
   description: ''
   triggers:
   - allowed_methods:
@@ -612,7 +613,7 @@
     - action: script.benachrichtigung_claudi_und_dani
       metadata: {}
       data:
-        title: Hautüre
+        title: "\U0001F6AA"
         message: Christiane
   mode: single
 - id: '1725475559576'
@@ -1610,8 +1611,8 @@
     - action: script.benachrichtigung_claudi_und_dani
       metadata: {}
       data:
-        title: Hautüre
         message: Leni
+        title: "\U0001F6AA"
   mode: single
 - id: '1758655193736'
   alias: Haustüre öffnen Fingerabdruck Maya
@@ -1633,11 +1634,11 @@
     - action: script.benachrichtigung_claudi_und_dani
       metadata: {}
       data:
-        title: Hautüre
         message: Maya
+        title: "\U0001F6AA"
   mode: single
 - id: '1758655369810'
-  alias: Haustüre öffnen RFID Garagenschlüssel
+  alias: Haustüre öffnen RFID Böhm
   description: ''
   triggers:
   - trigger: webhook
@@ -1647,11 +1648,17 @@
     webhook_id: -8wD8qLemnTtbJ64zQ0zHMD9M
   conditions: []
   actions:
-  - metadata: {}
-    data: {}
-    target:
-      entity_id: switch.haustuere_eg_schalten
-    action: switch.turn_on
+  - parallel:
+    - metadata: {}
+      data: {}
+      target:
+        entity_id: switch.haustuere_eg_schalten
+      action: switch.turn_on
+    - action: script.benachrichtigung_claudi_und_dani
+      metadata: {}
+      data:
+        title: " \U0001F6AA"
+        message: Böhm
   mode: single
 - id: '1763203169728'
   alias: Haustüre öffnen RFID Lielle
@@ -1674,7 +1681,7 @@
     - action: script.benachrichtigung_claudi_und_dani
       metadata: {}
       data:
-        title: Hautüre
+        title: "\U0001F6AA"
         message: Lielle
   mode: single
 - id: '1764099744352'
