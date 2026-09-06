@@ -24,13 +24,13 @@
       "content": "{% if is_state('weather.home', 'rainy') %}🌧️{% else %}🌡️{% endif %} {{ states('sensor.outdoor_temperature') }}°C"
     },
     {
-      "name": "Claudi",
+      "name": "👩🏻‍🦰 Claudi",
       "type": "info",
       "content": "{% set person_state = states('person.claudia').replace('zone.', '') %}{% if is_state('binary_sensor.claudi_is_in_car', 'on') %}{% if person_state not in ['home', 'not_home', 'unknown', 'unavailable', ''] %}🚗 {{ person_state }}{% else %}🚗{% endif %}{% else %}{{ person_state }}{% endif %}"
     },
     {
       "entity": "scene.kinder_schlafen",
-      "name": "Kinder Schlafen",
+      "name": "👩🏻‍🦰👩🏻‍🦱 schlafen",
       "type": "tap",
       "tap_action": {
         "action": "scene.turn_on",
@@ -47,8 +47,8 @@
       }
     },
     {
-      "name": "Lielle",
-      "title": "Lielle",
+      "name": "👩🏻‍🦰 Lielle",
+      "title": "👩🏻‍🦰 Lielle",
       "type": "group",
       "items": [
         {
@@ -108,8 +108,8 @@
       ]
     },
     {
-      "name": "Avelie",
-      "title": "Avelie",
+      "name": "👩🏻‍🦱 Avelie",
+      "title": "👩🏻‍🦱 Avelie",
       "type": "group",
       "items": [
         {
@@ -169,8 +169,8 @@
       ]
     },
     {
-      "name": "Schlafen",
-      "title": "Schlafen",
+      "name": "🛏️ Schlafen",
+      "title": "🛏️ Schlafen",
       "type": "group",
       "items": [
         {
