@@ -1868,7 +1868,8 @@
   mode: single
 - id: '1771200000000'
   alias: Garagentor schließen wenn Person Home verlässt und Auto verbunden
-  description: Schließt das Garagentor, wenn eine Person Home verlässt und das Auto noch verbunden ist. 60 Sekunden Sicherheitsverzögerung.
+  description: Schließt das Garagentor, wenn eine Person Home verlässt und das Auto
+    noch verbunden ist. 60 Sekunden Sicherheitsverzögerung.
   triggers:
   - trigger: state
     entity_id:
@@ -1893,14 +1894,6 @@
   - condition: state
     entity_id: binary_sensor.fk_garagentor_status
     state: 'on'
-  - condition: or
-    conditions:
-    - condition: state
-      entity_id: binary_sensor.dani_is_in_car
-      state: 'on'
-    - condition: state
-      entity_id: binary_sensor.claudi_is_in_car
-      state: 'on'
   - action: switch.turn_on
     metadata: {}
     data: {}
