@@ -309,8 +309,7 @@
   - action: script.benachrichtigung_dani
     metadata: {}
     data:
-      message: "\U0001F514"
-      title: "\U0001F6AA"
+      message: "\U0001F6AA\U0001F514"
     enabled: true
   - action: notify.send_message
     metadata: {}
@@ -1132,9 +1131,12 @@
       metadata: {}
       data: {}
   - if:
-    - condition: numeric_state
-      entity_id: sensor.temperature_today_max
-      below: input_number.min_temperature_auto_cover
+    - condition: switch.is_off
+      target:
+        entity_id: input_boolean.beschattung_wohnen
+      options:
+        behavior: any
+        for: 00:00:00
     then:
     - action: cover.open_cover
       metadata: {}
@@ -1864,6 +1866,47 @@
     data:
       message: Garagentor noch offen
   mode: single
+- id: '1771200000000'
+  alias: Garagentor schließen wenn Person Home verlässt und Auto verbunden
+  description: Schließt das Garagentor, wenn eine Person Home verlässt und das Auto noch verbunden ist. 60 Sekunden Sicherheitsverzögerung.
+  triggers:
+  - trigger: state
+    entity_id:
+    - person.daniel
+    - person.claudia
+    from: home
+    not_to: home
+  conditions:
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: binary_sensor.dani_is_in_car
+      state: 'on'
+    - condition: state
+      entity_id: binary_sensor.claudi_is_in_car
+      state: 'on'
+  - condition: state
+    entity_id: binary_sensor.fk_garagentor_status
+    state: 'on'
+  actions:
+  - delay: 00:01:00
+  - condition: state
+    entity_id: binary_sensor.fk_garagentor_status
+    state: 'on'
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: binary_sensor.dani_is_in_car
+      state: 'on'
+    - condition: state
+      entity_id: binary_sensor.claudi_is_in_car
+      state: 'on'
+  - action: switch.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id: switch.garagentor_schalten
+  mode: single
 - id: '1740997800000'
   alias: Update Tagestemperatur Forecast
   description: Aktualisiert die Tageshöchst- und Tagestiefsttemperatur
@@ -2365,9 +2408,12 @@
       area_id:
       - kind_1
   - if:
-    - condition: numeric_state
-      entity_id: sensor.temperature_today_max
-      below: input_number.min_temperature_auto_cover
+    - condition: switch.is_off
+      target:
+        entity_id: input_boolean.beschattung_wohnen
+      options:
+        behavior: any
+        for: 00:00:00
     then:
     - action: cover.open_cover
       metadata: {}
