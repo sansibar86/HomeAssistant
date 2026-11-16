@@ -394,3 +394,163 @@ rolladen_schlafzimmer_20:
   alias: Rolladen Schlafzimmer 20 %
   description: ''
   icon: mdi:sleep
+eg_saugen:
+  sequence:
+  - condition: state
+    state:
+    - charging
+    entity_id: sensor.quentin_status
+    for:
+      hours: 0
+      minutes: 5
+      seconds: 0
+  - condition: state
+    state:
+    - ok
+    - water_empty
+    entity_id: sensor.quentin_dock_fehler
+  - condition: state
+    state:
+    - 'on'
+    entity_id: binary_sensor.gastezimmer_tur_gastezimmer
+  - action: select.select_option
+    metadata: {}
+    target:
+      entity_id: select.gastezimmer_quentin_reinigungsmodus
+    data:
+      option: vacuum
+  - action: vacuum.start
+    metadata: {}
+    target:
+      entity_id: vacuum.quentin
+    data: {}
+  - wait_for_trigger:
+    - trigger: state
+      entity_id:
+      - sensor.quentin_status
+      for:
+        hours: 0
+        minutes: 5
+        seconds: 0
+      to:
+      - charging
+    timeout:
+      hours: 2
+      minutes: 0
+      seconds: 0
+      milliseconds: 0
+    continue_on_timeout: false
+  alias: EG saugen
+  description: ''
+eg_saugen_duplizieren:
+  sequence:
+  - action: script.eg_saugen
+    metadata: {}
+    data: {}
+  - condition: state
+    state:
+    - charging
+    entity_id: sensor.quentin_status
+    for:
+      hours: 0
+      minutes: 5
+      seconds: 0
+  - condition: state
+    state:
+    - ok
+    entity_id: sensor.quentin_dock_fehler
+  - condition: state
+    state:
+    - 'off'
+    entity_id: binary_sensor.quentin_dock_frischwassertank
+  - condition: state
+    state:
+    - 'off'
+    entity_id: binary_sensor.quentin_wasserknappheit
+  - condition: state
+    state:
+    - 'off'
+    entity_id: binary_sensor.quentin_dock_schmutzwassertank
+  - condition: state
+    state:
+    - 'on'
+    entity_id: binary_sensor.gastezimmer_tur_gastezimmer
+  - action: select.select_option
+    metadata: {}
+    target:
+      entity_id: select.gastezimmer_quentin_reinigungsmodus
+    data:
+      option: mop
+  - action: vacuum.start
+    metadata: {}
+    target:
+      entity_id: vacuum.quentin
+    data: {}
+  - wait_for_trigger:
+    - trigger: state
+      entity_id:
+      - sensor.quentin_status
+      for:
+        hours: 0
+        minutes: 5
+        seconds: 0
+      to:
+      - charging
+    timeout:
+      hours: 2
+      minutes: 0
+      seconds: 0
+      milliseconds: 0
+    continue_on_timeout: false
+  alias: EG saugen und wischen
+  description: ''
+eg_saugen_duplizieren_2:
+  sequence:
+  - condition: state
+    state:
+    - charging
+    entity_id: sensor.quentin_status
+    for:
+      hours: 0
+      minutes: 5
+      seconds: 0
+  - condition: state
+    state:
+    - ok
+    - water_empty
+    entity_id: sensor.quentin_dock_fehler
+  - condition: state
+    state:
+    - 'on'
+    entity_id: binary_sensor.gastezimmer_tur_gastezimmer
+  - action: select.select_option
+    metadata: {}
+    target:
+      entity_id: select.gastezimmer_quentin_reinigungsmodus
+    data:
+      option: vacuum
+  - action: vacuum.clean_area
+    metadata: {}
+    target:
+      entity_id: vacuum.quentin
+    data:
+      cleaning_area_id:
+      - kuche
+  - wait_for_trigger:
+    - trigger: state
+      entity_id:
+      - sensor.quentin_status
+      for:
+        hours: 0
+        minutes: 5
+        seconds: 0
+      to:
+      - charging
+    timeout:
+      hours: 1
+      minutes: 0
+      seconds: 0
+      milliseconds: 0
+    continue_on_timeout: false
+  alias: Küche saugen
+  description: ''

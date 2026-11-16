@@ -64,3 +64,4 @@ blueprints/
 
 # Certificates
 *.pem
+www/media/ha-bambulab/*

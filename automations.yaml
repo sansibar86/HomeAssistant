@@ -70,10 +70,28 @@
   alias: Benachrichtigung wenn Fenster bei Abwesenheit geöffnet wurde
   description: ''
   triggers:
-  - entity_id:
-    - binary_sensor.doorandwindowsensors
-    from: 'off'
-    trigger: state
+  - trigger: window.opened
+    target:
+      floor_id:
+      - eg
+      - dg
+    options:
+      for: 00:00:00
+      behavior: each
+  - trigger: door.opened
+    target:
+      floor_id:
+      - eg
+      - aussen
+    options:
+      for: 00:00:00
+      behavior: each
+  - trigger: garage_door.opened
+    target:
+      floor_id: aussen
+    options:
+      for: 00:00:00
+      behavior: each
   conditions:
   - condition: state
     entity_id: switch.jemand_zu_hause
@@ -83,7 +101,7 @@
   - action: script.benachrichtigung_claudi_und_dani
     metadata: {}
     data:
-      message: "\U0001F6AA/ \U0001FA9F wurde gerade geöffnet"
+      message: '{{ trigger.to_state.name }} wurde gerade geöffnet'
   mode: single
 - id: '1699646659309'
   alias: Water leak notification
@@ -110,33 +128,60 @@
     - switch.jemand_zu_hause
     to:
     - 'off'
+    for:
+      hours: 0
+      minutes: 1
+      seconds: 0
   conditions:
-  - condition: or
-    conditions:
-    - condition: not
-      conditions:
-      - condition: state
-        entity_id: binary_sensor.doorandwindowsensors
-        state: 'off'
-    - condition: not
-      conditions:
-      - condition: state
-        entity_id: binary_sensor.fk_garagentor_status
-        state: 'off'
+  - condition: window.is_open
+    target:
+      floor_id:
+      - eg
+      - dg
+    options:
+      for: 00:00:00
+      behavior: any
+  - condition: door.is_open
+    target:
+      area_id:
+      - kuche
+      - wohnzimmer
+      - diele
+      floor_id: aussen
+    options:
+      for: 00:00:00
+      behavior: any
+  - condition: garage_door.is_open
+    target:
+      floor_id: aussen
+    options:
+      for: 00:00:00
+      behavior: any
   actions:
   - action: script.benachrichtigung_claudi_und_dani
     metadata: {}
     data:
-      message: "\U0001F6AA/ \U0001FA9F noch offen"
+      message: '🚪/🪟 noch offen'
   mode: single
 - id: '1699655738307'
   alias: Alarm wenn Fenster nachts geöffnet wurde
   description: ''
   triggers:
-  - entity_id:
-    - binary_sensor.doorandwindow_eg_sensors
-    from: 'off'
-    trigger: state
+  - trigger: window.opened
+    target:
+      floor_id: eg
+    options:
+      for: 00:00:00
+      behavior: each
+  - trigger: door.opened
+    target:
+      area_id:
+      - diele
+      - kuche
+      - wohnzimmer
+    options:
+      for: 00:00:00
+      behavior: each
   conditions:
   - condition: state
     state: 'on'
@@ -289,7 +334,7 @@
   - action: camera.snapshot
     metadata: {}
     target:
-      entity_id: camera.home_letztes_klingeln
+      entity_id: image.diele_home_letztes_klingeln
     data:
       filename: '{{ snapshot_file }}'
     enabled: false
@@ -382,15 +427,32 @@
   alias: Benachrichtigung wenn Fenster lange offen
   description: ''
   triggers:
-  - entity_id:
-    - binary_sensor.doorandwindowsensors
-    - binary_sensor.fk_garagentor_status
-    for:
-      hours: 0
-      minutes: 15
-      seconds: 0
-    from: 'off'
-    trigger: state
+  - trigger: window.opened
+    target:
+      floor_id:
+      - eg
+      - dg
+    options:
+      for:
+        hours: 0
+        minutes: 15
+        seconds: 0
+      behavior: each
+  - trigger: door.opened
+    target:
+      floor_id:
+      - aussen
+      area_id:
+      - kuche
+      - wohnzimmer
+      - diele
+      - flur_eg
+    options:
+      for:
+        hours: 0
+        minutes: 15
+        seconds: 0
+      behavior: each
   conditions:
   - condition: numeric_state
     entity_id: weather.home
@@ -400,7 +462,7 @@
   - action: script.1768237704664
     metadata: {}
     data:
-      message: "\U0001F6AA/ \U0001FA9F noch offen"
+      message: '🚪/🪟 noch offen'
   mode: parallel
   max: 10
 - id: '1715683641247'
@@ -424,15 +486,31 @@
   triggers:
   - entity_id:
     - binary_sensor.washing_machine_running
-    to: 'off'
+    to:
+    - 'on'
     for:
       hours: 0
-      minutes: 1
+      minutes: 30
       seconds: 0
-    from: 'on'
     trigger: state
   conditions: []
   actions:
+  - wait_for_trigger:
+    - trigger: state
+      entity_id:
+      - binary_sensor.washing_machine_running
+      to:
+      - 'off'
+      for:
+        hours: 0
+        minutes: 1
+        seconds: 0
+    timeout:
+      hours: 0
+      minutes: 0
+      seconds: 0
+      milliseconds: 0
+    continue_on_timeout: false
   - parallel:
     - action: script.benachrichtigung_claudi
       metadata: {}
@@ -466,15 +544,31 @@
   triggers:
   - entity_id:
     - binary_sensor.tumble_dryer_runnung
-    to: 'off'
     for:
       hours: 0
-      minutes: 5
+      minutes: 30
       seconds: 0
-    from: 'on'
     trigger: state
+    to:
+    - 'on'
   conditions: []
   actions:
+  - wait_for_trigger:
+    - trigger: state
+      entity_id:
+      - binary_sensor.tumble_dryer_runnung
+      to:
+      - 'off'
+      for:
+        hours: 0
+        minutes: 5
+        seconds: 0
+    timeout:
+      hours: 0
+      minutes: 0
+      seconds: 0
+      milliseconds: 0
+    continue_on_timeout: false
   - parallel:
     - action: script.benachrichtigung_claudi
       metadata: {}
@@ -500,7 +594,7 @@
         metadata: {}
         data:
           message: Wäschetrockner fertig
-      enabled: false
+      enabled: true
   mode: single
 - id: '1721679037093'
   alias: Haustüre wurde geöffnet reset
@@ -584,6 +678,11 @@
       minutes: 0
       seconds: 0
     trigger: state
+  - trigger: state
+    entity_id:
+    - switch.jemand_zu_hause
+    to:
+    - 'off'
   conditions: []
   actions:
   - metadata: {}
@@ -1054,10 +1153,12 @@
     to:
     - 'off'
   conditions:
-  - condition: state
-    entity_id: switch.jemand_zu_hause
-    state:
-    - 'off'
+  - condition: switch.is_off
+    target:
+      entity_id: input_boolean.heute_jemand_zu_hause
+    options:
+      behavior: any
+      for: 00:00:00
   actions:
   - action: cover.set_cover_tilt_position
     metadata: {}
@@ -1095,6 +1196,12 @@
       data: {}
       target:
         area_id: bad
+    - action: cover.set_cover_position
+      metadata: {}
+      target:
+        entity_id: cover.rollladen_10_schlafen_ost
+      data:
+        position: 20
   - action: light.turn_on
     metadata: {}
     data: {}
@@ -1113,10 +1220,12 @@
     to:
     - 'off'
   conditions:
-  - condition: state
-    entity_id: switch.jemand_zu_hause
-    state:
-    - 'on'
+  - condition: switch.is_on
+    target:
+      entity_id: input_boolean.heute_jemand_zu_hause
+    options:
+      behavior: any
+      for: 00:00:00
   actions:
   - parallel:
     - action: cover.open_cover
@@ -1133,7 +1242,8 @@
   - if:
     - condition: switch.is_off
       target:
-        entity_id: input_boolean.beschattung_wohnen
+        entity_id:
+        - input_boolean.beschattung_wc
       options:
         behavior: any
         for: 00:00:00
@@ -1613,8 +1723,7 @@
     - action: script.benachrichtigung_claudi_und_dani
       metadata: {}
       data:
-        message: Leni
-        title: "\U0001F6AA"
+        message: "\U0001F6AALeni"
   mode: single
 - id: '1758655193736'
   alias: Haustüre öffnen Fingerabdruck Maya
@@ -1636,8 +1745,7 @@
     - action: script.benachrichtigung_claudi_und_dani
       metadata: {}
       data:
-        message: Maya
-        title: "\U0001F6AA"
+        message: "\U0001F6AAMaya"
   mode: single
 - id: '1758655369810'
   alias: Haustüre öffnen RFID Böhm
@@ -1659,8 +1767,7 @@
     - action: script.benachrichtigung_claudi_und_dani
       metadata: {}
       data:
-        title: " \U0001F6AA"
-        message: Böhm
+        message: "\U0001F6AABöhm"
   mode: single
 - id: '1763203169728'
   alias: Haustüre öffnen RFID Lielle
@@ -1683,8 +1790,7 @@
     - action: script.benachrichtigung_claudi_und_dani
       metadata: {}
       data:
-        title: "\U0001F6AA"
-        message: Lielle
+        message: "\U0001F6AALielle"
   mode: single
 - id: '1764099744352'
   alias: Licht Garten ein wenn Tür Küche öffnet
@@ -1850,55 +1956,21 @@
   alias: Benachrichtigung wenn Garagentor offen
   description: ''
   triggers:
-  - trigger: state
-    entity_id:
-    - binary_sensor.fk_garagentor_status
-    to:
-    - 'on'
-    for:
-      hours: 0
-      minutes: 15
-      seconds: 0
+  - trigger: garage_door.opened
+    target:
+      floor_id: aussen
+    options:
+      for:
+        hours: 0
+        minutes: 5
+        seconds: 0
+      behavior: each
   conditions: []
   actions:
   - action: script.benachrichtigung_claudi_und_dani
     metadata: {}
     data:
-      message: Garagentor noch offen
-  mode: single
-- id: '1771200000000'
-  alias: Garagentor schließen wenn Person Home verlässt und Auto verbunden
-  description: Schließt das Garagentor, wenn eine Person Home verlässt und das Auto
-    noch verbunden ist. 60 Sekunden Sicherheitsverzögerung.
-  triggers:
-  - trigger: state
-    entity_id:
-    - person.daniel
-    - person.claudia
-    from: home
-    not_to: home
-  conditions:
-  - condition: or
-    conditions:
-    - condition: state
-      entity_id: binary_sensor.dani_is_in_car
-      state: 'on'
-    - condition: state
-      entity_id: binary_sensor.claudi_is_in_car
-      state: 'on'
-  - condition: state
-    entity_id: binary_sensor.fk_garagentor_status
-    state: 'on'
-  actions:
-  - delay: 00:01:00
-  - condition: state
-    entity_id: binary_sensor.fk_garagentor_status
-    state: 'on'
-  - action: switch.turn_on
-    metadata: {}
-    data: {}
-    target:
-      entity_id: switch.garagentor_schalten
+      message: '{{ trigger.to_state.name }} noch offen'
   mode: single
 - id: '1740997800000'
   alias: Update Tagestemperatur Forecast
@@ -2221,16 +2293,18 @@
     data: {}
   mode: single
 - id: '1776189958813'
-  alias: Rollladen Kindern schließen zum Zeitpunkt
+  alias: Rollladen Kinder schließen zum Zeitpunkt
   description: ''
   triggers:
   - trigger: time
     at: '19:00:00'
   conditions:
-  - condition: state
-    entity_id: switch.jemand_zu_hause
-    state:
-    - 'on'
+  - condition: switch.is_on
+    target:
+      entity_id: switch.jemand_zu_hause
+    options:
+      behavior: any
+      for: 00:00:00
   actions:
   - action: script.licht_kindern_schlafen
     metadata: {}
@@ -2285,7 +2359,11 @@
   triggers:
   - trigger: time
     at: '20:00:00'
-  conditions: []
+  conditions:
+  - condition: state
+    entity_id: input_boolean.gastmodus
+    state:
+    - 'off'
   actions:
   - action: switch.turn_off
     metadata: {}
@@ -2343,43 +2421,54 @@
       minutes: 2
       seconds: 0
   conditions:
-  - condition: or
-    conditions:
-    - condition: not
-      conditions:
-      - condition: state
-        entity_id: binary_sensor.doorandwindowsensors
-        state: 'off'
-    - condition: not
-      conditions:
-      - condition: state
-        entity_id: binary_sensor.fk_garagentor_status
-        state: 'off'
+  - condition: window.is_open
+    target:
+      floor_id:
+      - eg
+      - dg
+    options:
+      for: 00:00:00
+      behavior: any
+  - condition: door.is_open
+    target:
+      area_id:
+      - kuche
+      - wohnzimmer
+      - diele
+    options:
+      for: 00:00:00
+      behavior: any
+  - condition: garage_door.is_open
+    target:
+      floor_id: aussen
+    options:
+      for: 00:00:00
+      behavior: any
   actions:
   - action: script.benachrichtigung_claudi_und_dani
     metadata: {}
     data:
-      message: "\U0001F327️ und \U0001F6AA/ \U0001FA9F offen evtl. Rolladen schließen"
+      message: "\U0001F327️ 🚪/🪟 offen evtl. Rolladen schließen"
   mode: single
 - id: '1786458813675'
   alias: Benachrichtigung wenn Haustür lange offen
   description: ''
   triggers:
-  - trigger: state
-    entity_id:
-    - binary_sensor.diele_haustur_status
-    to:
-    - 'on'
-    for:
-      hours: 0
-      minutes: 15
-      seconds: 0
+  - trigger: door.opened
+    target:
+      area_id: diele
+    options:
+      for:
+        hours: 0
+        minutes: 15
+        seconds: 0
+      behavior: each
   conditions: []
   actions:
   - action: script.benachrichtigung_claudi_und_dani
     metadata: {}
     data:
-      message: "\U0001F3E0\U0001F6AA noch offen"
+      message: '{{ trigger.to_state.name }} noch offen'
   mode: single
 - id: '1786472553453'
   alias: Rollladen Schlafräume hoch wenn jemand zu Hause
@@ -2389,10 +2478,12 @@
     value_template: '    {{is_state("binary_sensor.rollladen_sonnenstand_nacht" ,
       "off") and now() >= today_at(states("input_datetime.uhrzeit_schlafraume_rollladen_hoch"))}}'
   conditions:
-  - condition: state
-    entity_id: switch.jemand_zu_hause
-    state:
-    - 'on'
+  - condition: switch.is_on
+    target:
+      entity_id: input_boolean.heute_jemand_zu_hause
+    options:
+      behavior: any
+      for: 00:00:00
   actions:
   - action: cover.open_cover
     metadata: {}
@@ -2403,7 +2494,8 @@
   - if:
     - condition: switch.is_off
       target:
-        entity_id: input_boolean.beschattung_wohnen
+        entity_id:
+        - input_boolean.beschattung_wc
       options:
         behavior: any
         for: 00:00:00
@@ -2434,7 +2526,7 @@
   mode: parallel
   max: 10
 - id: '1786623162357'
-  alias: Haustüre öffnen und Gastmodus RFID Gast
+  alias: Haustüre öffnen und Gastmodus ein RFID Gast
   description: ''
   triggers:
   - trigger: webhook
@@ -2476,5 +2568,272 @@
     metadata: {}
     target:
       entity_id: input_boolean.gastmodus
+    data: {}
+  mode: single
+- id: '1789747487406'
+  alias: Heute jemand zu Hause schalten
+  description: ''
+  triggers:
+  - trigger: time
+    at: 06:00:00
+  conditions: []
+  actions:
+  - if:
+    - condition: state
+      entity_id: switch.jemand_zu_hause
+      state:
+      - 'on'
+    then:
+    - action: input_boolean.turn_on
+      metadata: {}
+      target:
+        entity_id: input_boolean.heute_jemand_zu_hause
+      data: {}
+    else:
+    - action: input_boolean.turn_off
+      metadata: {}
+      target:
+        entity_id: input_boolean.heute_jemand_zu_hause
+      data: {}
+  mode: single
+- id: '1789756492622'
+  alias: Müllabfuhr nächste Abholung setzen
+  description: ''
+  triggers:
+  - trigger: calendar.event_started
+    target:
+      entity_id: calendar.mullabfuhr
+    options:
+      offset:
+        hours: 12
+        minutes: 0
+        seconds: 0
+        days: 0
+      offset_type: before
+  conditions: []
+  actions:
+  - action: input_text.set_value
+    metadata: {}
+    target:
+      entity_id: input_text.mullabholung_morgen
+    data:
+      value: '{{ state_attr("calendar.mullabfuhr", "message") | replace(" 120l/240l",
+        "") }}'
+  mode: single
+- id: '1789759343230'
+  alias: Müllabfuhr Benachrichtigung
+  description: ''
+  triggers:
+  - trigger: time
+    at: '21:00:00'
+  conditions:
+  - condition: not
+    conditions:
+    - condition: text.is_equal_to
+      target:
+        entity_id: input_text.mullabholung_morgen
+      options:
+        behavior: any
+        for: 00:00:00
+        value: ''
+  actions:
+  - wait_for_trigger:
+    - trigger: media_player.turned_on
+      target:
+        entity_id: media_player.tv_wohnzimmer
+      options:
+        behavior: each
+        for: 00:00:00
+    - trigger: state
+      entity_id:
+      - switch.jemand_zu_hause
+      to:
+      - 'on'
+    timeout:
+      hours: 3
+      minutes: 0
+      seconds: 0
+      milliseconds: 0
+  - action: script.benachrichtigung_claudi_und_dani
+    metadata: {}
+    data:
+      message: "\U0001F5D1️ {{ states(\"input_text.mullabholung_morgen\") }}"
+  - action: input_text.set_value
+    metadata: {}
+    target:
+      entity_id: input_text.mullabholung_morgen
+    data:
+      value: ''
+  mode: single
+- id: '1793039798637'
+  alias: EG reinigen wenn jemand zu hause
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_boolean.alarmanlage_status
+    to:
+    - 'on'
+    for:
+      hours: 2
+      minutes: 0
+      seconds: 0
+  conditions:
+  - condition: time
+    after: '22:00:00'
+    before: 05:00:00
+  actions:
+  - action: script.eg_saugen_duplizieren
+    metadata: {}
+    data: {}
+  - wait_for_trigger:
+    - trigger: time
+      at: 07:00:00
+    timeout:
+      hours: 6
+      minutes: 0
+      seconds: 0
+      milliseconds: 0
+  mode: single
+- id: '1793776825194'
+  alias: Küche reinigen wenn niemand zu Hause
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.jemand_zu_hause
+    to:
+    - 'off'
+  conditions:
+  - condition: time
+    after: 07:00:00
+    before: '13:00:00'
+  actions:
+  - action: script.eg_saugen_duplizieren_2
+    metadata: {}
+    data: {}
+  - wait_for_trigger:
+    - trigger: time
+      at: '14:00:00'
+    timeout:
+      hours: 6
+      minutes: 0
+      seconds: 0
+      milliseconds: 0
+  mode: single
+- id: '1794512073231'
+  alias: Garagentor schließen wenn Claudi unterwegs
+  description: Schließt das Garagentor, wenn eine Person Home verlässt und das Auto
+    noch verbunden ist. 60 Sekunden Sicherheitsverzögerung.
+  triggers:
+  - trigger: zone.left
+    target:
+      entity_id:
+      - person.claudia
+    options:
+      behavior: each
+      for:
+        hours: 0
+        minutes: 0
+        seconds: 0
+      zone: zone.home
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.claudi_is_in_car
+    state: 'on'
+  - condition: not
+    conditions:
+    - condition: and
+      conditions:
+      - condition: state
+        entity_id: person.daniel
+        state:
+        - home
+      - condition: state
+        entity_id: binary_sensor.dani_is_in_car
+        state:
+        - 'on'
+  - condition: garage_door.is_open
+    target:
+      floor_id: aussen
+    options:
+      for: 00:00:00
+      behavior: any
+  actions:
+  - action: switch.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id: switch.garagentor_schalten
+  mode: single
+- id: '1794512392535'
+  alias: Garagentor schließen wenn Dani unterwegs
+  description: Schließt das Garagentor, wenn eine Person Home verlässt und das Auto
+    noch verbunden ist. 60 Sekunden Sicherheitsverzögerung.
+  triggers:
+  - trigger: zone.left
+    target:
+      entity_id:
+      - person.daniel
+    options:
+      behavior: each
+      for:
+        hours: 0
+        minutes: 0
+        seconds: 0
+      zone: zone.home
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.dani_is_in_car
+    state:
+    - 'on'
+  - condition: not
+    conditions:
+    - condition: and
+      conditions:
+      - condition: state
+        entity_id: person.claudia
+        state:
+        - home
+      - condition: state
+        entity_id: binary_sensor.claudi_is_in_car
+        state:
+        - 'on'
+  - condition: garage_door.is_open
+    target:
+      floor_id: aussen
+    options:
+      for: 00:00:00
+      behavior: any
+  actions:
+  - action: switch.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id: switch.garagentor_schalten
+  mode: single
+- id: '1794771990688'
+  alias: Garage öffnen wenn Dani zu Hause
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - person.daniel
+    to:
+    - home
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.dani_is_in_car
+    state:
+    - 'on'
+  - condition: state
+    entity_id: binary_sensor.fk_garagentor_status
+    state:
+    - 'off'
+  actions:
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      entity_id: switch.garagentor_schalten
     data: {}
   mode: single
