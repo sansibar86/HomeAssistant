@@ -118,21 +118,12 @@ wohnzimmer_auto_lammellenposition:
   description: ''
 benachrichtigung_claudi_sobald_zuhause:
   sequence:
-  - wait_for_trigger:
-    - trigger: state
-      entity_id:
-      - person.claudia
-      to: home
-      for:
-        hours: 0
-        minutes: 15
-        seconds: 0
+  - wait_template: '{{is_state("person.claudia", "home")}}'
     timeout:
       hours: 12
       minutes: 0
       seconds: 0
       milliseconds: 0
-    continue_on_timeout: false
   - action: script.benachrichtigung_claudi
     metadata: {}
     data:
@@ -449,14 +440,6 @@ eg_saugen_duplizieren:
     data: {}
   - condition: state
     state:
-    - charging
-    entity_id: sensor.quentin_status
-    for:
-      hours: 0
-      minutes: 5
-      seconds: 0
-  - condition: state
-    state:
     - ok
     entity_id: sensor.quentin_dock_fehler
   - condition: state
@@ -496,12 +479,23 @@ eg_saugen_duplizieren:
         seconds: 0
       to:
       - charging
+    - trigger: state
+      entity_id:
+      - sensor.quentin_dock_fehler
+      to:
+      - water_empty
+      - waste_water_tank_full
     timeout:
       hours: 2
       minutes: 0
       seconds: 0
       milliseconds: 0
     continue_on_timeout: false
+  - action: vacuum.return_to_base
+    metadata: {}
+    target:
+      entity_id: vacuum.quentin
+    data: {}
   alias: EG saugen und wischen
   description: ''
 eg_saugen_duplizieren_2:
@@ -554,3 +548,84 @@ eg_saugen_duplizieren_2:
     continue_on_timeout: false
   alias: Küche saugen
   description: ''
+benachrichtigung_dani_sobald_zu_hause:
+  sequence:
+  - wait_template: '{{is_state("person.daniel", "home")}}'
+    timeout:
+      hours: 12
+      minutes: 0
+      seconds: 0
+      milliseconds: 0
+  - action: script.benachrichtigung_dani
+    metadata: {}
+    data:
+      message: '{{ message }}'
+      title: '{{ title }}'
+  alias: Benachrichtigung Dani sobald zu Hause
+  description: ''
+  fields:
+    message:
+      selector:
+        text:
+      name: message
+      required: true
+      description: Message content
+    title:
+      selector:
+        text:
+      name: title
+      description: Message title
+benachrichtigung_claudi_und_dani_sobald_zu_hause:
+  sequence:
+  - parallel:
+    - action: script.benachrichtigung_claudi_sobald_zuhause
+      metadata: {}
+      data:
+        message: '{{ message }}'
+        title: '{{ title }}'
+    - action: script.benachrichtigung_dani_sobald_zu_hause
+      metadata: {}
+      data:
+        message: '{{ message }}'
+        title: '{{ title }}'
+  description: ''
+  fields:
+    message:
+      selector:
+        text:
+      name: message
+      required: true
+      description: Message content
+    title:
+      selector:
+        text:
+      name: title
+      description: Message title
+  alias: Benachrichtigung Claudi und Dani sobald zu Hause
+benachrichtigung_klingel_dani:
+  variables:
+    snapshot_file: /config/www/doorbird/doorbird_last_ring.jpg
+  sequence:
+  - delay:
+      seconds: 2
+  - action: image.snapshot
+    target:
+      entity_id: image.diele_home_letztes_klingeln
+    data:
+      filename: '{{ snapshot_file }}'
+  - action: telegram_bot.send_photo
+    data:
+      entity_id: !secret telegram_notify_entity_id
+      file: '{{ snapshot_file }}'
+      caption: '{{ message }}'
+      inline_keyboard:
+      - "🔓 Haustür öffnen:/open_door_from_ring"
+  alias: Benachrichtigung Klingel Dani mit Foto
+  description: Send the latest DoorBird image with the door unlock button
+  fields:
+    message:
+      selector:
+        text:
+      name: message
+      required: true
+      description: Caption for the doorbell photo

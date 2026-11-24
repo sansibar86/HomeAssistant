@@ -17,6 +17,8 @@ template: !include template.yaml
 
 homeassistant:
   packages: !include_dir_named packages
+  allowlist_external_dirs:
+    - /config/www/doorbird
 
 emulated_hue:
   host_ip: !secret emulated_hue_host_ip

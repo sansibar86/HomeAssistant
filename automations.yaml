@@ -331,44 +331,9 @@
     state:
     - 'on'
   actions:
-  - action: camera.snapshot
-    metadata: {}
-    target:
-      entity_id: image.diele_home_letztes_klingeln
-    data:
-      filename: '{{ snapshot_file }}'
-    enabled: false
-  - delay:
-      hours: 0
-      minutes: 0
-      seconds: 0
-      milliseconds: 800
-    enabled: false
-  - action: script.benachrichtigung_mit_foto_dani
-    metadata: {}
-    data:
-      message: "\U0001F514 Haustür"
-      photo_file: '{{ snapshot_file }}'
-      photo_caption: Haustür – {{ now().strftime('%d.%m.%Y %H:%M:%S') }}
-    enabled: false
-  - action: script.benachrichtigung_dani
-    metadata: {}
+  - action: script.benachrichtigung_klingel_dani
     data:
       message: "\U0001F6AA\U0001F514"
-    enabled: true
-  - action: notify.send_message
-    metadata: {}
-    data:
-      message: "\U0001F514 Haustür"
-      data:
-        photo:
-        - file: '{{ snapshot_file }}'
-          caption: Haustür – {{ now().strftime('%d.%m.%Y %H:%M:%S') }}
-    target:
-      entity_id: !secret telegram_notify_entity_id
-    enabled: false
-  variables:
-    snapshot_file: /config/www/doorbird/doorbird_last_ring.jpg
   mode: single
 - id: '1714740956821'
   alias: Benachrichtigen wenn Claudi zu Hause
@@ -505,38 +470,10 @@
         hours: 0
         minutes: 1
         seconds: 0
-    timeout:
-      hours: 0
-      minutes: 0
-      seconds: 0
-      milliseconds: 0
-    continue_on_timeout: false
-  - parallel:
-    - action: script.benachrichtigung_claudi
-      metadata: {}
-      data:
-        message: Waschmaschine ✅
-    - if:
-      - condition: not
-        conditions:
-        - condition: zone
-          entity_id: person.claudia
-          zone: zone.home
-      then:
-      - action: script.benachrichtigung_claudi_sobald_zuhause
-        metadata: {}
-        data:
-          message: Waschmaschine ✅
-    - if:
-      - condition: zone
-        entity_id: person.daniel
-        zone: zone.home
-      then:
-      - action: script.benachrichtigung_dani
-        metadata: {}
-        data:
-          message: Waschmaschine fertig
-      enabled: true
+  - action: script.benachrichtigung_claudi_und_dani_sobald_zu_hause
+    metadata: {}
+    data:
+      message: Waschmaschine ✅
   mode: single
 - id: '1716155299454'
   alias: Benachrichtigung wenn Trockner fertig
@@ -563,52 +500,17 @@
         hours: 0
         minutes: 5
         seconds: 0
-    timeout:
-      hours: 0
-      minutes: 0
-      seconds: 0
-      milliseconds: 0
-    continue_on_timeout: false
-  - parallel:
-    - action: script.benachrichtigung_claudi
-      metadata: {}
-      data:
-        message: Wäschetrockner ✅
-    - if:
-      - condition: not
-        conditions:
-        - condition: zone
-          entity_id: person.claudia
-          zone: zone.home
-      then:
-      - action: script.benachrichtigung_claudi_sobald_zuhause
-        metadata: {}
-        data:
-          message: Wäschetrockner ✅
-    - if:
-      - condition: zone
-        entity_id: person.daniel
-        zone: zone.home
-      then:
-      - action: script.benachrichtigung_dani
-        metadata: {}
-        data:
-          message: Wäschetrockner fertig
-      enabled: true
+  - action: script.benachrichtigung_claudi_und_dani_sobald_zu_hause
+    metadata: {}
+    data:
+      message: Wäschetrockner ✅
   mode: single
 - id: '1721679037093'
   alias: Haustüre wurde geöffnet reset
   description: ''
   triggers:
-  - entity_id:
-    - switch.haustuere_eg_schalten
-    to:
-    - 'on'
-    for:
-      hours: 0
-      minutes: 0
-      seconds: 2
-    trigger: state
+  - trigger: state
+    entity_id: binary_sensor.diele_haustur_status
   conditions: []
   actions:
   - metadata: {}
@@ -653,6 +555,9 @@
       - eg
       - dg
       - spitzboden
+      exclude:
+        entity_id:
+        - light.x2d_20p5bj662700104_druckraumbeleuchtung
     action: light.turn_off
   - action: media_player.turn_off
     metadata: {}
@@ -771,6 +676,9 @@
       - eg
       - dg
       - spitzboden
+      exclude:
+        entity_id:
+        - light.x2d_20p5bj662700104_druckraumbeleuchtung
     action: light.turn_off
   - action: media_player.turn_off
     metadata: {}
@@ -823,6 +731,28 @@
     target:
       entity_id: switch.haustuere_eg_schalten
     action: switch.turn_on
+  mode: single
+- id: telegram_doorbird_unlock_from_ring
+  alias: Haustür öffnen per Telegram-Klingelbutton
+  description: ''
+  triggers:
+  - trigger: event
+    event_type: telegram_callback
+    event_data:
+      data: /open_door_from_ring
+  conditions:
+  - condition: template
+    value_template: "{{ trigger.event.data.chat_id | int(0) == 1553591212 }}"
+  actions:
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      entity_id: switch.haustuere_eg_schalten
+    data: {}
+  - action: telegram_bot.answer_callback_query
+    data:
+      callback_query_id: "{{ trigger.event.data.id }}"
+      message: Haustür wird geöffnet.
   mode: single
 - id: '1729881775895'
   alias: Licht Garten an wenn Terrassentür öffnet
@@ -1962,7 +1892,7 @@
     options:
       for:
         hours: 0
-        minutes: 5
+        minutes: 10
         seconds: 0
       behavior: each
   conditions: []
@@ -2400,13 +2330,10 @@
     state:
     - 'off'
   actions:
-  - action: script.benachrichtigung_dani
-    metadata: {}
+  - action: script.benachrichtigung_klingel_dani
     data:
       message: "\U0001F514\U0001F6AA"
   mode: single
-  variables:
-    snapshot_file: /config/www/doorbird/doorbird_last_ring.jpg
 - id: '1781897973002'
   alias: Benachrichtigung wenn Regen und Fenster offen
   description: ''
@@ -2706,13 +2633,31 @@
     metadata: {}
     data: {}
   - wait_for_trigger:
+    - trigger: state
+      entity_id:
+      - switch.jemand_zu_hause
+      to:
+      - 'on'
+    timeout:
+      hours: 1
+      minutes: 0
+      seconds: 0
+      milliseconds: 0
+    continue_on_timeout: false
+  - action: vacuum.return_to_base
+    metadata: {}
+    target:
+      entity_id: vacuum.quentin
+    data: {}
+  - wait_for_trigger:
     - trigger: time
-      at: '14:00:00'
+      at: '13:00:00'
     timeout:
       hours: 6
       minutes: 0
       seconds: 0
       milliseconds: 0
+    continue_on_timeout: true
   mode: single
 - id: '1794512073231'
   alias: Garagentor schließen wenn Claudi unterwegs
@@ -2809,24 +2754,172 @@
   alias: Garage öffnen wenn Dani zu Hause
   description: ''
   triggers:
-  - trigger: state
-    entity_id:
-    - person.daniel
-    to:
-    - home
+  - trigger: zone.entered
+    target:
+      entity_id: person.daniel
+    options:
+      behavior: each
+      for: 00:00:00
+      zone: zone.home
   conditions:
-  - condition: state
-    entity_id: binary_sensor.dani_is_in_car
-    state:
-    - 'on'
-  - condition: state
-    entity_id: binary_sensor.fk_garagentor_status
-    state:
-    - 'off'
+  - condition: motion.is_detected
+    target:
+      entity_id: binary_sensor.dani_is_in_car
+    options:
+      behavior: any
+      for: 00:00:00
+  - condition: garage_door.is_closed
+    target:
+      area_id: garage
+    options:
+      for: 00:00:00
+      behavior: any
   actions:
   - action: switch.turn_on
     metadata: {}
     target:
       entity_id: switch.garagentor_schalten
+    data: {}
+  - wait_for_trigger:
+    - trigger: motion.cleared
+      target:
+        entity_id: binary_sensor.dani_is_in_car
+      options:
+        behavior: each
+        for: 00:00:00
+    timeout:
+      hours: 0
+      minutes: 5
+      seconds: 0
+      milliseconds: 0
+    continue_on_timeout: false
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      entity_id: switch.haustuere_eg_schalten
+    data: {}
+  - wait_for_trigger:
+    - trigger: door.opened
+      target:
+        entity_id: binary_sensor.diele_haustur_status
+      options:
+        behavior: each
+        for: 00:00:00
+    timeout:
+      hours: 0
+      minutes: 5
+      seconds: 0
+      milliseconds: 0
+    continue_on_timeout: false
+  - wait_for_trigger:
+    - trigger: door.closed
+      target:
+        entity_id: binary_sensor.diele_haustur_status
+      options:
+        behavior: each
+        for:
+          hours: 0
+          minutes: 5
+          seconds: 0
+    timeout:
+      hours: 0
+      minutes: 15
+      seconds: 0
+      milliseconds: 0
+    continue_on_timeout: false
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      entity_id: switch.garagentor_schalten
+    data: {}
+  mode: single
+- id: '1795030977272'
+  alias: Benachrichtigung 3D Drucker fertig
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - sensor.x2d_20p5bj662700104_druckstatus
+    to:
+    - finish
+    from:
+    - running
+  conditions: []
+  actions:
+  - action: script.benachrichtigung_claudi_und_dani_sobald_zu_hause
+    metadata: {}
+    data:
+      message: "\U0001F5A8️ ✅ - Druckbett abkühlen lassen"
+  - wait_for_trigger:
+    - trigger: temperature.crossed_threshold
+      target:
+        entity_id: sensor.x2d_20p5bj662700104_druckbetttemperatur
+      options:
+        behavior: each
+        for: 00:00:00
+        threshold:
+          type: below
+          value:
+            active_choice: number
+            number: 35
+            unit_of_measurement: °C
+    timeout:
+      hours: 3
+      minutes: 0
+      seconds: 0
+      milliseconds: 0
+    continue_on_timeout: false
+  - action: script.benachrichtigung_claudi_und_dani_sobald_zu_hause
+    metadata: {}
+    data:
+      message: "\U0001F5A8️ ✅ - Teil entnehmen"
+  mode: restart
+- id: '1795505487637'
+  alias: Haustür auf wenn Dani Garagentür offen hatte
+  description: ''
+  triggers:
+  - trigger: zone.entered
+    target:
+      entity_id: person.daniel
+    options:
+      behavior: each
+      for: 00:00:00
+      zone: zone.home
+  conditions:
+  - condition: motion.is_not_detected
+    target:
+      entity_id: binary_sensor.dani_is_in_car
+    options:
+      behavior: any
+      for: 00:00:00
+  actions:
+  - wait_for_trigger:
+    - trigger: door.opened
+      target:
+        entity_id: binary_sensor.fk_garagennebentur_status
+      options:
+        for: 00:00:00
+    timeout:
+      hours: 0
+      minutes: 5
+      seconds: 0
+      milliseconds: 0
+    continue_on_timeout: false
+  - wait_for_trigger:
+    - trigger: door.closed
+      target:
+        entity_id: binary_sensor.fk_garagennebentur_status
+      options:
+        for: 00:00:00
+    timeout:
+      hours: 0
+      minutes: 5
+      seconds: 0
+      milliseconds: 0
+    continue_on_timeout: false
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      entity_id: switch.haustuere_eg_schalten
     data: {}
   mode: single
