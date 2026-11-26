@@ -314,11 +314,8 @@
   alias: Benachrichtigung wenn Klingel betätigt
   description: ''
   triggers:
-  - allowed_methods:
-    - GET
-    local_only: true
-    webhook_id: gong-nnQKHM1KOOAGZcK4-gqhmW3D
-    trigger: webhook
+  - trigger: event
+    event_type: doorbird_home_ring
   conditions:
   - condition: not
     conditions:
@@ -523,11 +520,8 @@
   alias: Haustüre öffnen Doorbird App
   description: ''
   triggers:
-  - allowed_methods:
-    - GET
-    local_only: false
-    webhook_id: -VlqFfwmveofD4UIxm9tRteLW
-    trigger: webhook
+  - trigger: event
+    event_type: doorbird_home_doorbird_app
   conditions: []
   actions:
   - metadata: {}
@@ -600,11 +594,8 @@
   alias: Haustüre öffnen RFID Brenner
   description: ''
   triggers:
-  - allowed_methods:
-    - GET
-    local_only: true
-    webhook_id: -TU67BySFlpoN-40bAQ4cPfHR
-    trigger: webhook
+  - trigger: event
+    event_type: doorbird_home_rfid_brenner
   conditions: []
   actions:
   - parallel:
@@ -719,11 +710,8 @@
   alias: Haustüre öffnen RFID Claudi
   description: ''
   triggers:
-  - allowed_methods:
-    - GET
-    local_only: true
-    webhook_id: hausture-offnen-durch-doorbird-rfid-familie-m-CW1wa-e-qLxCxUheHxx8vm
-    trigger: webhook
+  - trigger: event
+    event_type: doorbird_home_rfid_claudi
   conditions: []
   actions:
   - metadata: {}
@@ -742,7 +730,7 @@
       data: /open_door_from_ring
   conditions:
   - condition: template
-    value_template: "{{ trigger.event.data.chat_id | int(0) == 1553591212 }}"
+    value_template: '{{ trigger.event.data.chat_id | int(0) == 1553591212 }}'
   actions:
   - action: switch.turn_on
     metadata: {}
@@ -751,7 +739,7 @@
     data: {}
   - action: telegram_bot.answer_callback_query
     data:
-      callback_query_id: "{{ trigger.event.data.id }}"
+      callback_query_id: '{{ trigger.event.data.id }}'
       message: Haustür wird geöffnet.
   mode: single
 - id: '1729881775895'
@@ -1601,11 +1589,8 @@
   alias: Haustüre öffnen Fingerabdruck Claudi
   description: ''
   triggers:
-  - trigger: webhook
-    allowed_methods:
-    - GET
-    local_only: true
-    webhook_id: -TOQVMLAcZBXWQXUDQza3d9eZ
+  - trigger: event
+    event_type: doorbird_home_finger_claudi
   conditions: []
   actions:
   - metadata: {}
@@ -1619,11 +1604,8 @@
   alias: Haustüre öffnen Fingerabdruck Dani
   description: ''
   triggers:
-  - trigger: webhook
-    allowed_methods:
-    - GET
-    local_only: true
-    webhook_id: -gg1H0eElBvMqaVUax17kRJT5
+  - trigger: event
+    event_type: doorbird_home_finger_dani
   conditions: []
   actions:
   - metadata: {}
@@ -1637,11 +1619,8 @@
   alias: Haustüre öffnen Fingerabdruck Leni
   description: ''
   triggers:
-  - trigger: webhook
-    allowed_methods:
-    - GET
-    local_only: true
-    webhook_id: -sF-WvdI8V7w2BHXabylO311j
+  - trigger: event
+    event_type: doorbird_home_finger_leni
   conditions: []
   actions:
   - parallel:
@@ -1659,11 +1638,8 @@
   alias: Haustüre öffnen Fingerabdruck Maya
   description: ''
   triggers:
-  - trigger: webhook
-    allowed_methods:
-    - GET
-    local_only: true
-    webhook_id: -JoFyXVL5uV6TPFe7oggm8IAU
+  - trigger: event
+    event_type: doorbird_home_finger_maya
   conditions: []
   actions:
   - parallel:
@@ -1681,11 +1657,8 @@
   alias: Haustüre öffnen RFID Böhm
   description: ''
   triggers:
-  - trigger: webhook
-    allowed_methods:
-    - GET
-    local_only: true
-    webhook_id: -8wD8qLemnTtbJ64zQ0zHMD9M
+  - trigger: event
+    event_type: doorbird_home_rfid_boehm
   conditions: []
   actions:
   - parallel:
@@ -1703,11 +1676,8 @@
   alias: Haustüre öffnen RFID Lielle
   description: ''
   triggers:
-  - trigger: webhook
-    allowed_methods:
-    - GET
-    local_only: true
-    webhook_id: hausture-offnen-rfid-lielle-lUfx4xeGcdAabWy4Sa0mXztD
+  - trigger: event
+    event_type: doorbird_home_rfid_lielle
   conditions: []
   actions:
   - parallel:
@@ -2319,11 +2289,8 @@
   alias: Benachrichtigung Dani wenn es klingelt
   description: ''
   triggers:
-  - allowed_methods:
-    - GET
-    local_only: true
-    webhook_id: gong-nnQKHM1KOOAGZcK4-gqhmW3D
-    trigger: webhook
+  - trigger: event
+    event_type: doorbird_home_ring
   conditions:
   - condition: state
     entity_id: switch.switch_ug_port_11_poe
@@ -2456,11 +2423,8 @@
   alias: Haustüre öffnen und Gastmodus ein RFID Gast
   description: ''
   triggers:
-  - trigger: webhook
-    allowed_methods:
-    - GET
-    local_only: true
-    webhook_id: hausture-offnen-und-gastmodus-rfid-gast-lANyHhl5Dx1z0nsOj3KiWbsI
+  - trigger: event
+    event_type: doorbird_home_rfid_gast
   conditions:
   - condition: state
     entity_id: calendar.home_gaste
@@ -2827,6 +2791,17 @@
       seconds: 0
       milliseconds: 0
     continue_on_timeout: false
+  - condition: garage_door.is_open
+    options:
+      for: 00:00:00
+      behavior: any
+    target:
+      area_id: garage
+  - condition: switch.is_off
+    options:
+      for: 00:00:00
+    target:
+      entity_id: switch.garagentor_schalten
   - action: switch.turn_on
     metadata: {}
     target:

@@ -295,45 +295,6 @@ benachrichtigung_claudi_wenn_zuhause:
         text:
       name: title
       description: Message title
-benachrichtigung_mit_foto_dani:
-  sequence:
-  - action: notify.send_message
-    metadata: {}
-    data:
-      message: '{{ message }}'
-      title: '{{ title }}'
-      data:
-        photo:
-        - file: '{{ photo_file }}'
-          caption: '{{ photo_caption }}'
-    target:
-      entity_id: !secret telegram_notify_entity_id
-  alias: Benachrichtigung Foto Dani
-  description: ''
-  fields:
-    message:
-      selector:
-        text:
-      name: message
-      required: true
-      description: Message content
-    title:
-      selector:
-        text:
-      name: title
-      description: Message title
-    photo_file:
-      required: true
-      name: photo_file
-      selector:
-        text:
-      description: Path of photo
-    photo_caption:
-      selector:
-        text:
-      name: photo_caption
-      required: true
-      description: Caption of photo
 licht_kindern_schlafen:
   sequence:
   - action: light.turn_on
@@ -607,7 +568,11 @@ benachrichtigung_klingel_dani:
     snapshot_file: /config/www/doorbird/doorbird_last_ring.jpg
   sequence:
   - delay:
-      seconds: 2
+      hours: 0
+      minutes: 0
+      seconds: 1
+      milliseconds: 0
+    enabled: true
   - action: image.snapshot
     target:
       entity_id: image.diele_home_letztes_klingeln
@@ -619,7 +584,7 @@ benachrichtigung_klingel_dani:
       file: '{{ snapshot_file }}'
       caption: '{{ message }}'
       inline_keyboard:
-      - "🔓 Haustür öffnen:/open_door_from_ring"
+      - "\U0001F513 Haustür öffnen:/open_door_from_ring"
   alias: Benachrichtigung Klingel Dani mit Foto
   description: Send the latest DoorBird image with the door unlock button
   fields:
