@@ -563,7 +563,7 @@ benachrichtigung_claudi_und_dani_sobald_zu_hause:
       name: title
       description: Message title
   alias: Benachrichtigung Claudi und Dani sobald zu Hause
-benachrichtigung_klingel_dani:
+benachrichtigung_foto_haustuer_dani:
   variables:
     snapshot_file: /config/www/doorbird/doorbird_last_ring.jpg
   sequence:
@@ -585,7 +585,7 @@ benachrichtigung_klingel_dani:
       caption: '{{ message }}'
       inline_keyboard:
       - "\U0001F513 Haustür öffnen:/open_door_from_ring"
-  alias: Benachrichtigung Klingel Dani mit Foto
+  alias: Benachrichtigung Foto Haustür Dani
   description: Send the latest DoorBird image with the door unlock button
   fields:
     message:
@@ -594,3 +594,31 @@ benachrichtigung_klingel_dani:
       name: message
       required: true
       description: Caption for the doorbell photo
+benachrichtigung_foto_3d_drucker_dani:
+  variables:
+    snapshot_file: /config/www/doorbird/3d_print_finished.jpg
+  sequence:
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 1
+      milliseconds: 0
+  - action: camera.snapshot
+    target:
+      entity_id: camera.x2d_20p5bj662700104_kamera
+    data:
+      filename: '{{ snapshot_file }}'
+  - action: telegram_bot.send_photo
+    data:
+      entity_id: !secret telegram_notify_entity_id
+      file: '{{ snapshot_file }}'
+      caption: '{{ message }}'
+  alias: Benachrichtigung Foto 3D-Drucker Dani
+  description: Send a photo of the finished 3D print to Telegram
+  fields:
+    message:
+      selector:
+        text:
+      name: message
+      required: true
+      description: Caption for the finished print photo

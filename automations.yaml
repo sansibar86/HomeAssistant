@@ -328,7 +328,7 @@
     state:
     - 'on'
   actions:
-  - action: script.benachrichtigung_klingel_dani
+  - action: script.benachrichtigung_foto_haustuer_dani
     data:
       message: "\U0001F6AA\U0001F514"
   mode: single
@@ -2297,7 +2297,7 @@
     state:
     - 'off'
   actions:
-  - action: script.benachrichtigung_klingel_dani
+  - action: script.benachrichtigung_foto_haustuer_dani
     data:
       message: "\U0001F514\U0001F6AA"
   mode: single
@@ -2821,6 +2821,9 @@
     - running
   conditions: []
   actions:
+  - action: script.benachrichtigung_foto_3d_drucker_dani
+    data:
+      message: "\U0001F5A8️ ✅ - Druck fertig! Druckbett abkühlen lassen"
   - action: script.benachrichtigung_claudi_und_dani_sobald_zu_hause
     metadata: {}
     data:
