@@ -317,16 +317,21 @@
   - trigger: event
     event_type: doorbird_home_ring
   conditions:
-  - condition: not
+  - condition: or
     conditions:
-    - condition: zone
-      entity_id: person.claudia
-      zone: zone.home
-    enabled: true
-  - condition: state
-    entity_id: switch.switch_ug_port_11_poe
-    state:
-    - 'on'
+    - condition: zone.in_zone
+      target:
+        entity_id: person.daniel
+      options:
+        behavior: any
+        for: 00:00:00
+        zone: zone.home
+    - condition: not
+      conditions:
+      - condition: zone
+        entity_id: person.claudia
+        zone: zone.home
+      enabled: true
   actions:
   - action: script.benachrichtigung_foto_haustuer_dani
     data:
@@ -2285,22 +2290,6 @@
       entity_id: switch.switch_ug_port_11_poe
     data: {}
   mode: single
-- id: '1778183843715'
-  alias: Benachrichtigung Dani wenn es klingelt
-  description: ''
-  triggers:
-  - trigger: event
-    event_type: doorbird_home_ring
-  conditions:
-  - condition: state
-    entity_id: switch.switch_ug_port_11_poe
-    state:
-    - 'off'
-  actions:
-  - action: script.benachrichtigung_foto_haustuer_dani
-    data:
-      message: "\U0001F514\U0001F6AA"
-  mode: single
 - id: '1781897973002'
   alias: Benachrichtigung wenn Regen und Fenster offen
   description: ''
@@ -2533,7 +2522,7 @@
 
       '
     timeout:
-      hours: 3
+      hours: 2
       minutes: 0
       seconds: 0
       milliseconds: 0
@@ -2824,7 +2813,7 @@
   - action: script.benachrichtigung_foto_3d_drucker_dani
     data:
       message: "\U0001F5A8️ ✅ - Druck fertig! Druckbett abkühlen lassen"
-  - action: script.benachrichtigung_claudi_und_dani_sobald_zu_hause
+  - action: script.benachrichtigung_claudi
     metadata: {}
     data:
       message: "\U0001F5A8️ ✅ - Druckbett abkühlen lassen"
@@ -2839,7 +2828,7 @@
           type: below
           value:
             active_choice: number
-            number: 35
+            number: 40
             unit_of_measurement: °C
     timeout:
       hours: 3

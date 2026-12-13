@@ -585,7 +585,7 @@ benachrichtigung_foto_haustuer_dani:
       caption: '{{ message }}'
       inline_keyboard:
       - "\U0001F513 Haustür öffnen:/open_door_from_ring"
-  alias: Benachrichtigung Foto Haustür Dani
+  alias: Benachrichtigung Foto Klingel Dani
   description: Send the latest DoorBird image with the door unlock button
   fields:
     message:
