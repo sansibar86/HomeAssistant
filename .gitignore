@@ -44,7 +44,7 @@ www/doorbird/
 # Custom components (uncomment if you want to ignore specific custom components)
 custom_components/
 
-# Secrets (uncomment if you want to ignore secrets.yaml)
+# Home Assistant secrets stay local and must not be committed.
 secrets.yaml
 
 # Custom components cache (if using HACS or similar)
