@@ -508,11 +508,12 @@
       message: Wäschetrockner ✅
   mode: single
 - id: '1721679037093'
-  alias: Haustüre wurde geöffnet reset
+  alias: Haustüre schalten reset
   description: ''
   triggers:
   - trigger: state
-    entity_id: binary_sensor.diele_haustur_status
+    entity_id:
+    - binary_sensor.diele_haustur_status
   conditions: []
   actions:
   - metadata: {}
@@ -529,11 +530,7 @@
     event_type: doorbird_home_doorbird_app
   conditions: []
   actions:
-  - metadata: {}
-    data: {}
-    target:
-      entity_id: switch.haustuere_eg_schalten
-    action: switch.turn_on
+  - action: script.hausture_offnen_wenn_geschlossen
   mode: single
 - id: '1722454287068'
   alias: 'Geräte aus wenn keiner Zuhause '
@@ -604,11 +601,7 @@
   conditions: []
   actions:
   - parallel:
-    - metadata: {}
-      data: {}
-      target:
-        entity_id: switch.haustuere_eg_schalten
-      action: switch.turn_on
+    - action: script.hausture_offnen_wenn_geschlossen
     - action: script.benachrichtigung_claudi_und_dani
       metadata: {}
       data:
@@ -719,11 +712,7 @@
     event_type: doorbird_home_rfid_claudi
   conditions: []
   actions:
-  - metadata: {}
-    data: {}
-    target:
-      entity_id: switch.haustuere_eg_schalten
-    action: switch.turn_on
+  - action: script.hausture_offnen_wenn_geschlossen
   mode: single
 - id: telegram_doorbird_unlock_from_ring
   alias: Haustür öffnen per Telegram-Klingelbutton
@@ -737,11 +726,7 @@
   - condition: template
     value_template: '{{ trigger.event.data.chat_id | int(0) == 1553591212 }}'
   actions:
-  - action: switch.turn_on
-    metadata: {}
-    target:
-      entity_id: switch.haustuere_eg_schalten
-    data: {}
+  - action: script.hausture_offnen_wenn_geschlossen
   - action: telegram_bot.answer_callback_query
     data:
       callback_query_id: '{{ trigger.event.data.id }}'
@@ -1598,12 +1583,8 @@
     event_type: doorbird_home_finger_claudi
   conditions: []
   actions:
-  - metadata: {}
-    data: {}
-    target:
-      entity_id: switch.haustuere_eg_schalten
+  - action: script.hausture_offnen_wenn_geschlossen
     enabled: true
-    action: switch.turn_on
   mode: single
 - id: '1758655093016'
   alias: Haustüre öffnen Fingerabdruck Dani
@@ -1613,12 +1594,8 @@
     event_type: doorbird_home_finger_dani
   conditions: []
   actions:
-  - metadata: {}
-    data: {}
-    target:
-      entity_id: switch.haustuere_eg_schalten
+  - action: script.hausture_offnen_wenn_geschlossen
     enabled: true
-    action: switch.turn_on
   mode: single
 - id: '1758655152044'
   alias: Haustüre öffnen Fingerabdruck Leni
@@ -1629,11 +1606,7 @@
   conditions: []
   actions:
   - parallel:
-    - metadata: {}
-      data: {}
-      target:
-        entity_id: switch.haustuere_eg_schalten
-      action: switch.turn_on
+    - action: script.hausture_offnen_wenn_geschlossen
     - action: script.benachrichtigung_claudi_und_dani
       metadata: {}
       data:
@@ -1648,11 +1621,7 @@
   conditions: []
   actions:
   - parallel:
-    - metadata: {}
-      data: {}
-      target:
-        entity_id: switch.haustuere_eg_schalten
-      action: switch.turn_on
+    - action: script.hausture_offnen_wenn_geschlossen
     - action: script.benachrichtigung_claudi_und_dani
       metadata: {}
       data:
@@ -1667,11 +1636,7 @@
   conditions: []
   actions:
   - parallel:
-    - metadata: {}
-      data: {}
-      target:
-        entity_id: switch.haustuere_eg_schalten
-      action: switch.turn_on
+    - action: script.hausture_offnen_wenn_geschlossen
     - action: script.benachrichtigung_claudi_und_dani
       metadata: {}
       data:
@@ -1686,11 +1651,7 @@
   conditions: []
   actions:
   - parallel:
-    - metadata: {}
-      data: {}
-      target:
-        entity_id: switch.haustuere_eg_schalten
-      action: switch.turn_on
+    - action: script.hausture_offnen_wenn_geschlossen
       enabled: true
     - action: script.benachrichtigung_claudi_und_dani
       metadata: {}
@@ -2426,11 +2387,7 @@
       target:
         entity_id: input_boolean.gastmodus
       data: {}
-    - metadata: {}
-      data: {}
-      target:
-        entity_id: switch.haustuere_eg_schalten
-      action: switch.turn_on
+    - action: script.hausture_offnen_wenn_geschlossen
       enabled: true
   mode: single
 - id: '1786624963085'
@@ -2696,12 +2653,29 @@
     options:
       for: 00:00:00
       behavior: any
+  - condition: switch.is_off
+    target:
+      entity_id: switch.garagentor_schalten
+    options:
+      for: 00:00:00
   actions:
   - action: switch.turn_on
     metadata: {}
     data: {}
     target:
       entity_id: switch.garagentor_schalten
+  - wait_for_trigger:
+    - trigger: garage_door.closed
+      target:
+        floor_id: aussen
+      options:
+        for: 00:00:00
+        behavior: each
+    timeout:
+      hours: 0
+      minutes: 5
+      seconds: 0
+      milliseconds: 0
   mode: single
 - id: '1794771990688'
   alias: Garage öffnen wenn Dani zu Hause
@@ -2746,11 +2720,7 @@
       seconds: 0
       milliseconds: 0
     continue_on_timeout: false
-  - action: switch.turn_on
-    metadata: {}
-    target:
-      entity_id: switch.haustuere_eg_schalten
-    data: {}
+  - action: script.hausture_offnen_wenn_geschlossen
   - wait_for_trigger:
     - trigger: door.opened
       target:
@@ -2884,9 +2854,5 @@
       seconds: 0
       milliseconds: 0
     continue_on_timeout: false
-  - action: switch.turn_on
-    metadata: {}
-    target:
-      entity_id: switch.haustuere_eg_schalten
-    data: {}
+  - action: script.hausture_offnen_wenn_geschlossen
   mode: single
