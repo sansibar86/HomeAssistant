@@ -2722,19 +2722,6 @@
     continue_on_timeout: false
   - action: script.hausture_offnen_wenn_geschlossen
   - wait_for_trigger:
-    - trigger: door.opened
-      target:
-        entity_id: binary_sensor.diele_haustur_status
-      options:
-        behavior: each
-        for: 00:00:00
-    timeout:
-      hours: 0
-      minutes: 5
-      seconds: 0
-      milliseconds: 0
-    continue_on_timeout: false
-  - wait_for_trigger:
     - trigger: door.closed
       target:
         entity_id: binary_sensor.diele_haustur_status
